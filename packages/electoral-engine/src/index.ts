@@ -1,4 +1,5 @@
 import { allocate, percentUnits } from "./allocate";
+import { compensate } from "./mmp";
 import type { ElectionInput, PartyId, PartySeats, SeatResult, SystemConfig } from "./types";
 
 export * from "./official";
@@ -70,9 +71,22 @@ export function computeSeats(input: ElectionInput, config: SystemConfig): SeatRe
     `政黨票門檻 ${Number((config.threshold * 100).toFixed(4))}%，達到門檻的政黨：${names || "無"}`,
   ];
 
-  const allocation = allocate(qualified, config.listSeats, config.formula);
+  const allocation =
+    config.type === "mmp"
+      ? compensate(
+          qualified,
+          district,
+          config.districtSeats + config.listSeats,
+          config.formula,
+          config.overhang ?? "keep",
+        )
+      : {
+          ...allocate(qualified, config.listSeats, config.formula),
+          listSeats: config.listSeats,
+          overhang: {},
+        };
   trace.push(...allocation.trace);
-  const list = allocation.seats;
+  const list = "list" in allocation ? allocation.list : allocation.seats;
 
   for (const [party, n] of list) {
     const size = config.listSizes ? (config.listSizes[party] ?? 0) : n;
@@ -98,8 +112,9 @@ export function computeSeats(input: ElectionInput, config: SystemConfig): SeatRe
   const totals = Object.fromEntries(Object.entries(seats).map(([p, s]) => [p, s.total]));
   return {
     seats,
+    overhang: allocation.overhang,
     gallagherIndex: gallagher(input.partyVotes, totals),
-    vacantListSeats: config.listSeats - allocation.undecided - sum(list.values()),
+    vacantListSeats: allocation.listSeats - allocation.undecided - sum(list.values()),
     ties: allocation.ties,
     undecidedSeats: allocation.undecided,
     trace,

@@ -12,10 +12,17 @@ export interface ElectionInput {
   districts: DistrictResult[];
 }
 
-export type Formula = "largest_remainder_hare";
+export type Formula = "largest_remainder_hare" | "dhondt" | "sainte_lague";
+
+/**
+ * 聯立制中，政黨的選區當選數超過應得總席次時的處理：
+ * keep 保留超額席次，總席次隨之增加；level 再增加總席次，直到各黨都不超額；
+ * cap 總席次不變，由其他政黨吸收。
+ */
+export type Overhang = "keep" | "level" | "cap";
 
 export interface SystemConfig {
-  type: "parallel";
+  type: "parallel" | "mmp";
   /** 0.05 代表 5% */
   threshold: number;
   districtSeats: number;
@@ -24,6 +31,8 @@ export interface SystemConfig {
   /** 各黨名單人數；不足時視同缺額。省略代表不限 */
   listSizes?: Record<PartyId, number>;
   formula: Formula;
+  /** 只用於聯立制，預設 keep */
+  overhang?: Overhang;
 }
 
 export interface PartySeats {
@@ -35,6 +44,8 @@ export interface PartySeats {
 
 export interface SeatResult {
   seats: Record<PartyId, PartySeats>;
+  /** 聯立制：各黨區域當選數超過原定總額下應得席次的數量 */
+  overhang: Record<PartyId, number>;
   gallagherIndex: number;
   /** 沒有人遞補的不分區席次：名單人數不足，或沒有政黨達到門檻 */
   vacantListSeats: number;

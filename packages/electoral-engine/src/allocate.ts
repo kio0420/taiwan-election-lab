@@ -53,6 +53,43 @@ function largestRemainder(votes: [PartyId, number][], seats: number): Allocation
   return { seats: result, ties, undecided: left, trace };
 }
 
+/**
+ * 最高均數法：每席給「得票 ÷ 除數」最大的政黨。
+ * 除數：頓特 1、2、3…；聖拉葛 1、3、5…。用交叉相乘比較，沒有捨入。
+ */
+function highestAverages(
+  votes: [PartyId, number][],
+  seats: number,
+  divisor: (won: number) => number,
+): Allocation {
+  const rows = votes.map(([party, n]) => ({ party, votes: n, won: 0 }));
+  const ties: PartyId[][] = [];
+  let left = seats;
+  while (left > 0) {
+    let top: typeof rows = [];
+    for (const row of rows) {
+      const best = top[0];
+      const gap = best ? row.votes * divisor(best.won) - best.votes * divisor(row.won) : 1;
+      if (gap > 0) top = [row];
+      else if (gap === 0) top.push(row);
+    }
+    if (top.length > left) {
+      ties.push(top.map((r) => r.party));
+      break;
+    }
+    for (const row of top) row.won++;
+    left -= top.length;
+  }
+  const trace = rows.map(
+    (r) =>
+      `{${r.party}}：${r.votes.toLocaleString("en-US")} 票，得 ${r.won} 席；下一席的均數是 ${r.votes.toLocaleString("en-US")} ÷ ${divisor(r.won)} = ${(r.votes / divisor(r.won)).toFixed(1)}`,
+  );
+  for (const group of ties) {
+    trace.push(`${group.map((p) => `{${p}}`).join("、")} 均數相同，剩下 ${left} 席須抽籤決定`);
+  }
+  return { seats: new Map(rows.map((r) => [r.party, r.won])), ties, undecided: left, trace };
+}
+
 /** 依得票分配席次。votes 只能放有資格分配的政黨。 */
 export function allocate(votes: Map<PartyId, number>, seats: number, formula: Formula): Allocation {
   const entries = [...votes].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
@@ -62,5 +99,9 @@ export function allocate(votes: Map<PartyId, number>, seats: number, formula: Fo
   switch (formula) {
     case "largest_remainder_hare":
       return largestRemainder(entries, seats);
+    case "dhondt":
+      return highestAverages(entries, seats, (won) => won + 1);
+    case "sainte_lague":
+      return highestAverages(entries, seats, (won) => won * 2 + 1);
   }
 }
