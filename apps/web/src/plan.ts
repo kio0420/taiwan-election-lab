@@ -65,6 +65,8 @@ export interface DrawView {
   /** 自動產生選區圖的種子，與是否盡量不切開鄉鎮市區 */
   seed: number;
   keepTowns: boolean;
+  /** 挑戰的目標；空字串是沒有選 */
+  goal: string;
 }
 
 export const isDraw = (hash: string): boolean => /^#draw(&|$)/.test(hash);
@@ -82,6 +84,7 @@ export function parseDraw(hash: string): DrawView {
     plan: q.get("p") ?? "",
     seed: Number.isInteger(seed) && seed >= 1 && seed <= MAX_SEED ? seed : 1,
     keepTowns: q.get("w") !== "0",
+    goal: /^(even|i?\d+)$/.exec(q.get("o") ?? "")?.[0] ?? "",
   };
 }
 
@@ -93,6 +96,7 @@ export function toDrawHash(v: DrawView): string {
   }
   if (v.seed !== 1) q.set("g", String(v.seed));
   if (!v.keepTowns) q.set("w", "0");
+  if (v.goal) q.set("o", v.goal);
   return `#draw&${q}`;
 }
 

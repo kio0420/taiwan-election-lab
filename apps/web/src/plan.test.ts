@@ -81,14 +81,16 @@ describe("網址", () => {
       plan: "3ab",
       seed: 42,
       keepTowns: false,
+      goal: "i2",
     } as const;
     expect(isDraw(toDrawHash(view))).toBe(true);
     expect(parseDraw(toDrawHash(view))).toEqual(view);
-    expect(parseDraw("#draw&c=toString&l=99")).toMatchObject({
+    expect(parseDraw("#draw&c=toString&l=99&o=toString")).toMatchObject({
       county: "10004",
       limit: 15,
       seed: 1,
       keepTowns: true,
+      goal: "",
     });
   });
 });

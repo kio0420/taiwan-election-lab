@@ -1,7 +1,7 @@
 import { type Leader, type Shape, shapeOf } from "@election-lab/electoral-engine";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { useBackground } from "./background";
 import { distribution, type Ensemble, summary, TOTAL } from "./ensemble";
-import type { Reply, Request } from "./ensemble.worker";
 import { partyColor } from "./parties";
 import {
   type County,
@@ -49,39 +49,11 @@ export function EnsemblePanel({
   onSettings: (patch: { seed?: number; keepTowns?: boolean }) => void;
   onLoad: (plan: number[], limit: number, message: string) => void;
 }) {
-  const [done, setDone] = useState<number>();
+  const { done, error, run, stop } = useBackground<Ensemble>();
   const [result, setResult] = useState<Ensemble>();
-  const [error, setError] = useState("");
-  const worker = useRef<Worker>(null);
   const turn = useRef(0);
-  const stop = () => {
-    worker.current?.terminate();
-    worker.current = null;
-    setDone(undefined);
-  };
-  useEffect(() => () => worker.current?.terminate(), []);
-
-  const start = () => {
-    stop();
-    setError("");
-    setDone(0);
-    const w = new Worker(new URL("./ensemble.worker.ts", import.meta.url), { type: "module" });
-    worker.current = w;
-    const fail = (message: string) => {
-      setError(message);
-      stop();
-    };
-    w.onmessage = ({ data }: MessageEvent<Reply>) => {
-      if ("done" in data) setDone(data.done);
-      else if ("error" in data) fail(data.error);
-      else {
-        setResult(data.result);
-        stop();
-      }
-    };
-    w.onerror = () => fail("這個瀏覽器無法在背景計算");
-    w.postMessage({ county: c, options: { seed, limit, keepTowns } } satisfies Request);
-  };
+  const start = () =>
+    run({ task: "ensemble", county: c, options: { seed, limit, keepTowns } }, setResult);
 
   const shapes = useMemo(() => {
     const [land, towns] = [landOf(c), townsOf(c)];
@@ -153,7 +125,7 @@ export function EnsemblePanel({
       </div>
       {done !== undefined && (
         <p className="note" role="status">
-          <progress max={TOTAL} value={done} /> 已產生 {int.format(done)} 張
+          <progress max={1} value={done} /> 已產生 {int.format(done * TOTAL)} 張
         </p>
       )}
       {error && <p className="reason">{error}。可以放寬人口偏差上限後再試。</p>}

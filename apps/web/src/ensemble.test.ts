@@ -51,7 +51,7 @@ describe("分布", () => {
   it("回報進度", () => {
     const seen: number[] = [];
     ensemble(c, options, (n) => seen.push(n), 2);
-    expect(seen).toEqual([PER_CHAIN, 2 * PER_CHAIN]);
+    expect(seen).toEqual([0.5, 1]);
   });
 
   it("摘要取最小、中位、最大", () => {

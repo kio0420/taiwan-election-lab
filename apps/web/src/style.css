@@ -879,3 +879,16 @@ progress {
   font-size: 13px;
   font-style: normal;
 }
+.districts td button,
+.one-more td button {
+  min-height: 44px;
+  padding: 0 0 0 4px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.one-more tbody small {
+  display: block;
+  margin-left: 0;
+}

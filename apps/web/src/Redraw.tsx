@@ -1,5 +1,6 @@
 import { checkPlan, type Leader, leaderOf, tallyPlan } from "@election-lab/electoral-engine";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChallengePanel } from "./ChallengePanel";
 import { useData } from "./data";
 import { EnsemblePanel } from "./EnsemblePanel";
 import { Header } from "./Header";
@@ -115,7 +116,7 @@ function Editor({
   view: DrawView;
   change: (patch: Partial<DrawView>) => void;
 }) {
-  const { source, limit, seed, keepTowns } = view;
+  const { source, limit, seed, keepTowns, goal } = view;
   const official = useMemo(() => officialPlan(c), [c]);
   const [start] = useState(() => {
     if (!view.plan) return { plan: official, notice: "" };
@@ -525,6 +526,23 @@ function Editor({
           <p className="limit">
             這是「選票不變、規則改變」的計算。實際換選區時，政黨提名和選民投票方式也會改變，所以這不是預測。
           </p>
+
+          <ChallengePanel
+            c={c}
+            plan={plan}
+            valid={problems.length === 0}
+            source={source}
+            limit={limit}
+            seed={seed}
+            keepTowns={keepTowns}
+            goal={goal}
+            label={label}
+            onGoal={(next) => change({ goal: next })}
+            onLoad={(next, message) => {
+              apply(next, true);
+              setNotice(message);
+            }}
+          />
 
           <EnsemblePanel
             c={c}

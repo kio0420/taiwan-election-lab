@@ -131,6 +131,11 @@ export class Generator {
     return this.plan;
   }
 
+  /** 改從另一張圖繼續走。 */
+  jump(plan: Plan): void {
+    this.plan = [...plan];
+  }
+
   private fits(people: number): boolean {
     return people >= this.low && people <= this.high;
   }
@@ -193,27 +198,56 @@ export class Generator {
     return null;
   }
 
+  /** 隨機挑一條跨選區的邊，等於依共用界線的長短挑一對相鄰選區。 */
+  private pair(): [number, number] | null {
+    const a = Math.floor(this.next() * this.plan.length);
+    const around = this.graph.neighbours[a] ?? [];
+    const b = around[Math.floor(this.next() * around.length)];
+    if (b === undefined) return null;
+    const [one, two] = [this.plan[a] as number, this.plan[b] as number];
+    return one === two ? null : [one, two];
+  }
+
+  private redraw(
+    one: number,
+    two: number,
+    tries: number,
+    ok: (part: number, total: number) => boolean,
+  ) {
+    const units = this.plan.flatMap((d, i) => (d === one || d === two ? [i] : []));
+    const total = units.reduce((s, u) => s + (this.graph.population[u] ?? 0), 0);
+    const part = this.split(units, tries, (n) => ok(n, total));
+    if (!part) return null;
+    const plan = [...this.plan];
+    for (const u of units) plan[u] = part.has(u) ? one : two;
+    this.plan = plan;
+    return plan;
+  }
+
   /** 走一步，回傳新的選區圖。 */
   step(): Plan {
-    const { graph } = this;
     for (let attempt = 0; attempt < TRIES; attempt++) {
-      // 隨機挑一條跨選區的邊，等於依共用界線的長短挑一對相鄰選區
-      const a = Math.floor(this.next() * this.plan.length);
-      const around = graph.neighbours[a] ?? [];
-      const b = around[Math.floor(this.next() * around.length)];
-      if (b === undefined) continue;
-      const [one, two] = [this.plan[a] as number, this.plan[b] as number];
-      if (one === two) continue;
-      const units = this.plan.flatMap((d, i) => (d === one || d === two ? [i] : []));
-      const total = units.reduce((s, u) => s + (graph.population[u] ?? 0), 0);
-      const part = this.split(units, 20, (n) => this.fits(n) && this.fits(total - n));
-      if (!part) continue;
-      const plan = [...this.plan];
-      for (const u of units) plan[u] = part.has(u) ? one : two;
-      this.plan = plan;
-      return plan;
+      const pair = this.pair();
+      const plan = pair && this.redraw(...pair, 20, (n, all) => this.fits(n) && this.fits(all - n));
+      if (plan) return plan;
     }
     throw new Error("在這個人口偏差上限下，無法繼續產生選區圖");
+  }
+
+  /** 重切一對相鄰選區，只接受人口差距比原本小的結果。回傳是否有改善。 */
+  balance(): boolean {
+    const pair = this.pair();
+    if (!pair) return false;
+    const [one] = pair;
+    let before = 0;
+    let all = 0;
+    this.plan.forEach((d, i) => {
+      if (d === one) before += this.graph.population[i] ?? 0;
+      if (d === pair[0] || d === pair[1]) all += this.graph.population[i] ?? 0;
+    });
+    const gap = Math.abs(2 * before - all);
+    if (gap === 0) return false;
+    return this.redraw(...pair, 5, (n, total) => Math.abs(2 * n - total) < gap) !== null;
   }
 }
 

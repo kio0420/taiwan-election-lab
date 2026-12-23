@@ -137,3 +137,76 @@ export function simulate(view: LabView): Outcome {
     .sort((a, b) => b.share - a.share || b.actual - a.actual);
   return { election, rows, result };
 }
+
+export interface Change {
+  /** 改哪一項 */
+  item: string;
+  from: string;
+  to: string;
+  patch: Partial<LabView>;
+  /** 該黨改變前後的席次，與改變後的總席次 */
+  before: number;
+  after: number;
+  total: number;
+}
+
+/**
+ * 從目前設定出發，一次只改一項，找出讓某黨至少多一席的最小變動。
+ * 門檻與席次各取變動幅度最小的值，兩個方向幅度相同時都列出；其他選項沒有大小，能增加席次的全部列出。
+ * 不同項目之間無法比較誰比較「小」，所以逐項列出。
+ */
+export function smallestChanges(view: LabView, party: number): Change[] {
+  const seatsOf = (v: LabView) => {
+    const { rows, result } = simulate(v);
+    if (!result) return null;
+    const vacant = result.vacantListSeats + result.undecidedSeats;
+    return {
+      own: rows.find((r) => r.party === party)?.total ?? 0,
+      total: rows.reduce((s, r) => s + r.total, 0) + vacant,
+    };
+  };
+  const now = seatsOf(view);
+  if (!now) return [];
+  const attempt = (item: string, from: string, to: string, patch: Partial<LabView>): Change[] => {
+    const next = seatsOf({ ...view, ...patch });
+    return next && next.own > now.own
+      ? [{ item, from, to, patch, before: now.own, after: next.own, total: next.total }]
+      : [];
+  };
+  const nearest = (
+    item: string,
+    key: "threshold" | "listSeats",
+    step: number,
+    max: number,
+    unit: string,
+  ): Change[] => {
+    for (let by = step; by <= max; by += step) {
+      const found = [view[key] - by, view[key] + by]
+        .filter((n) => n >= 0 && n <= max)
+        .flatMap((n) => attempt(item, `${view[key]}${unit}`, `${n}${unit}`, { [key]: n }));
+      if (found.length) return found;
+    }
+    return [];
+  };
+  const others = <K extends "system" | "formula" | "overhang">(
+    item: string,
+    key: K,
+    labels: Record<LabView[K], string>,
+  ): Change[] =>
+    (Object.keys(labels) as LabView[K][])
+      .filter((k) => k !== view[key])
+      .flatMap((k) => attempt(item, labels[view[key]], labels[k], { [key]: k }));
+  return [
+    ...nearest("政黨票門檻", "threshold", 0.5, MAX_THRESHOLD, "%"),
+    ...nearest("不分區席次", "listSeats", 1, MAX_LIST, " 席"),
+    ...others("分配公式", "formula", FORMULAS),
+    ...others("制度", "system", SYSTEMS),
+    ...(view.system === "mmp" ? others("超額席次", "overhang", OVERHANGS) : []),
+    ...attempt(
+      "名單人數",
+      view.capList ? "照當年登記" : "不限",
+      view.capList ? "不限" : "照當年登記",
+      { capList: !view.capList },
+    ),
+  ];
+}

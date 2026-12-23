@@ -5,6 +5,7 @@ import type { ElectionInput, PartyId, PartySeats, SeatResult, SystemConfig } fro
 export * from "./districts";
 export * from "./official";
 export * from "./recom";
+export * from "./search";
 export * from "./types";
 
 const sum = (values: Iterable<number>): number => {

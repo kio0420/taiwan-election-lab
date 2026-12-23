@@ -12,6 +12,7 @@ import {
   type Row,
   SYSTEMS,
   simulate,
+  smallestChanges,
   toLabHash,
 } from "./lab";
 import { partyColor, partyShort } from "./parties";
@@ -70,6 +71,86 @@ function SeatBar({
         )}
       </div>
     </div>
+  );
+}
+
+/** 挑戰：讓使用者選的政黨多一席，最少要改什麼。 */
+function OneMore({ view, change }: { view: LabView; change: (patch: Partial<LabView>) => void }) {
+  const [picked, setPicked] = useState(0);
+  const { election } = useMemo(() => simulate(view), [view]);
+  // 換年份後，前一屆的政黨可能沒有參選
+  const party = election.parties.find((p) => p.id === picked);
+  const changes = useMemo(() => (party ? smallestChanges(view, party.id) : []), [view, party]);
+  return (
+    <section className="one-more">
+      <h3>挑戰：讓某黨多一席</h3>
+      <p>從上面的設定出發，一次只改一項，最少要改多少才能讓這個政黨多至少一席？</p>
+      <label className="pick">
+        政黨
+        <select
+          id="one-more"
+          value={party?.id ?? 0}
+          onChange={(e) => setPicked(Number(e.target.value))}
+        >
+          <option value={0}>請選擇</option>
+          {election.parties
+            .filter((p) => p.votes)
+            .toSorted((a, b) => b.votes - a.votes)
+            .map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+        </select>
+      </label>
+      {party && !changes.length && (
+        <p className="reason">在可調整的範圍內，只改一項無法讓{party.name}增加席次。</p>
+      )}
+      {changes.length > 0 && (
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">改哪一項</th>
+                <th scope="col">該黨席次</th>
+                <th scope="col">總席次</th>
+                <th scope="col">試試看</th>
+              </tr>
+            </thead>
+            <tbody>
+              {changes.map((x) => (
+                <tr key={x.item + x.to}>
+                  <th scope="row">
+                    {x.item}
+                    <small>
+                      {x.from} → {x.to}
+                    </small>
+                  </th>
+                  <td>
+                    {x.before} → {x.after}
+                  </td>
+                  <td>{x.total}</td>
+                  <td>
+                    <button
+                      type="button"
+                      aria-label={`套用：${x.item}改為${x.to}`}
+                      onClick={() => change(x.patch)}
+                    >
+                      套用
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {changes.length > 0 && (
+        <p className="note">
+          門檻以 0.5 個百分點、席次以 1 席為單位尋找。不同項目無法比較大小，所以逐項列出。
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -308,6 +389,7 @@ export function Lab() {
               </details>
             </>
           )}
+          {result && <OneMore view={view} change={change} />}
           <p className="limit">
             這是「選票不變、規則改變」的計算。實際換制度時，政黨提名和選民投票方式也會改變，所以這不是預測。
           </p>

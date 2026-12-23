@@ -1,4 +1,4 @@
-/** 自動產生一批選區圖並計算分布。純函式，由 ensemble.worker.ts 在背景執行。 */
+/** 自動產生一批選區圖並計算分布。純函式，由 background.worker.ts 在背景執行。 */
 import {
   Generator,
   leaderOf,
@@ -32,7 +32,7 @@ export interface Ensemble {
 export function ensemble(
   c: County,
   options: EnsembleOptions,
-  onProgress: (done: number) => void = () => {},
+  onProgress: (part: number) => void = () => {},
   chains = CHAINS,
 ): Ensemble {
   const graph = graphOf(c);
@@ -60,7 +60,7 @@ export function ensemble(
           tallyPlan(plan, c.votes[source], c.seats).map((v) => leaderOf(v).key),
         );
     }
-    onProgress(out.plans.length);
+    onProgress((chain + 1) / chains);
   }
   return out;
 }
