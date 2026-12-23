@@ -1,0 +1,26 @@
+{
+  "cec/votedata.zip": {
+    "url": "https://data.cec.gov.tw/選舉資料庫/votedata.zip",
+    "downloaded_at": "2026-12-23T10:18:47+00:00",
+    "bytes": 110316470,
+    "sha256": "84740535b1f4a9a8fec8ebfe8f7577889837b7639cd7f5e40ef8826c6ab2f69a"
+  },
+  "cec/stations_2024.csv": {
+    "url": "https://data.cec.gov.tw/第16任總統副總統及第11屆立法委員選舉投開票所/113.csv",
+    "downloaded_at": "2026-12-23T10:18:49+00:00",
+    "bytes": 1758187,
+    "sha256": "7fcbda6b67f38ee500a719fd4dfb291ec0edba8ee5790833079663c22aed5f23"
+  },
+  "cec/stations_2014.csv": {
+    "url": "https://data.cec.gov.tw/103年地方公職人員選舉投開票所設置地點/103年.csv",
+    "downloaded_at": "2026-12-23T10:18:51+00:00",
+    "bytes": 1817347,
+    "sha256": "503fd6f9574e50eca013e6dd6026fd414946be0946c88ed96e1bed580bbf6017"
+  },
+  "cec/legislative_districts_11.csv": {
+    "url": "https://data.cec.gov.tw/第11屆立法委員選舉區範圍/立法委員選舉區範圍.csv",
+    "downloaded_at": "2026-12-23T10:18:51+00:00",
+    "bytes": 15854,
+    "sha256": "8141cc1cf12b9afb4cf8d10d44ee992bf33c4c6c5090e79a71a08dc0bb8ce1ba"
+  }
+}

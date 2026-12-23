@@ -1,0 +1,20 @@
+[project]
+name = "taiwan-election-lab"
+version = "0.0.0"
+description = "台灣選舉資料平台與選制實驗室：資料管線"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

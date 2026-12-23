@@ -1,0 +1,26 @@
+# 原始資料本身的矛盾。不修改原始檔；status 說明目前的處理方式。
+- id: cec-2016-indigenous-incomplete
+  files:
+    - voteData/2016總統立委/山地立委/elctks_T3.csv
+    - voteData/2016總統立委/平地立委/elctks_T2.csv
+  problem: 各有 4,396 個投票所在 elprof 有概況，但 elctks 沒有得票列。
+  evidence: docs/cec_inventory.csv 的 station_without_votes 欄；old/ 資料夾同名檔案為 0。
+  status: 待處理。建議改用 old/ 資料夾，並建立新舊行政區代碼對照。
+
+- id: cec-2009-zhubei-council-village-rows
+  files: [voteData/20091205-縣市長縣市議員及鄉鎮長/區域議員/elprof.csv]
+  problem: 新竹縣竹北市新崙里（0009）與竹仁里（0011）的村里彙總列，與投票所加總不符。
+  evidence: 新崙里有效票，彙總列 6120、投票所加總 3014；竹仁里為 972 與 4078。候選人得票加總與投票所列一致。
+  status: 待處理。建議以投票所列為準，不使用這兩個彙總列。
+
+- id: cec-2009-zhubei-mayor-ballots-cast
+  files: [voteData/20091205-縣市長縣市議員及鄉鎮長/鄉鎮市長/elprof.csv]
+  problem: 新竹縣竹北市竹北里（0010）彙總列的投票數為 4103，但有效票 3799 加無效票 172 為 3971。
+  evidence: 投票所列加總的投票數為 3971。
+  status: 待處理。建議以投票所列為準。
+
+- id: cec-2010-village-chief-hsinchu-city-ballots-cast
+  files: [voteData/2010村里長/elprof.csv]
+  problem: 新竹市東區、北區、香山區（001、002、003）三個彙總列的投票數大於選舉人數。
+  evidence: 例如東區的投票數為 332798，選舉人數為 136682，有效票加無效票為 39309。
+  status: 待處理。這份檔案沒有投票所列，無法從檔案內部判斷正確值。
