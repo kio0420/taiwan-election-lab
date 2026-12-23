@@ -274,5 +274,23 @@
     "downloaded_at": "2026-12-23T10:28:54+00:00",
     "bytes": 3181,
     "sha256": "8d742cf7539c654f8bff8704649625baef31848ea9723a7c67aeffc7f3953463"
+  },
+  "atlas/counties-10t.json": {
+    "url": "https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/counties-10t.json",
+    "downloaded_at": "2026-12-23T10:30:43+00:00",
+    "bytes": 143939,
+    "sha256": "cd4be67df3c7497d3dd49106b17e6f337aeb2466140e4499287799892c15ac7b"
+  },
+  "atlas/towns-10t.json": {
+    "url": "https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/towns-10t.json",
+    "downloaded_at": "2026-12-23T10:30:43+00:00",
+    "bytes": 512094,
+    "sha256": "250f63cdef76679b67d2a34633a69355c8f1180ae6b55407e6c87789940feab0"
+  },
+  "atlas/villages-10t.json": {
+    "url": "https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/villages-10t.json",
+    "downloaded_at": "2026-12-23T10:30:44+00:00",
+    "bytes": 4193069,
+    "sha256": "9d8aa6b9c4b98c50543d332c8b5426d4d45050f88676403a54e48571daefd4b5"
   }
 }

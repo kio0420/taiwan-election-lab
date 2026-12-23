@@ -1,0 +1,18 @@
+{
+  "name": "taiwan-election-lab",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "check": "biome ci apps && npm run -w apps/web typecheck && npm test",
+    "format": "biome check --write apps",
+    "test": "npm run -w apps/web test",
+    "dev": "npm run -w apps/web dev",
+    "build": "npm run -w apps/web build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "files": { "includes": ["apps/**", "!**/dist", "!**/public/data"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 }
+}

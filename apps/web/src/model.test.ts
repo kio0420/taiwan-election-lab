@@ -1,0 +1,107 @@
+import { describe, expect, it } from "vitest";
+import {
+  breaks,
+  byDistrict,
+  classOf,
+  lead,
+  type Option,
+  parseHash,
+  type Station,
+  sum,
+  tint,
+  toCell,
+  toHash,
+  villageCells,
+} from "./model";
+
+// 合成數字，只用來測邏輯。
+const options: Option[] = [1, 16, 999, 999].map((party, i) => ({
+  no: i + 1,
+  name: `候選人${i}`,
+  party,
+  district: null,
+  seats: 0,
+}));
+const station = (n: string, g: string[], r: Record<string, number>, m = false): Station => {
+  const v = Object.values(r).reduce((a, b) => a + b, 0);
+  return { n, p: "", a: "", t: "", g, m, e: v * 2, c: v + 1, v, i: 1, r };
+};
+
+describe("villageCells", () => {
+  it("加總同一村里的投票所", () => {
+    const cell = villageCells("president", [
+      station("1", ["A"], { 0: 10, 1: 5 }),
+      station("2", ["A"], { 0: 1 }),
+    ]).A;
+    expect(cell).toMatchObject({ kind: "ok", tally: { v: 16, r: { 0: 11, 1: 5 } } });
+  });
+
+  it("有合併投票所的村里不顯示得票率，即使還有自己的投票所", () => {
+    const cells = villageCells("ly_highland", [
+      station("1", ["A"], { 0: 50 }),
+      station("2", ["A", "B"], { 0: 20 }, true),
+    ]);
+    expect(cells).toEqual({ A: { kind: "merged" }, B: { kind: "merged" } });
+  });
+});
+
+it("只在原住民選舉遮蔽過少的票數", () => {
+  const few = station("1", ["A"], { 0: 9 });
+  expect(toCell("ly_lowland", few).kind).toBe("few");
+  expect(toCell("president", few).kind).toBe("ok");
+  expect(toCell("president", undefined).kind).toBe("none");
+});
+
+it("領先以政黨合計計算，同票沒有領先者", () => {
+  expect(lead(station("1", [], { 0: 40, 2: 30, 3: 30 }), options)).toEqual({
+    party: 999,
+    margin: 20,
+  });
+  expect(lead(station("1", [], { 0: 5, 1: 5 }), options).party).toBeNull();
+  expect(lead(sum([]), options).party).toBeNull();
+});
+
+it("候選人得票率以所屬選舉區為分母", () => {
+  const split = options.map((o, i) => ({ ...o, district: i < 2 ? "第01選區" : "第02選區" }));
+  const groups = byDistrict(station("1", [], { 0: 30, 1: 10, 2: 5, 3: 15 }), split);
+  expect(groups.map((g) => [g.district, g.rows.map((r) => r.pct)])).toEqual([
+    ["第01選區", [75, 25]],
+    ["第02選區", [75, 25]],
+  ]);
+});
+
+it("刻度涵蓋全部數值且不超過 5 級", () => {
+  for (const values of [
+    [61.2, 78.9],
+    [0, 100],
+    [3, 3],
+    [0.1, 0.4],
+    [68, 72.5],
+  ]) {
+    const b = breaks(values);
+    expect(b.length).toBeLessThanOrEqual(5);
+    expect(b[0]).toBeLessThanOrEqual(Math.min(...values));
+    expect(classOf(Math.max(...values), b)).toBe(b.length - 1);
+  }
+});
+
+it("網址可還原設定，並忽略不合法的值", () => {
+  const view = {
+    contest: "ly_party",
+    metric: "share",
+    party: 350,
+    area: "65000010",
+    dots: true,
+  } as const;
+  expect(parseHash(toHash(view))).toEqual(view);
+  expect(parseHash("#m=bogus&a=../x&p=abc")).toMatchObject({
+    metric: "leader",
+    area: "",
+    party: 0,
+  });
+});
+
+it("tint", () => {
+  expect(tint("#1f5fbf", 1)).toBe("#1f5fbf");
+  expect(tint("#000000", 0)).toBe("#ffffff");
+});

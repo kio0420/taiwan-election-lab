@@ -25,6 +25,12 @@ SOURCES = {
     "cec/legislative_districts_11.csv": CEC + "第11屆立法委員選舉區範圍/立法委員選舉區範圍.csv",
 }
 
+# 開發用簡化界圖（MIT，轉製自國土測繪中心村里界圖）。取得官方 SHP 後改用官方檔。
+ATLAS = "https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/"
+SOURCES |= {
+    f"atlas/{f}-10t.json": f"{ATLAS}{f}-10t.json" for f in ("counties", "towns", "villages")
+}
+
 # 中選會選舉資料庫網站的全國與縣市總數，只用來獨立核對，不併入發布資料。
 CEC_DB = "https://db.cec.gov.tw/static/elections/data/"
 OFFICIAL_2024 = {
@@ -67,7 +73,7 @@ def fetch(url: str, dest: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         part = Path(tmp) / "part"
         cmd = ["curl", "-fsSL", "--retry", "3", "--max-redirs", "5", "-b", "", "-o", str(part)]
-        subprocess.run([*cmd, quote(url, safe=":/?=&%")], check=True)
+        subprocess.run([*cmd, quote(url, safe=":/?=&%@")], check=True)
         shutil.move(part, dest)
     dest.chmod(0o444)
 
