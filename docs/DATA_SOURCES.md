@@ -127,6 +127,8 @@ SPEC 提到的實價登錄屬第二階段，這次沒有盤點。
 | 用途 | 來源 | 授權 |
 |---|---|---|
 | 逐里人口，107 年起 | [村里戶數、單一年齡人口（新增區域代碼）](https://data.gov.tw/dataset/77132)，API `ODRP014` | 政府資料開放授權條款第 1 版 |
+| 逐里人口按原住民身分，2024 年 1 月 | [現住人口數按性別及原住民身分分（新增區域代碼）](https://data.gov.tw/dataset/77145)，API `ODRP013` | 政府資料開放授權條款第 1 版 |
+| 較細的村里界圖，補漏用 | npm `taiwan-atlas` 0.0.1 版 `villages-mercator-10t.json` | MIT |
 | 逐里人口，106 年 | [村里戶數、單一年齡人口](https://data.gov.tw/dataset/32973)，API `ODRP005` | 未逐一確認 |
 | 臺南市 107 年新舊里對照 | [臺南市里鄰編組及調整情形](https://bca.tainan.gov.tw/cl.aspx?n=26552)，37 區 PDF | 網站文件，只取變動事實 |
 | 其他縣市的調整 | [`data/village_changes.csv`](../data/village_changes.csv)，逐筆附連結 | 只取變動事實 |

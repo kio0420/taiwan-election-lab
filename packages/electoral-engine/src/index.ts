@@ -2,6 +2,7 @@ import { allocate, percentUnits } from "./allocate";
 import { compensate } from "./mmp";
 import type { ElectionInput, PartyId, PartySeats, SeatResult, SystemConfig } from "./types";
 
+export * from "./districts";
 export * from "./official";
 export * from "./types";
 

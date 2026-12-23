@@ -717,3 +717,98 @@ tr[aria-current] {
     padding-inline: 16px;
   }
 }
+.map-mark {
+  min-width: 28px;
+  padding: 1px 7px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 20px;
+  border: 0;
+  background: #fff;
+}
+.palette legend {
+  float: left;
+  padding: 0 8px 0 0;
+}
+.palette button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #8b8f98;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.palette button[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: -1px;
+}
+.palette .undo {
+  padding: 0 14px;
+  background: #fff;
+}
+button:disabled {
+  color: #767a83;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+.palette .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: 8px;
+}
+.verdict {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: #f4f4f1;
+}
+.verdict ul,
+.rules {
+  padding-left: 20px;
+  list-style: disc;
+}
+aside .actions {
+  margin-top: 10px;
+}
+.districts td,
+.districts thead th:nth-child(n + 2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.districts td small {
+  display: block;
+}
+.assign li {
+  border-bottom: 1px solid var(--line);
+}
+.assign label {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+.assign small {
+  display: block;
+}
+@media (max-width: 860px) {
+  .palette {
+    padding-inline: 16px;
+  }
+  .stage:has(.palette) {
+    height: 88vh;
+  }
+}

@@ -28,11 +28,13 @@ import {
 import { Children, REASON, Result, Stations } from "./Panel";
 import { type Pane, usePane } from "./pane";
 import { partyColor, partyShort } from "./parties";
+import { isDraw } from "./plan";
 import { isVillage } from "./profile";
 import { Search } from "./Search";
 
 const MapView = lazy(() => import("./MapView").then((m) => ({ default: m.MapView })));
 const VillagePage = lazy(() => import("./VillagePage").then((m) => ({ default: m.VillagePage })));
+const Redraw = lazy(() => import("./Redraw").then((m) => ({ default: m.Redraw })));
 const Lab = lazy(() => import("./Lab").then((m) => ({ default: m.Lab })));
 
 const NEUTRAL = "#5b4a8a"; // 投票率用色，避開三個主要政黨色
@@ -195,7 +197,8 @@ function paintAreas(
   };
 }
 
-const pageOf = (hash: string) => (isLab(hash) ? "lab" : isVillage(hash) ? "village" : "map");
+const pageOf = (hash: string) =>
+  isLab(hash) ? "lab" : isDraw(hash) ? "draw" : isVillage(hash) ? "village" : "map";
 
 export function App() {
   const [page, setPage] = useState(() => pageOf(location.hash));
@@ -212,7 +215,13 @@ export function App() {
   if (page === "map") return <MapPage />;
   return (
     <Suspense fallback={<main className="message">載入中…</main>}>
-      {page === "lab" ? <Lab key={visit} /> : <VillagePage />}
+      {page === "lab" ? (
+        <Lab key={visit} />
+      ) : page === "draw" ? (
+        <Redraw key={visit} />
+      ) : (
+        <VillagePage />
+      )}
     </Suspense>
   );
 }

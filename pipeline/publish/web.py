@@ -14,7 +14,7 @@ import polars as pl
 from pipeline.crosswalk import check
 from pipeline.elections import KINDS, YEARS, Year
 from pipeline.names import same_village
-from pipeline.publish import village
+from pipeline.publish import redraw, village
 from pipeline.publish.files import dump
 from pipeline.publish.topo import decode_arcs, largest_part_centroid, polygons
 from pipeline.validate import run
@@ -247,6 +247,7 @@ def main() -> int:
             errors += found
         shapes.result()
     errors += village.main(WEB)
+    errors += redraw.main(WEB)
     if errors:
         print("\n".join(errors[:20]), file=sys.stderr)
         return 1

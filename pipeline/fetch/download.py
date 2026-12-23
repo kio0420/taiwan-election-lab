@@ -35,6 +35,11 @@ SOURCES |= {
     f"atlas/{f}-10t.json": f"{ATLAS}{f}-10t.json" for f in ("counties", "towns", "villages")
 }
 
+# 舊版簡化程度較低，用來補上新版漏掉的小里（只用於選區重畫的鄰接與圖形）
+SOURCES["atlas/villages-fine.json"] = (
+    "https://cdn.jsdelivr.net/npm/taiwan-atlas@0.0.1/villages-mercator-10t.json"
+)
+
 # 中選會選舉資料庫網站的數字，只用來獨立核對，不併入發布資料。
 CEC_DB = "https://db.cec.gov.tw/static/elections/data/"
 NATION = "00_000_00_000_0000"
@@ -112,6 +117,10 @@ SOURCES |= {
     for month in RIS_MONTHS
     for page in (1, 2, 3, 4)
 }
+# 逐里人口按原住民身分分（ODRP013）。區域立委的人口基準要扣除原住民人口（選罷法第 35 條）
+SOURCES |= {
+    f"ris_status/11301-{page}.json.gz": f"{RIS}ODRP013/11301?page={page}" for page in (1, 2, 3, 4)
+}
 
 
 def sha256(path: Path) -> str:
@@ -132,7 +141,7 @@ def fetch(url: str, dest: Path) -> None:
         part = Path(tmp) / "part"
         cmd = ["curl", "-fsSL", "--retry", "3", "--max-redirs", "5", "-b", "", "-o", str(part)]
         subprocess.run([*cmd, quote(url, safe=":/?=&%@")], check=True)
-        if dest.parts[-2] == "ris" and (error := ris_error(part.read_bytes())):
+        if dest.parts[-2].startswith("ris") and (error := ris_error(part.read_bytes())):
             raise ValueError(f"{dest.name}：{error}")
         if dest.suffix == ".gz":  # 每月約 40 MB，壓縮後保存；mtime 固定，雜湊才可重現
             dest.write_bytes(gzip.compress(part.read_bytes(), mtime=0))

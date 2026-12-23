@@ -40,6 +40,12 @@ interface Props {
   selected: string;
   showLabels: boolean;
   onPick: (code: string) => void;
+  /** 粗界線，例如選區之間 */
+  borders?: [number, number][][];
+  /** 固定顯示的標籤 */
+  marks?: { at: [number, number]; text: string }[];
+  /** 有值時拖曳是塗選而不是移動地圖；first 表示一筆的開始 */
+  brush?: ((code: string, first: boolean) => void) | undefined;
 }
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
@@ -72,11 +78,24 @@ function hideOverlaps(markers: { el: HTMLElement; weight: number }[]) {
   }
 }
 
-export function MapView({ base, shapes, paint, selected, showLabels, onPick, group }: Props) {
+export function MapView({
+  base,
+  shapes,
+  paint,
+  selected,
+  showLabels,
+  onPick,
+  group,
+  borders,
+  marks,
+  brush,
+}: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibre>(null);
   const pick = useRef(onPick);
   pick.current = onPick;
+  const paintOver = useRef(brush);
+  paintOver.current = brush;
   const details = useRef(paint);
   details.current = paint;
   const [ready, setReady] = useState(false);
@@ -95,6 +114,7 @@ export function MapView({ base, shapes, paint, selected, showLabels, onPick, gro
             base: { type: "geojson", data: EMPTY },
             areas: { type: "geojson", data: EMPTY },
             dots: { type: "geojson", data: EMPTY },
+            borders: { type: "geojson", data: EMPTY },
           },
           layers: [
             { id: "sea", type: "background", paint: { "background-color": "#f4f4f1" } },
@@ -116,6 +136,13 @@ export function MapView({ base, shapes, paint, selected, showLabels, onPick, gro
               type: "line",
               source: "areas",
               paint: { "line-color": "#ffffff", "line-width": 1 },
+            },
+            {
+              id: "borders",
+              type: "line",
+              source: "borders",
+              layout: { "line-cap": "round" },
+              paint: { "line-color": "#16181d", "line-width": 2.5 },
             },
             {
               id: "selected",
@@ -158,8 +185,39 @@ export function MapView({ base, shapes, paint, selected, showLabels, onPick, gro
     };
     m.on("click", (e) => {
       const code = at(e.point);
-      if (code) pick.current(code);
+      if (code && !paintOver.current) pick.current(code);
     });
+    // 塗選：兩次事件之間補點，快速拖曳才不會漏掉中間的村里
+    let from: { x: number; y: number } | undefined;
+    const start = (point: { x: number; y: number }) => {
+      if (!paintOver.current) return;
+      from = point;
+      const code = at(point);
+      paintOver.current(code ?? "", true);
+    };
+    const stroke = (to: { x: number; y: number }) => {
+      if (!from || !paintOver.current) return;
+      const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 6);
+      const hit = new Set<string>();
+      for (let i = 1; i <= steps; i++) {
+        const code = at({
+          x: from.x + ((to.x - from.x) * i) / steps,
+          y: from.y + ((to.y - from.y) * i) / steps,
+        });
+        if (code) hit.add(code);
+      }
+      for (const code of hit) paintOver.current(code, false);
+      from = to;
+    };
+    const stop = () => {
+      from = undefined;
+    };
+    m.on("mousedown", (e) => e.originalEvent.button === 0 && start(e.point));
+    m.on("mousemove", (e) => (e.originalEvent.buttons & 1 ? stroke(e.point) : stop()));
+    m.on("mouseup", stop);
+    m.on("touchstart", (e) => (e.points.length === 1 ? start(e.point) : stop()));
+    m.on("touchmove", (e) => (e.points.length === 1 ? stroke(e.point) : stop()));
+    m.on("touchend", stop);
     m.on("mousemove", (e) => {
       const code = at(e.point);
       const text = code && details.current[code]?.detail;
@@ -187,6 +245,36 @@ export function MapView({ base, shapes, paint, selected, showLabels, onPick, gro
   useEffect(() => {
     if (ready && base) map.current?.getSource<GeoJSONSource>("base")?.setData(base);
   }, [ready, base]);
+
+  const brushing = Boolean(brush);
+  useEffect(() => {
+    if (!ready) return;
+    if (brushing) map.current?.dragPan.disable();
+    else map.current?.dragPan.enable();
+  }, [ready, brushing]);
+
+  useEffect(() => {
+    if (!ready || !borders) return;
+    map.current?.getSource<GeoJSONSource>("borders")?.setData({
+      type: "Feature",
+      properties: {},
+      geometry: { type: "MultiLineString", coordinates: borders },
+    });
+  }, [ready, borders]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m || !marks) return;
+    const added = marks.map(({ at, text }) => {
+      const el = document.createElement("div");
+      el.className = "map-mark";
+      el.textContent = text;
+      return new Marker({ element: el }).setLngLat(at).addTo(m);
+    });
+    return () => {
+      for (const marker of added) marker.remove();
+    };
+  }, [ready, marks]);
 
   // 換地區時移動鏡頭；只換指標時不動
   useEffect(() => {

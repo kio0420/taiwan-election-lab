@@ -5212,5 +5212,35 @@
     "downloaded_at": "2026-12-23T14:29:23+00:00",
     "bytes": 790292,
     "sha256": "70c5df5a47345c0c1d7091f21af2ce01bfa2e1038b362354bd97fbcca95a6d6d"
+  },
+  "atlas/villages-fine.json": {
+    "url": "https://cdn.jsdelivr.net/npm/taiwan-atlas@0.0.1/villages-mercator-10t.json",
+    "downloaded_at": "2026-12-23T22:30:01+00:00",
+    "bytes": 7794453,
+    "sha256": "743084df74b5f6a04a76fe2fe6715c408fb84aae9ca9f5d1aec0292b5f52d4fb"
+  },
+  "ris_status/11301-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP013/11301?page=1",
+    "downloaded_at": "2026-12-23T22:30:06+00:00",
+    "bytes": 67965,
+    "sha256": "9eb7bffd5770ff725246db3c6d6c89d26651dadeefbf059db43c20df61952354"
+  },
+  "ris_status/11301-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP013/11301?page=2",
+    "downloaded_at": "2026-12-23T22:30:06+00:00",
+    "bytes": 66036,
+    "sha256": "3d17f28112199543a859c99fa998a12ce1ded9ca108512975c7e0b396de5619e"
+  },
+  "ris_status/11301-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP013/11301?page=3",
+    "downloaded_at": "2026-12-23T22:30:06+00:00",
+    "bytes": 63987,
+    "sha256": "05fc72b4c93f73d4415f16272fd9c086756ba6aed5a09ac61c1f47c971e2e829"
+  },
+  "ris_status/11301-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP013/11301?page=4",
+    "downloaded_at": "2026-12-23T22:30:06+00:00",
+    "bytes": 57169,
+    "sha256": "945981360fa58d0af1e1c41b0423d9fddd72e0847b3b784059b27f5e8caa759d"
   }
 }

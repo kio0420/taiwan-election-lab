@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const TITLE = { map: "台灣選舉地圖", lab: "選制實驗室", village: "村里檔案" };
+const TITLE = { map: "台灣選舉地圖", lab: "選制實驗室", village: "村里檔案", draw: "選區重畫" };
 
 /** 各頁面共用的頁首。 */
 export function Header({
@@ -8,7 +8,7 @@ export function Header({
   subtitle,
   children,
 }: {
-  page: "map" | "lab" | "village";
+  page: keyof typeof TITLE;
   subtitle: string;
   children?: ReactNode;
 }) {
@@ -22,6 +22,9 @@ export function Header({
         </a>
         <a href="#lab" aria-current={page === "lab" ? "page" : undefined}>
           選制實驗室
+        </a>
+        <a href="#draw" aria-current={page === "draw" ? "page" : undefined}>
+          選區重畫
         </a>
       </nav>
       {children}
