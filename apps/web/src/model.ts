@@ -202,6 +202,9 @@ export interface View {
   party: number;
   area: string;
   dots: boolean;
+  /** 並排比較的另一次選舉；year2 為 0 表示只有一張地圖 */
+  year2: number;
+  contest2: string;
 }
 
 export const DEFAULT_VIEW: View = {
@@ -211,6 +214,8 @@ export const DEFAULT_VIEW: View = {
   party: 0,
   area: "",
   dots: false,
+  year2: 0,
+  contest2: "",
 };
 
 export function parseHash(hash: string): View {
@@ -218,13 +223,16 @@ export function parseHash(hash: string): View {
   const metric = q.get("m") ?? "";
   const area = q.get("a") ?? "";
   const year = Number(q.get("y"));
+  const year2 = Number(q.get("y2"));
   return {
     year: YEARS.includes(year) ? year : DEFAULT_VIEW.year,
     contest: q.get("c") ?? DEFAULT_VIEW.contest,
-    metric: metric in METRICS ? (metric as Metric) : DEFAULT_VIEW.metric,
+    metric: Object.hasOwn(METRICS, metric) ? (metric as Metric) : DEFAULT_VIEW.metric,
     party: Number(q.get("p")) || 0,
     area: /^(\d{5}|\d{8}|\d{11})$/.test(area) ? area : "",
     dots: q.get("d") === "1",
+    year2: YEARS.includes(year2) ? year2 : 0,
+    contest2: YEARS.includes(year2) ? (q.get("c2") ?? "") : "",
   };
 }
 
@@ -233,5 +241,9 @@ export function toHash(v: View): string {
   if (v.party) q.set("p", String(v.party));
   if (v.area) q.set("a", v.area);
   if (v.dots) q.set("d", "1");
+  if (v.year2) {
+    q.set("y2", String(v.year2));
+    q.set("c2", v.contest2);
+  }
   return `#${q}`;
 }

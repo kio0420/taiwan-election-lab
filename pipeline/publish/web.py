@@ -6,12 +6,16 @@ import shutil
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import polars as pl
 
+from pipeline.crosswalk import check
 from pipeline.elections import KINDS, YEARS, Year
 from pipeline.names import same_village
+from pipeline.publish import village
+from pipeline.publish.files import dump
 from pipeline.publish.topo import decode_arcs, largest_part_centroid, polygons
 from pipeline.validate import run
 from pipeline.validate.run import Tables, load, of_kind
@@ -20,11 +24,6 @@ ATLAS = Path("data/raw/atlas")
 WEB = Path("apps/web/public/data")
 # 地圖顯示的選舉。代表與村里長各選舉區太小，地圖看不出意義，只解析不發布
 SHOWN = [k for k in KINDS if not k.startswith(("rep_", "village_"))]
-
-
-def dump(path: Path, data: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 
 def features(name: str, code_key: str) -> dict[str, dict]:
@@ -234,19 +233,24 @@ def main() -> int:
     if run.main(list(YEARS)):
         print("驗證未通過，停止發布。", file=sys.stderr)
         return 1
+    if check.main():
+        print("對應表檢查未通過，停止發布。", file=sys.stderr)
+        return 1
     if WEB.exists():
         shutil.rmtree(WEB)
     errors = []
-    with ProcessPoolExecutor(max_workers=3) as pool:
+    # Polars 已開執行緒，用 fork 複製程序會卡死
+    with ProcessPoolExecutor(max_workers=3, mp_context=get_context("spawn")) as pool:
         shapes = pool.submit(build_shapes)
         for summary, found in pool.map(build, YEARS):
             print(summary)
             errors += found
         shapes.result()
+    errors += village.main(WEB)
     if errors:
         print("\n".join(errors[:20]), file=sys.stderr)
         return 1
-    print("網站檔案從投票所加總到全國：零誤差")
+    print("網站檔案從投票所加總到全國：零誤差；檔案頁換算前後票數相同")
     size = sum(p.stat().st_size for p in WEB.rglob("*.json"))
     print(f"網站資料共 {size / 1e6:.1f} MB")
     return 0

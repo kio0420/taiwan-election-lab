@@ -95,9 +95,14 @@ it("網址可還原設定，並忽略不合法的值", () => {
     party: 350,
     area: "65000010",
     dots: true,
+    year2: 2016,
+    contest2: "president",
   } as const;
   expect(parseHash(toHash(view))).toEqual(view);
-  expect(parseHash("#y=1999&m=bogus&a=../x&p=abc")).toMatchObject({
+  const single = { ...view, year2: 0, contest2: "" };
+  expect(parseHash(toHash(single))).toEqual(single);
+  expect(parseHash("#y=2024&y2=1999&c2=x")).toMatchObject({ year2: 0, contest2: "" });
+  expect(parseHash("#y=1999&m=toString&a=../x&p=abc")).toMatchObject({
     year: 2024,
     metric: "leader",
     area: "",

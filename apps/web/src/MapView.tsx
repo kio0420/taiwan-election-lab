@@ -25,7 +25,15 @@ export interface Paint {
   weight: number;
 }
 
+/** 同步移動的一組地圖。busy 避免互相觸發。 */
+export interface MapGroup {
+  maps: Set<MapLibre>;
+  busy: boolean;
+}
+
 interface Props {
+  /** 並排時共用的群組 */
+  group?: MapGroup;
   base: Shapes | undefined;
   shapes: Shapes | undefined;
   paint: Record<string, Paint>;
@@ -64,7 +72,7 @@ function hideOverlaps(markers: { el: HTMLElement; weight: number }[]) {
   }
 }
 
-export function MapView({ base, shapes, paint, selected, showLabels, onPick }: Props) {
+export function MapView({ base, shapes, paint, selected, showLabels, onPick, group }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibre>(null);
   const pick = useRef(onPick);
@@ -159,13 +167,22 @@ export function MapView({ base, shapes, paint, selected, showLabels, onPick }: P
       setTip(text ? { x: e.point.x, y: e.point.y, text } : undefined);
     });
     m.on("mouseout", () => setTip(undefined));
+    m.on("move", () => {
+      if (!group || group.busy) return;
+      group.busy = true;
+      const camera = { center: m.getCenter(), zoom: m.getZoom() };
+      for (const other of group.maps) if (other !== m) other.jumpTo(camera);
+      group.busy = false;
+    });
+    group?.maps.add(m);
     map.current = m;
     return () => {
+      group?.maps.delete(m);
       map.current = null;
       setReady(false);
       m.remove();
     };
-  }, []);
+  }, [group]);
 
   useEffect(() => {
     if (ready && base) map.current?.getSource<GeoJSONSource>("base")?.setData(base);

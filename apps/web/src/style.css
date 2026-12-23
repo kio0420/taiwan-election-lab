@@ -548,3 +548,172 @@ footer a {
     width: 100%;
   }
 }
+.maps {
+  flex: 1;
+  display: grid;
+  min-height: 0;
+}
+.maps.two {
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.map-slot {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.map-title {
+  padding: 6px 12px;
+  font-weight: 600;
+}
+.compare td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.compare thead th:nth-child(n + 2) {
+  text-align: right;
+}
+.compare th small {
+  display: block;
+  font-weight: 400;
+}
+.compare th a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+tr[aria-current] {
+  background: #efefea;
+}
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+.profile {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+}
+.profile > nav {
+  display: flex;
+  gap: 18px;
+}
+.profile > nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--soft);
+}
+.callout {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #f4f4f1;
+}
+.pick {
+  display: block;
+  max-width: 260px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.pick select {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+}
+.profile th,
+.profile td {
+  padding: 8px 12px 8px 0;
+  white-space: nowrap;
+}
+.profile thead th:nth-child(n + 2) {
+  text-align: right;
+}
+.profile td {
+  text-align: right;
+}
+.profile td.kind {
+  min-width: 7em;
+  white-space: normal;
+}
+.profile td small {
+  display: block;
+}
+.chart {
+  position: relative;
+  margin: 0;
+}
+.chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: 14px;
+}
+.chart svg {
+  display: block;
+  touch-action: pan-y;
+}
+.chart text {
+  font-size: 13px;
+  fill: var(--soft);
+}
+.chart .end {
+  font-weight: 600;
+  fill: var(--ink);
+}
+.chart .grid {
+  stroke: #e6e6e1;
+}
+.chart .cross {
+  stroke: #8b8f98;
+}
+.line-key {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: 4px;
+}
+.chart-tip {
+  position: absolute;
+  top: 34px;
+  display: grid;
+  padding: 8px 12px;
+  border: 1px solid #8b8f98;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+.log li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.log a {
+  color: inherit;
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .maps.two {
+    grid-template-columns: 1fr;
+  }
+  .stage:has(.two) {
+    height: 104vh;
+  }
+  .profile {
+    padding-inline: 16px;
+  }
+}

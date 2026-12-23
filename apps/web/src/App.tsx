@@ -1,8 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { useData } from "./data";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { CompareTable, ProfileLinks } from "./Compare";
+import { sideBySide } from "./comparison";
 import { Header } from "./Header";
 import { isLab } from "./lab";
-import type { Paint, Shapes } from "./MapView";
+import type { MapGroup, Paint } from "./MapView";
 import {
   breaks,
   type Cell,
@@ -10,11 +11,9 @@ import {
   classOf,
   lead,
   METRICS,
-  type Meta,
   type Metric,
   parseHash,
   partyVotes,
-  type Station,
   share,
   type Tally,
   tint,
@@ -22,16 +21,18 @@ import {
   toHash,
   turnout,
   type View,
-  villageCells,
   YEARS,
   yearName,
   yearTitle,
 } from "./model";
 import { Children, REASON, Result, Stations } from "./Panel";
+import { type Pane, usePane } from "./pane";
 import { partyColor, partyShort } from "./parties";
+import { isVillage } from "./profile";
 import { Search } from "./Search";
 
 const MapView = lazy(() => import("./MapView").then((m) => ({ default: m.MapView })));
+const VillagePage = lazy(() => import("./VillagePage").then((m) => ({ default: m.VillagePage })));
 const Lab = lazy(() => import("./Lab").then((m) => ({ default: m.Lab })));
 
 const NEUTRAL = "#5b4a8a"; // 投票率用色，避開三個主要政黨色
@@ -60,37 +61,58 @@ interface Legend {
   note?: string;
 }
 
+/** 色階與圓點大小的基準。並排時兩張圖共用，顏色才能直接比較。 */
+interface Scale {
+  limits: number[];
+  biggest: number;
+}
+
+const sizeOf = (t: Tally, contest: Contest, view: View, party: number) =>
+  view.metric === "votes" ? (partyVotes(t, contest.options).get(party) ?? 0) : t.e;
+const measure = (t: Tally, contest: Contest, view: View, party: number) =>
+  view.metric === "turnout" ? turnout(t) : share(partyVotes(t, contest.options).get(party) ?? 0, t);
+const tallies = (pane: Pane) =>
+  Object.values(pane.cells).flatMap((c) => (c.kind === "ok" ? [c.tally] : []));
+const needsParty = (metric: Metric) => metric === "share" || metric === "votes";
+
+function scaleOf(panes: Pane[], view: View, party: number): Scale {
+  const used = panes.filter((p) => !needsParty(view.metric) || p.ranked.includes(party));
+  const each = <T,>(f: (t: Tally, c: Contest) => T) =>
+    used.flatMap((p) => tallies(p).map((t) => f(t, p.contest)));
+  return {
+    limits: breaks(each((t, c) => measure(t, c, view, party))),
+    biggest: Math.max(1, ...each((t, c) => sizeOf(t, c, view, party))),
+  };
+}
+
 /** 依指標決定每個地區的顏色、圓點大小與圖例。 */
 function paintAreas(
-  cells: Record<string, Cell>,
-  names: Record<string, string>,
+  { cells, names, contest, meta, ranked }: Pane,
   view: View,
-  ranked: number[],
   party: number,
-  contest: Contest,
-  meta: Meta,
+  { limits, biggest }: Scale,
+  parties: Record<string, string>,
 ): { paint: Record<string, Paint>; legend: Legend } {
-  const ok = Object.values(cells).flatMap((c) => (c.kind === "ok" ? [c.tally] : []));
   const of = (t: Tally) => partyVotes(t, contest.options).get(party) ?? 0;
-  const partyName = partyShort(party, meta.parties);
-  const value = (t: Tally) => (view.metric === "turnout" ? turnout(t) : share(of(t), t));
-  const limits = breaks(ok.map(value));
+  const partyName = partyShort(party, parties);
+  const value = (t: Tally) => measure(t, contest, view, party);
   const hue = view.metric === "turnout" ? NEUTRAL : partyColor(party);
   const ramp = (i: number) => tint(hue, RAMP[limits.length > 1 ? i : 2] ?? 1);
-  const size = (t: Tally) => (view.metric === "votes" ? of(t) : t.e);
-  const biggest = Math.max(1, ...ok.map(size));
+  const size = (t: Tally) => sizeOf(t, contest, view, party);
   const useDots = view.dots || view.metric === "votes";
+  const absent = needsParty(view.metric) && ranked.length > 0 && !ranked.includes(party);
 
   const paint: Record<string, Paint> = {};
   const seen = new Set<number>();
   for (const [code, cell] of Object.entries(cells)) {
     const name = names[code] ?? code;
-    if (cell.kind !== "ok") {
+    if (cell.kind !== "ok" || absent) {
+      const why = cell.kind === "ok" ? `${partyName}未參選` : REASON[cell.kind];
       paint[code] = {
         color: NO_DATA,
         radius: null,
         label: name,
-        detail: `${name}：${REASON[cell.kind]}`,
+        detail: `${name}：${why}`,
         weight: 0,
       };
       continue;
@@ -173,22 +195,24 @@ function paintAreas(
   };
 }
 
+const pageOf = (hash: string) => (isLab(hash) ? "lab" : isVillage(hash) ? "village" : "map");
+
 export function App() {
-  const [lab, setLab] = useState(() => isLab(location.hash));
+  const [page, setPage] = useState(() => pageOf(location.hash));
   const [visit, setVisit] = useState(0);
   useEffect(() => {
     // 網址由外部改變（連結、上一頁、手動輸入）時重新讀取設定
     const read = () => {
-      setLab(isLab(location.hash));
+      setPage(pageOf(location.hash));
       setVisit((n) => n + 1);
     };
     addEventListener("hashchange", read);
     return () => removeEventListener("hashchange", read);
   }, []);
-  if (!lab) return <MapPage />;
+  if (page === "map") return <MapPage />;
   return (
     <Suspense fallback={<main className="message">載入中…</main>}>
-      <Lab key={visit} />
+      {page === "lab" ? <Lab key={visit} /> : <VillagePage />}
     </Suspense>
   );
 }
@@ -197,7 +221,6 @@ function MapPage() {
   const [view, change] = useView();
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const meta = useData<Meta>(`${view.year}/meta.json`, setError);
   if (error)
     return (
       <main className="message">
@@ -213,147 +236,155 @@ function MapPage() {
         </button>
       </main>
     );
-  if (!meta) return <main className="message">載入選舉資料中…</main>;
-  return <Explorer key={attempt} meta={meta} view={view} change={change} onError={setError} />;
+  return <Explorer key={attempt} view={view} change={change} onError={setError} />;
 }
 
+/** 選擇年份與選舉。 */
+function Picker({
+  id,
+  mark,
+  pane,
+  onYear,
+  onContest,
+}: {
+  id: string;
+  mark: string;
+  pane: Pane;
+  onYear: (year: number) => void;
+  onContest: (contest: string) => void;
+}) {
+  return (
+    <>
+      <label>
+        {mark}年份
+        <select
+          id={`year${id}`}
+          value={pane.meta.year}
+          onChange={(e) => onYear(Number(e.target.value))}
+        >
+          {YEARS.map((y) => (
+            <option key={y} value={y}>
+              {yearName(y)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {mark}選舉
+        <select
+          id={`contest${id}`}
+          value={pane.contest.id}
+          onChange={(e) => onContest(e.target.value)}
+        >
+          {pane.meta.contests.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </label>
+    </>
+  );
+}
+
+const titleOf = (p: Pane) => `${p.meta.year} ${p.contest.name}`;
+
 function Explorer({
-  meta,
   view,
   change,
   onError,
 }: {
-  meta: Meta;
   view: View;
   change: (patch: Partial<View>) => void;
   onError: (m: string) => void;
 }) {
+  const pane = usePane(view.year, view.contest, view.area, onError);
+  const other = usePane(view.year2, view.contest2, view.area, onError);
+  const both = Boolean(view.year2);
+  if (!pane || (both && !other)) return <main className="message">載入選舉資料中…</main>;
+  return (
+    <Maps
+      panes={both && other ? [pane, other] : [pane]}
+      view={view}
+      change={change}
+      onError={onError}
+    />
+  );
+}
+
+function Maps({
+  panes,
+  view,
+  change,
+  onError,
+}: {
+  panes: [Pane] | [Pane, Pane];
+  view: View;
+  change: (patch: Partial<View>) => void;
+  onError: (m: string) => void;
+}) {
+  const [pane, other] = panes;
+  const { meta, contest, county, town, village, inTown, totals, cells, stations, villageNames } =
+    pane;
   const { year } = meta;
-  const contest = (meta.contests.find((c) => c.id === view.contest) ?? meta.contests[0]) as Contest;
+  const group = useRef<MapGroup>({ maps: new Set(), busy: false });
 
-  const county = meta.areas[view.area.slice(0, 5)] ? view.area.slice(0, 5) : "";
-  const townCode = view.area.slice(0, 8);
-  const inTown = Boolean(county && townCode.length === 8 && meta.areas[townCode]);
-  const town = inTown ? townCode : "";
-
-  const totals = useData<Record<string, Tally>>(`${year}/results/${contest.id}.json`, onError);
-  const counties = useData<Shapes>("geo/counties.json", onError);
-  const towns = useData<Shapes>(county ? `geo/towns/${county}.json` : null, onError);
-  const villageShapes = useData<Shapes>(inTown ? `geo/villages/${county}.json` : null, onError);
-  const allStations = useData<Station[]>(
-    inTown && totals?.[county] ? `${year}/results/${contest.id}/${county}.json` : null,
-    onError,
-  );
-  const allVillages = useData<Record<string, Record<string, string>>>(
-    inTown ? `${year}/villages.json` : null,
-    onError,
-  );
-
-  const villageNames = useMemo(() => {
-    const all = allVillages?.[county] ?? {};
-    return Object.fromEntries(Object.entries(all).filter(([c]) => c.startsWith(town)));
-  }, [allVillages, county, town]);
-  const village = villageNames[view.area] ? view.area : "";
-  const stations = useMemo(
-    () => (allStations ?? []).filter((s) => s.t === town),
-    [allStations, town],
-  );
-
-  const shapes = useMemo(() => {
-    if (!inTown) return county ? towns : counties;
-    return (
-      villageShapes && {
-        ...villageShapes,
-        features: villageShapes.features.filter(
-          ({ properties: { code } }) => villageNames[code] && !meta.noShape.includes(code),
-        ),
-      }
-    );
-  }, [inTown, county, counties, towns, villageShapes, villageNames, meta]);
-
-  const names = inTown ? villageNames : meta.areas;
-  const cells = useMemo(() => {
-    const out: Record<string, Cell> = {};
-    if (inTown) {
-      if (!allStations && totals?.[county]) return out;
-      const found = villageCells(contest.id, stations);
-      for (const code of Object.keys(villageNames)) out[code] = found[code] ?? { kind: "none" };
-      return out;
-    }
-    if (!totals) return out;
-    const length = county ? 8 : 5;
-    for (const code of Object.keys(meta.areas).sort()) {
-      if (code.length === length && code.startsWith(county))
-        out[code] = toCell(contest.id, totals[code]);
-    }
-    return out;
-  }, [inTown, allStations, stations, villageNames, totals, county, meta, contest]);
-
-  // 政黨選單依全國得票數排列
-  const ranked = useMemo(() => {
-    const nation = totals?.["00000"];
-    if (!nation) return [];
-    return [...partyVotes(nation, contest.options)].sort((a, b) => b[1] - a[1]).map(([p]) => p);
-  }, [totals, contest]);
+  // 兩次選舉的政黨合併成一份選單，依圖 A 的全國得票數排列
+  const ranked = [...new Set(panes.flatMap((p) => p.ranked))];
   const party = ranked.includes(view.party) ? view.party : (ranked[0] ?? 0);
-
-  const { paint, legend } = useMemo(
-    () => paintAreas(cells, names, view, ranked, party, contest, meta),
-    [cells, names, view, ranked, party, contest, meta],
-  );
+  const parties = { ...other?.meta.parties, ...meta.parties };
+  const scale = scaleOf(panes, view, party);
+  const painted = panes.map((p) => paintAreas(p, view, party, scale, parties));
+  const items = new Map(painted.flatMap((p) => p.legend.items.map((i) => [i.label, i])));
+  const legend = { ...(painted[0] as { legend: Legend }).legend, items: [...items.values()] };
 
   const current: Cell | undefined = village
     ? cells[village]
     : totals && toCell(contest.id, totals[town || county || "00000"]);
-  const drawn = new Set(shapes?.features.map((f) => f.properties.code));
+  const drawn = new Set(pane.shapes?.features.map((f) => f.properties.code));
   const children = Object.entries(cells).map(([code, cell]) => ({
     code,
-    name: names[code] ?? code,
+    name: pane.names[code] ?? code,
     cell,
-    hasShape: !shapes || drawn.has(code),
+    hasShape: !pane.shapes || drawn.has(code),
   }));
   const mine = village ? stations.filter((s) => s.g.includes(village)) : [];
   const mergedHere = village ? [] : stations.filter((s) => s.m);
+  // 並排時可能選到只存在於圖 B 那一年的村里
+  const chosen = village || other?.village || "";
 
   const crumbs = [
     { code: "", name: "全國" },
-    ...[county, town, village]
-      .filter(Boolean)
-      .map((code) => ({ code, name: meta.areas[code] ?? villageNames[code] ?? code })),
+    ...[county, town, chosen].filter(Boolean).map((code) => ({
+      code,
+      name: meta.areas[code] ?? villageNames[code] ?? other?.villageNames[code] ?? code,
+    })),
   ];
   const go = (area: string) => change({ area });
 
   return (
     <div className="app">
-      <Header page="map" subtitle={yearTitle(year)}>
+      <Header page="map" subtitle={other ? "並排比較兩次選舉" : yearTitle(year)}>
         <Search meta={meta} onPick={go} onError={onError} />
       </Header>
 
       <div className="controls">
-        <label>
-          年份
-          <select id="year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
-            {YEARS.map((y) => (
-              <option key={y} value={y}>
-                {yearName(y)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          選舉
-          <select
-            id="contest"
-            value={contest.id}
-            onChange={(e) => change({ contest: e.target.value })}
-          >
-            {meta.contests.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Picker
+          id=""
+          mark={other ? "圖 A " : ""}
+          pane={pane}
+          onYear={(y) => change({ year: y })}
+          onContest={(c) => change({ contest: c })}
+        />
+        {other && (
+          <Picker
+            id="2"
+            mark="圖 B "
+            pane={other}
+            onYear={(y) => change({ year2: y })}
+            onContest={(c) => change({ contest2: c })}
+          />
+        )}
         <label>
           指標
           <select
@@ -368,7 +399,7 @@ function Explorer({
             ))}
           </select>
         </label>
-        {(view.metric === "share" || view.metric === "votes") && (
+        {needsParty(view.metric) && (
           <label>
             政黨
             <select
@@ -378,7 +409,7 @@ function Explorer({
             >
               {ranked.map((p) => (
                 <option key={p} value={p}>
-                  {meta.parties[p]}
+                  {parties[p]}
                 </option>
               ))}
             </select>
@@ -394,20 +425,47 @@ function Explorer({
           />
           以圓點大小表示人數
         </label>
+        <label className="check">
+          <input
+            id="compare"
+            type="checkbox"
+            checked={Boolean(other)}
+            onChange={(e) =>
+              change(
+                e.target.checked
+                  ? sideBySide(year, contest.id)
+                  : { year: view.year2, contest: view.contest2, year2: 0, contest2: "" },
+              )
+            }
+          />
+          並排比較
+        </label>
       </div>
 
       <main>
         <div className="stage">
-          <Suspense fallback={<div className="map loading">載入地圖中…</div>}>
-            <MapView
-              base={counties}
-              shapes={shapes}
-              paint={paint}
-              selected={village}
-              showLabels={!inTown}
-              onPick={go}
-            />
-          </Suspense>
+          <div className={other ? "maps two" : "maps"}>
+            {panes.map((p, i) => (
+              <div className="map-slot" key={`${other ? "two" : "one"}${i}`}>
+                {other && (
+                  <p className="map-title">
+                    圖 {i ? "B" : "A"}　{titleOf(p)}
+                  </p>
+                )}
+                <Suspense fallback={<div className="map loading">載入地圖中…</div>}>
+                  <MapView
+                    base={p.counties}
+                    shapes={p.shapes}
+                    paint={painted[i]?.paint ?? {}}
+                    selected={p.village}
+                    showLabels={!inTown}
+                    onPick={go}
+                    group={other && group.current}
+                  />
+                </Suspense>
+              </div>
+            ))}
+          </div>
           <div className="legend">
             <strong>{legend.title}</strong>
             {legend.items.map((i) => (
@@ -421,6 +479,9 @@ function Explorer({
               不顯示或無資料
             </span>
             {legend.note && <small>{legend.note}</small>}
+            {other && inTown && (
+              <small>兩張圖各自顯示當年村里的實際開票；下方表格才有換算到同一範圍的比較。</small>
+            )}
           </div>
         </div>
 
@@ -436,50 +497,75 @@ function Explorer({
               ),
             )}
           </nav>
-          {current ? (
-            <Result cell={current} contest={contest} meta={meta} nation={!county} />
-          ) : (
-            <p>載入中…</p>
-          )}
-          {contest.scope !== "nation" && !(contest.scope === "county" && county) && !village && (
-            <p className="note">
-              地圖與表格把同一政黨在各選舉區的得票合計，無黨籍也合為一類，不代表當選席次。
-            </p>
-          )}
-          {Object.entries(contest.dates).map(
-            ([code, date]) =>
-              (!county || county === code) && (
-                <p key={code} className="note">
-                  {meta.areas[code]}的{contest.name}選舉是重行選舉，投票日為 {date}。
-                </p>
-              ),
-          )}
-          {village ? (
-            <Stations
-              title="投票所"
-              stations={mine}
-              contest={contest}
-              meta={meta}
-              names={villageNames}
+          {chosen && (
+            <ProfileLinks
+              year={village ? year : (other?.meta.year ?? year)}
+              code={chosen}
+              onError={onError}
             />
-          ) : (
-            <Children
-              items={children}
-              title={inTown ? "各村里" : county ? "各鄉鎮市區" : "各縣市"}
-              contest={contest}
-              meta={meta}
-              selected={village}
+          )}
+          {other ? (
+            <CompareTable
+              panes={[pane, other]}
+              metric={view.metric}
+              party={party}
+              parties={parties}
+              selected={chosen}
               onPick={go}
+              onError={onError}
             />
+          ) : (
+            <>
+              {current ? (
+                <Result cell={current} contest={contest} meta={meta} nation={!county} />
+              ) : (
+                <p>載入中…</p>
+              )}
+              {contest.scope !== "nation" &&
+                !(contest.scope === "county" && county) &&
+                !village && (
+                  <p className="note">
+                    地圖與表格把同一政黨在各選舉區的得票合計，無黨籍也合為一類，不代表當選席次。
+                  </p>
+                )}
+              {village ? (
+                <Stations
+                  title="投票所"
+                  stations={mine}
+                  contest={contest}
+                  meta={meta}
+                  names={villageNames}
+                />
+              ) : (
+                <Children
+                  items={children}
+                  title={inTown ? "各村里" : county ? "各鄉鎮市區" : "各縣市"}
+                  contest={contest}
+                  meta={meta}
+                  selected={village}
+                  onPick={go}
+                />
+              )}
+              {mergedHere.length > 0 && (
+                <Stations
+                  title="合併多個村里的投票所"
+                  stations={mergedHere}
+                  contest={contest}
+                  meta={meta}
+                  names={villageNames}
+                />
+              )}
+            </>
           )}
-          {mergedHere.length > 0 && (
-            <Stations
-              title="合併多個村里的投票所"
-              stations={mergedHere}
-              contest={contest}
-              meta={meta}
-              names={villageNames}
-            />
+          {panes.flatMap((p) =>
+            Object.entries(p.contest.dates).map(
+              ([code, date]) =>
+                (!county || county === code) && (
+                  <p key={`${p.meta.year}${code}`} className="note">
+                    {p.meta.areas[code]}的{p.contest.name}選舉是重行選舉，投票日為 {date}。
+                  </p>
+                ),
+            ),
           )}
         </aside>
       </main>
@@ -487,7 +573,7 @@ function Explorer({
       <footer>
         得票：中央選舉委員會<a href="https://data.gov.tw/dataset/13119">選舉資料庫</a>
         ，依政府資料開放授權條款第 1 版使用。界線：內政部國土測繪中心村里界圖，經 taiwan-atlas
-        2021.9.20 版簡化，僅供開發使用，並非 {year} 年界線。
+        2021.9.20 版簡化，僅供開發使用，並非 {panes.map((p) => p.meta.year).join("、")} 年界線。
       </footer>
     </div>
   );

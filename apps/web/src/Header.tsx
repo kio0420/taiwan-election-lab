@@ -1,18 +1,20 @@
 import type { ReactNode } from "react";
 
-/** 兩個頁面共用的頁首。 */
+const TITLE = { map: "台灣選舉地圖", lab: "選制實驗室", village: "村里檔案" };
+
+/** 各頁面共用的頁首。 */
 export function Header({
   page,
   subtitle,
   children,
 }: {
-  page: "map" | "lab";
+  page: "map" | "lab" | "village";
   subtitle: string;
   children?: ReactNode;
 }) {
   return (
     <header>
-      <h1>{page === "map" ? "台灣選舉地圖" : "選制實驗室"}</h1>
+      <h1>{TITLE[page]}</h1>
       <p>{subtitle}</p>
       <nav className="pages" aria-label="頁面">
         <a href="#y=2024" aria-current={page === "map" ? "page" : undefined}>
