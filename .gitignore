@@ -9,3 +9,6 @@ __pycache__/
 node_modules/
 dist/
 apps/web/public/data/
+# 由 pipeline.crosswalk 重建
+data/published/crosswalk/*
+!data/published/crosswalk/review.csv

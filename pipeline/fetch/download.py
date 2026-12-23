@@ -3,6 +3,7 @@
 已存在的檔案不會覆寫；若內容與 manifest 不符則報錯，因為 data/raw/ 只讀。
 """
 
+import gzip
 import hashlib
 import json
 import shutil
@@ -92,9 +93,36 @@ def expand(split: list[tuple[str, str, str]]) -> dict[str, str]:
     return out
 
 
+# 戶政司逐里人口：107 年起含區域代碼（ODRP014），之前只有名稱（ODRP005，106 年起才有）。
+# 選舉月份之外，另取每次村里增減的前一月與當月，用來計算拆分權重與檢查界線調整。
+RIS = "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/"
+RIS_MONTHS = (
+    *(10601, 10602, 10603, 10605, 10606, 10612, 10701, 10702, 10703, 10704, 10705),
+    *(10706, 10707, 10711, 10901, 11001, 11002, 11008, 11009, 11010, 11102, 11103),
+    *(11104, 11105, 11106, 11107, 11111, 11301),
+)
+# 臺南市 107 年里鄰編組及調整，各區新舊里對照（臺南市政府民政局）
+TAINAN = "https://w3fs.tainan.gov.tw/Download.ashx?"
+TAINAN_FILES = json.loads(Path("pipeline/fetch/tainan_files.json").read_text("utf-8"))
+SOURCES |= {f"tainan/{name}": TAINAN + query for name, query in TAINAN_FILES.items()}
+SOURCES |= {
+    f"ris/{month}-{page}.json.gz": (
+        f"{RIS}{'ODRP005' if month < 10701 else 'ODRP014'}/{month}?page={page}"
+    )
+    for month in RIS_MONTHS
+    for page in (1, 2, 3, 4)
+}
+
+
 def sha256(path: Path) -> str:
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def ris_error(body: bytes) -> str | None:
+    """戶政司忙線時也回 HTTP 200，內容卻是錯誤訊息；這種回應不可存成資料。"""
+    data = json.loads(body.decode("utf-8-sig"))
+    return None if data["responseCode"] == "OD-0101-S" else data["responseMessage"]
 
 
 def fetch(url: str, dest: Path) -> None:
@@ -104,7 +132,12 @@ def fetch(url: str, dest: Path) -> None:
         part = Path(tmp) / "part"
         cmd = ["curl", "-fsSL", "--retry", "3", "--max-redirs", "5", "-b", "", "-o", str(part)]
         subprocess.run([*cmd, quote(url, safe=":/?=&%@")], check=True)
-        shutil.move(part, dest)
+        if dest.parts[-2] == "ris" and (error := ris_error(part.read_bytes())):
+            raise ValueError(f"{dest.name}：{error}")
+        if dest.suffix == ".gz":  # 每月約 40 MB，壓縮後保存；mtime 固定，雜湊才可重現
+            dest.write_bytes(gzip.compress(part.read_bytes(), mtime=0))
+        else:
+            shutil.move(part, dest)
     dest.chmod(0o444)
 
 

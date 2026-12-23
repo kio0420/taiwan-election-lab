@@ -4318,5 +4318,899 @@
     "downloaded_at": "2026-12-23T14:04:31+00:00",
     "bytes": 1719,
     "sha256": "2b2d344b278f7003d537b0675e10c607f889d8622e537efabc511f8c8df83b77"
+  },
+  "ris/10601-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10601?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1042481,
+    "sha256": "ebad6fc55fa94cd4faab36e2b0a3f966b3a0dea5c9d6d04c88876472f62fa7d9"
+  },
+  "ris/10601-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10601?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 992244,
+    "sha256": "fdbca9d21e0c954f81231b9f416fc2bd70ce2e2d711d6484a67c5d4c8e9e76c9"
+  },
+  "ris/10601-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10601?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 928013,
+    "sha256": "31d3fc4a93edd53fc0a23cf9ac81158aa4b50218777a1922976139c641a8503e"
+  },
+  "ris/10601-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10601?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 828316,
+    "sha256": "a744e3fd76627f04d5dbbb7f351befc8cd6fa22777acd71ef515745ce5b42c83"
+  },
+  "ris/10612-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10612?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1045442,
+    "sha256": "446bb6844c1db05272d4531ad0ada9d42ad7a17d38a10b68298e3b17484b68c8"
+  },
+  "ris/10612-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10612?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 993319,
+    "sha256": "29a6c66c2b6b1fee43418e807e9583a658f00e28d33de7932e3a109483c40000"
+  },
+  "ris/10612-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10612?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 927123,
+    "sha256": "823562aac56a00b6fdf175670639831ca1f0e4f2dbcef2a16ce17fa7950e90fe"
+  },
+  "ris/10612-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10612?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 829314,
+    "sha256": "f743374717e4d190f45f9007ccc7cfe0dd4d622ea28c1e180d78db822a89a6f1"
+  },
+  "ris/10701-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10701?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1052521,
+    "sha256": "65ad4dd559efa31525e4ebb17b34af11e2b7d0f1181eb9a5bdd2ec734e4a93b4"
+  },
+  "ris/10701-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10701?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1005453,
+    "sha256": "9c4563bd6c0329a5941faaebb30ca0b5c71b7fbbe612327f9ea484e2c0d79474"
+  },
+  "ris/10701-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10701?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 933460,
+    "sha256": "c3e1e78f69b2d3d8a02f500e21c2477d893d6b318e8a1411c89ca7ac7386ba20"
+  },
+  "ris/10701-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10701?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 823781,
+    "sha256": "e37df783ced881710ffad75d03c5207edf24191cfb0ba2790989236b964b3fb6"
+  },
+  "ris/10702-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10702?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1052450,
+    "sha256": "7b5c3140b99749d566225fc6b8e37d394649bc9e57c58cd613a0f498666520bf"
+  },
+  "ris/10702-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10702?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1006596,
+    "sha256": "7f6e721be77aa2a3bafe3403066e5fadfd2907875246833649ccbb21469db61e"
+  },
+  "ris/10702-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10702?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 934304,
+    "sha256": "ef3247009ef2e79cf786ddba76e2ae6054cc39d5ff781499f74f545ef8b692d0"
+  },
+  "ris/10702-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10702?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 823661,
+    "sha256": "909989f50242ddf295274f3c21e9e99c2efdd4fc5ee2b5bb84a2a84017f8f854"
+  },
+  "ris/10703-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10703?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1051244,
+    "sha256": "7e98796f3743d455bf8a7aea29160939c8226822d3953f9b26f245fbf618c1ee"
+  },
+  "ris/10703-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10703?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1007096,
+    "sha256": "4730ed1d178c039c470cffd7acb27138d08bb8fbb30ac1ca50a0c55c170243fb"
+  },
+  "ris/10703-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10703?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 934056,
+    "sha256": "a1734707500fc6ca9c08782c84c60f042795e1cefeb4856211044d029ee5e0cd"
+  },
+  "ris/10703-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10703?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 826995,
+    "sha256": "9640bca975480c0f54847467433be3fcebc1b9c55365834036f3ccffea16eedc"
+  },
+  "ris/10704-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10704?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1052326,
+    "sha256": "ad24029e51900ef9299d566761fb5c3971a819cce1b077b3db155dfc13441510"
+  },
+  "ris/10704-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10704?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1013745,
+    "sha256": "1270c5b8be679065cf84c656a8d1b5583e360fe3efb8c48ac21400747742038e"
+  },
+  "ris/10704-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10704?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932252,
+    "sha256": "ce4b6397e0315c1f3393a945010146db75f6aae100e4191915f1e0dce9d506ab"
+  },
+  "ris/10704-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10704?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 793012,
+    "sha256": "24c6188981cbd3c80d8c24eb95a0d94e35d791bff7d4f05e9f1ed39b9ce76cbb"
+  },
+  "ris/10705-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10705?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1051905,
+    "sha256": "7a59e11f53f56bac617a7f6cb1a8a649b2a72e67572b64afa77f8957cc6778ad"
+  },
+  "ris/10705-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10705?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1013439,
+    "sha256": "39395dda19620a98ace796df3c09a5650b3933eaa23507ecb2e00e0372458bc1"
+  },
+  "ris/10705-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10705?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 933012,
+    "sha256": "44a7e2470642e291608ca45629998285fd53f3a8ff00d1a955cf29f10da32459"
+  },
+  "ris/10705-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10705?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 793162,
+    "sha256": "a81c7c11c910fa3ec68c74c913d159b84b876f2f0228add5ddaf4a9172901d74"
+  },
+  "ris/10706-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10706?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1051519,
+    "sha256": "7b46e57d5070fdc19c67c9e17666bca4e1dff1bffa9dc6eb9514d6e89cda5c53"
+  },
+  "ris/10706-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10706?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1013701,
+    "sha256": "2332128023ae171e08afecd0f0f85b4e7a1a4520be32d3dde80255de7f119e8e"
+  },
+  "ris/10706-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10706?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932620,
+    "sha256": "806af512999b39c35d57aa5560d0a38088b3707f4148ea65b9409bd7afee3ae4"
+  },
+  "ris/10706-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10706?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 794268,
+    "sha256": "5ba218a30213a9e15896b8dd84a6d48df30b6f18edfbd99c1d4312adb77c6afa"
+  },
+  "ris/10707-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10707?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1052503,
+    "sha256": "b8e9aaa981637e002dba5e337d45b36c8bee1e18022cf1a9f55128e8aa5a8552"
+  },
+  "ris/10707-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10707?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1013550,
+    "sha256": "44cd90e432d0056f764fc654311d0746145bec7b87d2b24e0131caafb7ae17b7"
+  },
+  "ris/10707-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10707?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932442,
+    "sha256": "bc579ad4ee93ba59d34570249a4b84a9e91e1166a909559a279122c2932efb8e"
+  },
+  "ris/10707-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10707?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 794643,
+    "sha256": "0155c6b69b82305ab540c5f0cddc2823971e56f4939744ba3c7778811dd08e63"
+  },
+  "ris/10711-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10711?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1052394,
+    "sha256": "9950209cfe8c119373928a88be42d8f9ac7ae8f2d325e83791cfc13d564ea58f"
+  },
+  "ris/10711-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10711?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1014246,
+    "sha256": "df34f7ff2464d789df098e299b79df3f9fd29910d55bad2e265fbb14c2395b67"
+  },
+  "ris/10711-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10711?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932603,
+    "sha256": "c6ade9cf0bf8a09ec463b33f8a5d31c09b6b06590f79baedc6eeb95df77b1cf7"
+  },
+  "ris/10711-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10711?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 795201,
+    "sha256": "c6644fe05d0a785484807ea3f959df775304e92c640cb65de90f56c0111c503e"
+  },
+  "ris/10901-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10901?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1056309,
+    "sha256": "6ade229ec6e712abaae0a059c6e9e57e1a79da694c4018f490f845f8082f7a2f"
+  },
+  "ris/10901-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10901?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017012,
+    "sha256": "2733e750110e0b5f23b5ea61f137b4abe6ba9ee5fb652e4c6b8a451c6d513a76"
+  },
+  "ris/10901-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10901?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 933614,
+    "sha256": "e2e82b5d80d2d5cbf40e76f87f3ade4c47e92fc0621efb6668ecc64680e32223"
+  },
+  "ris/10901-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/10901?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 794679,
+    "sha256": "56bfe33ec13a046ba327f678686454450a6de27d911ec30407200be1bf3dd2e6"
+  },
+  "ris/11001-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11001?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1057787,
+    "sha256": "21ef2153287763b7c1ee84798e6da0c72488b5ae42dd26e89c43a946c67ff31d"
+  },
+  "ris/11001-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11001?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017660,
+    "sha256": "a28af06c5118f500da0d31f03e4f3ff4e075cfd2b1af607b17e03a28388bf48c"
+  },
+  "ris/11001-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11001?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 934652,
+    "sha256": "38dd1ab24f8231b3976f5934cd056dc0f6ebab4d4e12fe857488373b09c4dbeb"
+  },
+  "ris/11001-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11001?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 794425,
+    "sha256": "1d7efb118c8c4328d62569f3aad09277ff3d7df8c83f6ad8926261a212497891"
+  },
+  "ris/11002-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11002?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1057327,
+    "sha256": "fd057d5cf4a10460e8de46d7d8e36defb69151a09bfc1f7a8a532a89b25d61cb"
+  },
+  "ris/11002-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11002?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017512,
+    "sha256": "c76728f41e4144f913c26e8619b164b1ec717b536260ffc53f4563b163e09238"
+  },
+  "ris/11002-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11002?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 934459,
+    "sha256": "8b8d6cefecbcad5002b71babd6a387df853f41ceb20fcc40be57b60a3b260c28"
+  },
+  "ris/11002-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11002?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 795188,
+    "sha256": "c5ee2eceb661a89003a3bf88530e8940e1d12b114b6deb661c896817d3b30b74"
+  },
+  "ris/11008-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11008?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1057412,
+    "sha256": "52a420ae7350f6193c745a7568e974bed1e436ca49dfc292b530e028432a237f"
+  },
+  "ris/11008-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11008?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017085,
+    "sha256": "38745240594ca577f37af36efe19038d220636875c60950c4323a74db9d6a15f"
+  },
+  "ris/11008-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11008?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 933648,
+    "sha256": "6e18454609d120933fae26a69715cb31a37bf48cce2688d5f3625d71a684e440"
+  },
+  "ris/11008-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11008?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 795187,
+    "sha256": "aa3c1997b8b7124a2d6ce2f730c8c056c6b867ce8bb79e189f91e555170ad3a6"
+  },
+  "ris/11009-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11009?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1057014,
+    "sha256": "64742f87cb825a89d937d4800e422728deb512feb38c6c02b41a178dfa64866e"
+  },
+  "ris/11009-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11009?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017259,
+    "sha256": "9f6eb0c48316e98a127222aa42ad6959a41c5fb19c01f3948cfd98d354d5d7b1"
+  },
+  "ris/11009-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11009?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 933581,
+    "sha256": "01937d469bf0b5bc1935f603e6f34e565ffb36c161cfe0fcae06cb473a4cc1bb"
+  },
+  "ris/11009-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11009?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 788622,
+    "sha256": "54e209730aee23978a6898182d9de81ca82d8498917239f26901d7ab1835ed2b"
+  },
+  "ris/11010-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11010?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1057671,
+    "sha256": "74c0e9108ec6718052185901c2670e9a13a79cc87c2e93f6ff5ef5c0cef88abf"
+  },
+  "ris/11010-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11010?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017126,
+    "sha256": "2afdd0aa7c959a5b994fdc55a8c5ead88f0331589041b72e07e245bafb735136"
+  },
+  "ris/11010-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11010?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 933967,
+    "sha256": "bbc6804149f080ba045abe9a0b9d12cab511c0a032c8f5d3d86013588ae120ed"
+  },
+  "ris/11010-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11010?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 786267,
+    "sha256": "ba78536d09c291e6d55cfea54327858575377b9b4d9bbf1dd1f6cb56934fd61f"
+  },
+  "ris/11102-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11102?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1057243,
+    "sha256": "75cff1f3409ec8bc49eb9834d98ebf13146ab76724393129b778fe96eaca2c18"
+  },
+  "ris/11102-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11102?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017208,
+    "sha256": "2a03d65648a628d9a23413c4d7ca7d640ba2c04aea78cbcc5b25b68f4e5337ad"
+  },
+  "ris/11102-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11102?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932920,
+    "sha256": "339c5704f3f6e2f556ac8151ee6bf1de4ed2dbec63c46468e937995eb05bdfa2"
+  },
+  "ris/11102-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11102?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 786019,
+    "sha256": "01dd21b34f46f0bfdc2c725fc4bc67de9d2337022026bfe83baf6e2211d2138f"
+  },
+  "ris/11103-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11103?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1057673,
+    "sha256": "413243eb56503881a30a9d0908d41caaaf38199a62b19d01b27859236dd0d2b4"
+  },
+  "ris/11103-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11103?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017655,
+    "sha256": "0b675082aa2437118110a2380ddebf2f021fafaf8323c8e2e16717c3998bc168"
+  },
+  "ris/11103-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11103?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 934154,
+    "sha256": "0c92788d8311ccefbc8297840d5497034abb55bc145f4bc657170b5b3bab9812"
+  },
+  "ris/11104-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11104?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1056421,
+    "sha256": "377e7dde520a889ad0bc301ae671baa433f6b12fe934ae6629ed8526c6dd56e4"
+  },
+  "ris/11104-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11104?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017308,
+    "sha256": "09e53fe8a94af904cbbd8217a3d771deee92a06ef982925cb1340f63fc5975c0"
+  },
+  "ris/11104-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11104?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 934095,
+    "sha256": "1a3837ed8baa7ce742fb91016748de40708d72af3626ee85499d932e30397d87"
+  },
+  "ris/11104-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11104?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 790056,
+    "sha256": "56d115d509a85f8906c818d49475291eb993836846235a73c385d7b3f7b1784e"
+  },
+  "ris/11105-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11105?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1056631,
+    "sha256": "e3039bd43fca57ccb734e2968c8cfcd1fe773f3be890b60ee40493f380eab70b"
+  },
+  "ris/11105-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11105?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1016452,
+    "sha256": "0eadbd80513b99af905237a148c3a4fb2f93f6d7ddfdfbf84c3a631b4a858541"
+  },
+  "ris/11105-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11105?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932824,
+    "sha256": "3b07d20e2712a0612dbb7732cec7268681022805192eed572a749259de00f535"
+  },
+  "ris/11105-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11105?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 791494,
+    "sha256": "d4c9c61b7d4cf5ca25fbbbfab46bd43776ee6bfcb892db2362fc3cec63504cd9"
+  },
+  "ris/11106-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11106?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1056366,
+    "sha256": "48ac40ff358aab2d329848ab6b2b96ac8ab5dc1d02082fc113cd01f7b905c03d"
+  },
+  "ris/11106-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11106?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1016478,
+    "sha256": "02a4aaf89295135550f675ae0a03248c23bbba630787c7bd44f42227058fd941"
+  },
+  "ris/11106-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11106?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 933448,
+    "sha256": "46393473f5cf1df48e82236b2ae40cb0f02f6a2c282959d86cb03deb9be03315"
+  },
+  "ris/11106-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11106?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 790722,
+    "sha256": "79b5371389c2c3fb5c5b9b4b552aa5ec4e1e28916d62f372dba38d9c0b4f92ab"
+  },
+  "ris/11107-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11107?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1056491,
+    "sha256": "cf153462ef6d18ba56276eb63527bad57402c926a6a2a65865fb63297c3f9b9b"
+  },
+  "ris/11107-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11107?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1017465,
+    "sha256": "432f9133b9285de565d717d615f7d7f37347e84fafdfb6df3c0c127e8c553962"
+  },
+  "ris/11107-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11107?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932998,
+    "sha256": "b6abe65113de8fb902a03f28923f36d283e929df745e06d180578561a395f925"
+  },
+  "ris/11107-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11107?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 791271,
+    "sha256": "ab0094904bacff2d2b4d25b41a659f250b3faba47bfa3a2cfad514993e71c533"
+  },
+  "ris/11111-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11111?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1056108,
+    "sha256": "fa96fc74ef1930a78219757588eae609951be2a51f51ff13d47785223bd55e48"
+  },
+  "ris/11111-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11111?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1016550,
+    "sha256": "f9537e51c044c3c8ff30648e865b8176c95d098c9d36f556024d475be24221b3"
+  },
+  "ris/11111-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11111?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932498,
+    "sha256": "842ecb9d3a254dcec96fabe0b69dc4cad71ae03afd369b98e6a687c02a5f2d9d"
+  },
+  "ris/11111-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11111?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 791721,
+    "sha256": "a40eb1c15b9bb4695000189d6a0d20ef909ce28ab21d90029c5c8f7fb9749071"
+  },
+  "ris/11301-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11301?page=1",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1059207,
+    "sha256": "a2e59618784567993472d20797cedb7d6ac5d7505d3274473dd3e1f1f413c08c"
+  },
+  "ris/11301-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11301?page=2",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 1019149,
+    "sha256": "817eb3bcfc7e4549a24c34cae7f8256ae4c8f4a3bae7c5fee0b7ebc9a24f5930"
+  },
+  "ris/11301-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11301?page=3",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 932036,
+    "sha256": "d104e81a6d4fc9b03ea43bf88dccf225108352f9bb59bdbb56c072d6a7207a2d"
+  },
+  "ris/11301-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11301?page=4",
+    "downloaded_at": "2026-12-23T14:27:33+00:00",
+    "bytes": 790519,
+    "sha256": "e54aa22e86fbce4af2f004a754726a3cf4b35e476dd497d9306f3f9bc545f95e"
+  },
+  "tainan/01_1-新營區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzE4NWE2MThiLTZjYTktNDEwYi1hYzkxLTQ4ZWIwNGE3NTFjMS5wZGY%3d&n=MDFfMS3mlrDnh5%2fljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 50454,
+    "sha256": "7a31821b138583d3ea9c03302c6b757537b91da1f8571eacf57cfeb9b328d92c"
+  },
+  "tainan/02_1-鹽水區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzEwODhjNDI5LTA0MDYtNDJkOS05MmNmLTdlMGQxYzUxYjkzNy5wZGY%3d&n=MDJfMS3pub3msLTljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 45967,
+    "sha256": "542bd6ee2efbb2bf8d8966a9c44877490820a0df057effc33b43236a4439e17f"
+  },
+  "tainan/03_1-白河區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2FiNjc1NzFmLTJlOGQtNDJiOS1iY2ZhLWM0ZjAzODZlNTM4ZC5wZGY%3d&n=MDNfMS3nmb3msrPljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 47687,
+    "sha256": "937d62fe8812bb582adbef810571f7596c654dbd7b666124367766ffd9924a80"
+  },
+  "tainan/04_1-柳營區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzAyM2MzZTg4LWRlYmMtNGQxYi1hMGVlLTFhMjMwZGFiMmNhNS5wZGY%3d&n=MDRfMS3mn7Pnh5%2fljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 38283,
+    "sha256": "80dedf999edbcb3b07fbdeecac2a35a535206034f3734b0b7e927165aaacac49"
+  },
+  "tainan/05_1-後壁區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzY1MGYzZDRmLTQ2YTMtNGEyYi1hYzYyLTE0OGIxZGZjMzdmOC5wZGY%3d&n=MDVfMS3lvozlo4HljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 42836,
+    "sha256": "7f34af5263229a497a06a7b7bc62d28a89a121c83a76922e992ba05a16839e84"
+  },
+  "tainan/06_1-東山區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzQ5MGNiNzU1LWRiOGYtNGZjYy1iNDc1LWY3MWIxODNlNTJhOC5wZGY%3d&n=MDZfMS3mnbHlsbHljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 38081,
+    "sha256": "8e65f6cf602069062b2cab8ab085b30f8b8d5e84fa68e5534e4707f2c6039a35"
+  },
+  "tainan/07_1-麻豆區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2IwZjAwYzg4LWU1N2YtNDI0YS05YmRmLTY0OWVmYzU5MzViMy5wZGY%3d&n=MDdfMS3purvosYbljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 48936,
+    "sha256": "1b1bf1858128bf51b15735245697415394843f5b85e88d1cc6be240be7f401bf"
+  },
+  "tainan/08_1-下營區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2YwNDAzYTRkLWUwOTMtNGMzZC1hMmE4LTgwNWNlZGYyMDVjOC5wZGY%3d&n=MDhfMS3kuIvnh5%2fljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 37331,
+    "sha256": "4e1e4d3ed8fe21979b18378315cb82da74cfb567c1290c299444c73986dd1e24"
+  },
+  "tainan/09_1-六甲區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzZkMDFiNjYwLWJhN2ItNDM4My04ZDBjLWQ5NzIzNDk2ZDcxYS5wZGY%3d&n=MDlfMS3lha3nlLLljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 32218,
+    "sha256": "f1cce56be33d1982397100857f489ea6f11cbdcf55e35d50e5be0a63a00054e4"
+  },
+  "tainan/10_1-官田區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2UxOTE4ZDQxLTE1ZTMtNDBmZS1iMDVmLTcwNjRmZmRkYWZkMy5wZGY%3d&n=MTBfMS3lrpjnlLDljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 33944,
+    "sha256": "77c9776ee138ecbd12a9b4f9cdd5d73fabfefe6e620819b4fb7b5f8c65d59dab"
+  },
+  "tainan/11_1-大內區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzlhMTQ4YmYxLWUxNGQtNGU2OC1hZTUxLWZkZjdmMjMxMGU0Ny5wZGY%3d&n=MTFfMS3lpKflhafljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 30595,
+    "sha256": "4fd1c2c9360498913f08d3a614b145866f5589313481b37fc4e7929ea0d62a9d"
+  },
+  "tainan/12_1-佳里區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzE4ZjM2ZTZjLWY1MDItNDYxMi1iMjczLTM3MjIyYjhhODlmMS5wZGY%3d&n=MTJfMS3kvbPph4zljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 50648,
+    "sha256": "d20502967517a931c94a8499b03322fcd0135e33fedf4cf2a5465044bbedfbe5"
+  },
+  "tainan/13_1-學甲區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2I4YmJkODU1LTI0OWUtNDM5NS1iMjQxLWNiODNhMzgyZjE0Zi5wZGY%3d&n=MTNfMS3lrbjnlLLljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 37113,
+    "sha256": "8933e57535a0a478d4d5f8d4ac6dd2e1a0dfdaa641b84729c549946d58d936ce"
+  },
+  "tainan/14_1-西港區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2JmM2VjNzNiLWQxMmYtNDRkZC1hZWE4LTMxYWZhOTVlYTljMS5wZGY%3d&n=MTRfMS3opb%2fmuK%2fljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 37004,
+    "sha256": "13fb0500b7b4947fca25c2b4a772187742fb172442e127dd578e755af415297b"
+  },
+  "tainan/15_1-七股區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2RmNjlmNjgzLTQzZDItNGU0Zi05ZmI5LWViYmZmNDFjMDQ2Yi5wZGY%3d&n=MTVfMS3kuIPogqHljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 41985,
+    "sha256": "78642c0a244d526df23a4b4d200502c0f87ca9031b04fe62c8c5ccde809d665a"
+  },
+  "tainan/16_1-將軍區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzM1OTUyOWRiLTc5NTItNDkxYS04ZTFlLTZkZTRlYTMzOTE2Zi5wZGY%3d&n=MTZfMS3lsIfou43ljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 38692,
+    "sha256": "d623f8b82f77cf18647682f2c374e95afaeb18fbd07e6e5d7d8b7174e69cd123"
+  },
+  "tainan/17_1-北門區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzhkNzlmMThmLTlmMGUtNDM3NS05NDRlLTczMWQzOTM5ZTEwMy5wZGY%3d&n=MTdfMS3ljJfploDljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 38799,
+    "sha256": "69b2720f4500983d02bb5e20b40cf1cc1bee3443b82a5323512eb4a198306a2c"
+  },
+  "tainan/18_1-新化區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2M4ZTI5MWZmLWFlNWYtNDljOC1iZjQyLWU4YzA4OWUxZTQ1MS5wZGY%3d&n=MThfMS3mlrDljJbljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 45983,
+    "sha256": "e45ec7dc2e57b007ab01c99a78b08f99f1a03aeb796e07a3651ce444a6c9c6a2"
+  },
+  "tainan/19_1-善化區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2IxZWNiZmMwLTdkMzYtNDk5Mi04YTlkLTkxNGZiMmUyYTUzMy5wZGY%3d&n=MTlfMS3lloTljJbljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 46141,
+    "sha256": "b1e07c2151674ebd373ae51a2c07857debce70198f7aeb2458bdeb28b6f2d5db"
+  },
+  "tainan/20_1-新市區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzg0YmY4OGFjLTc4NDUtNDRjMi04ZDRhLTllMDdlZDFiYTljMi5wZGY%3d&n=MjBfMS3mlrDluILljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 21456,
+    "sha256": "f67cc211cb78b0d21ba1e73e1ec153a1bda6ce52e908a3ac3f0ebdf8877e5937"
+  },
+  "tainan/21_1-安定區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzk4ZWY3ODMyLTMxN2YtNGZhZi1iODg2LTk0NTY5NTQ4ZjU3Mi5wZGY%3d&n=MjFfMS3lronlrprljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 36641,
+    "sha256": "0af37716d6c1b59429dbf193bdcbd9d2ab3d681a142446935141c20ac2fdc7ae"
+  },
+  "tainan/22_1-山上區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2ZmZTE2MDRjLTIxNjEtNDZkYi04YzhiLWEyNWM2NTlhNzAwMi5wZGY%3d&n=MjJfMS3lsbHkuIrljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 29126,
+    "sha256": "9caeb452a702fe99eee6f6f60d276823aebc93eaf80aad2100cb340650af3c84"
+  },
+  "tainan/23_1-玉井區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2EzOGZlNmJjLWViZTYtNGRhZi05ZmU1LWUwZjVmNDVjNGEyMi5wZGY%3d&n=MjNfMS3njonkupXljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 32668,
+    "sha256": "936e8f463e91ffedc59a69994201ebffc7e75990a1be8e7f338e514868d4012d"
+  },
+  "tainan/24_1-楠西區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzFjYWI2MjhkLTMxNjEtNGE0NS1iODYwLTUwYmI3YmY0Y2M3Yy5wZGY%3d&n=MjRfMS3mpaDopb%2fljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 30634,
+    "sha256": "6ad67dffc4eab67fa0029a27d8ca40fcdd5d7f8cc67b4f0da5c2f1e5a5222eb1"
+  },
+  "tainan/25_1-南化區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzczMzFmMTE3LTc4N2UtNGNiNS1iM2M5LWVmMmYyODZjOWY1OC5wZGY%3d&n=MjVfMS3ljZfljJbljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 30168,
+    "sha256": "bd33a673be9362a58aa2afd6379615cd0386021024094de8ef2a1e79cadcdf5d"
+  },
+  "tainan/26_1-左鎮區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2ZhMjZlZjBiLWVjMTUtNDAxZi04MDJmLTY4MTE0NmNiZTgyYS5wZGY%3d&n=MjZfMS3lt6bpjq7ljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 31482,
+    "sha256": "7e6378ef47923d56e564589d95a1e79103ce29668e521f2800d81e70f2bb6c97"
+  },
+  "tainan/27_1-仁德區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2VmZGM0NzBhLWE3NjgtNGJkYy1iMWQ3LTIxOTA1MjBkMmQ4MC5wZGY%3d&n=MjdfMS3ku4HlvrfljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 39887,
+    "sha256": "c17950870ef21c44070e5bb91a359477bcb8b470d8ea369cfaa20a676c080c1b"
+  },
+  "tainan/28_1-歸仁區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2JkOGE2OGRiLWUwOGUtNDcyZC05NWFhLWY0ZjY0YTQ4NDNjNi5wZGY%3d&n=MjhfMS3mrbjku4HljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 41296,
+    "sha256": "7910b04b672f832672970e0edbda27cc3a291d03eecf7ddc8b7377e020113c4a"
+  },
+  "tainan/29_1-關廟區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzJmZTUxYWYzLWVhNWYtNDllMC1iZmNhLTg1ZjRhYjMyYTViZS5wZGY%3d&n=MjlfMS3pl5zlu5%2fljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 42081,
+    "sha256": "eadeb52aab968d0c805ebe9d1831fb5aec6571d628d140cb0388975ecce075ef"
+  },
+  "tainan/30_1-龍崎區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzA3ZWQxNTNhLTEwNDQtNDE1My05OWVlLTY4MWM2OWQ0OTNlZi5wZGY%3d&n=MzBfMS3pvo3ltI7ljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 30227,
+    "sha256": "0710ace89fb13b18a9f3c60c275da154ccd96ee1c8af46a1dab3ebb954a11efd"
+  },
+  "tainan/31_1-永康區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2NkZDZkZDMzLTk5ZGMtNDI2Yy1iOTkxLTI5ZWE1NmQxMmRkNi5wZGY%3d&n=MzFfMS3msLjlurfljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 63882,
+    "sha256": "16d2102564c71ba4ea2a10ce6dbba0624625d9aba8590ba3e0dea64d4456c8fb"
+  },
+  "tainan/32_1-東區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzFmZDQyY2E1LTVhN2MtNGM3NC05NWI1LTY3NjI1ZmY0ODEwMi5wZGY%3d&n=MzJfMS3mnbHljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 58149,
+    "sha256": "fa3944d3ec58f44aab7cc3e4739fa0849c2fbbe9939098a4ef940a101fb6b555"
+  },
+  "tainan/33_1-南區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzJjYzMzZTMyLTQxMmItNDBkMy1hYjExLWM5YmI2N2FhMmE2Mi5wZGY%3d&n=MzNfMS3ljZfljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 58653,
+    "sha256": "41eb96fa4ff120b97ef58076f8a8571b2416a7cc9c7300e86dd7b1ea96e7bd32"
+  },
+  "tainan/34_1-北區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzZkOGIwYmVmLWNiY2EtNDY4Ny04ZTk2LTFmZGQ0ZWQxMTQwMC5wZGY%3d&n=MzRfMS3ljJfljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 63153,
+    "sha256": "62b7d3dacea9884af57753492939952dce9b84870023018525bf86e01a965e5b"
+  },
+  "tainan/35_1-中西區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2Q1ZDIxNzIwLTg1OTctNGRiYS05M2Q5LWI3NGE1ZWY0NTI0ZC5wZGY%3d&n=MzVfMS3kuK3opb%2fljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 56167,
+    "sha256": "d6281082df1bea580e03425c941135c1320090ec336b1301e26a6f89ac43d4c7"
+  },
+  "tainan/36_1-安南區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyLzI1NWU2MTg5LWIzM2QtNDhmYy04OGVmLTIxMDcwYTJhMTU3MC5wZGY%3d&n=MzZfMS3lronljZfljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 71389,
+    "sha256": "45d4a0d7aa69c53bd7621abe60cf7b62a2c54317fb848740d2bd7d580267583d"
+  },
+  "tainan/37_1-安平區調整情形一覽表.pdf": {
+    "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTYvcmVsZmlsZS8wLzI2NTUyL2YxYTRhNzUwLTA1NmYtNDM3MC1hOGUwLWQ2MzVkM2FiMzk5ZC5wZGY%3d&n=MzdfMS3lronlubPljYDoqr%2fmlbTmg4XlvaLkuIDopr3ooagucGRm",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 36978,
+    "sha256": "080b84600235e4abde1de6dfc9d0e04bf78f4f1022c99bdbd9c5cd3dc78d2cd2"
+  },
+  "ris/10602-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10602?page=1",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 1043118,
+    "sha256": "89697ae073b15af1429b3b587787d0d60b0ba763e650c0be98000ec74c200142"
+  },
+  "ris/10602-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10602?page=2",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 992810,
+    "sha256": "8718c0b7225f168a8bf01db570bd4ae4c5b0ae486810957c8124c1813fae0759"
+  },
+  "ris/10602-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10602?page=3",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 927552,
+    "sha256": "3cdd0f3abae1a8aacbcd1bcfcb9a7240228a304132ea68e56f33b71a5b191496"
+  },
+  "ris/10602-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10602?page=4",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 828881,
+    "sha256": "102a17d9fc6c06fb7d63f1dd5eea6aa27de9e0141ab6f76a0e79e3f4749819ac"
+  },
+  "ris/10603-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10603?page=1",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 1043095,
+    "sha256": "db8a7168b125704cb4090652d739b0088a362a0529fe2797170986df4c22a9b5"
+  },
+  "ris/10603-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10603?page=2",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 993214,
+    "sha256": "0274c7ac6a2482f0cac718e0361adc9f143534e862e56b9349e1f4f4fa40881f"
+  },
+  "ris/10603-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10603?page=3",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 927705,
+    "sha256": "5c2c995cea4e3a7cf8ed7f6d9bae154d32f9bb9f6e7cda546c8017b863c419b2"
+  },
+  "ris/10603-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10603?page=4",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 829054,
+    "sha256": "c65f7b17490e11088abf2ab13be7603c9f1a8c0bce33c288e75481b13e273431"
+  },
+  "ris/10605-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10605?page=1",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 1043699,
+    "sha256": "1570dea3d4b3b3b89efd4a2e975a9d0cb7e413a0be5b239313d4e0b01b21922a"
+  },
+  "ris/10605-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10605?page=2",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 992308,
+    "sha256": "935283d0756d9fd40bd7384e5d35f6290aa710c9f6b82d4457da2594cc4aa0d5"
+  },
+  "ris/10605-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10605?page=3",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 928185,
+    "sha256": "b9383f789a20724c58d103d436acf5e62fc87800b45a6e27b3042b97060c2e9b"
+  },
+  "ris/10605-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10605?page=4",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 829423,
+    "sha256": "6b2f7bb7afb88afc11ad72c9e2dba53af9578db06d5f8b64d13a4955f18c5f31"
+  },
+  "ris/10606-1.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10606?page=1",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 1043089,
+    "sha256": "56844133909f4756ec7f9e69dea1949a262097a3f46c63d99f562761f90e06b2"
+  },
+  "ris/10606-2.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10606?page=2",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 993364,
+    "sha256": "6feda250b6f25a99155562b61c182608cf4a89fed86b801cef0375b8e9498fc2"
+  },
+  "ris/10606-3.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10606?page=3",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 927728,
+    "sha256": "093c5d5a3c0bbe092c4017bc8525cd9b2b6f770601dd4be707f98fe0e577463f"
+  },
+  "ris/10606-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/10606?page=4",
+    "downloaded_at": "2026-12-23T14:28:06+00:00",
+    "bytes": 828593,
+    "sha256": "236a12e7734ddd24e2c0da037d54f3d14b5f3e5fb61675188da9980493e81ee4"
+  },
+  "ris/11103-4.json.gz": {
+    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11103?page=4",
+    "downloaded_at": "2026-12-23T14:29:23+00:00",
+    "bytes": 790292,
+    "sha256": "70c5df5a47345c0c1d7091f21af2ce01bfa2e1038b362354bd97fbcca95a6d6d"
   }
 }

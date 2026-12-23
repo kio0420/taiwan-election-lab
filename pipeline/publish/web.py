@@ -4,7 +4,6 @@ import csv
 import json
 import shutil
 import sys
-import unicodedata
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -12,6 +11,7 @@ from pathlib import Path
 import polars as pl
 
 from pipeline.elections import KINDS, YEARS, Year
+from pipeline.names import same_village
 from pipeline.publish.topo import decode_arcs, largest_part_centroid, polygons
 from pipeline.validate import run
 from pipeline.validate.run import Tables, load, of_kind
@@ -20,12 +20,6 @@ ATLAS = Path("data/raw/atlas")
 WEB = Path("apps/web/public/data")
 # 地圖顯示的選舉。代表與村里長各選舉區太小，地圖看不出意義，只解析不發布
 SHOWN = [k for k in KINDS if not k.startswith(("rep_", "village_"))]
-# 得票檔與界圖的異體字、缺字寫法，已逐一比對過所有名稱不同的村里
-SAME_WRITING = [
-    *(("𥕢", "[曹]"), ("𦰡", "[那]"), ("濂", "濓"), ("槺", "槊"), ("瑤", "瑶"), ("瑤", "磘")),
-    *(("峰", "峯"), ("臺", "台"), ("箔", "萡"), ("晉", "晋"), ("垻", "埧"), ("瓊", "欍")),
-    *(("壳", "売"), ("廈", "厦"), ("廈", "徦")),
-]
 
 
 def dump(path: Path, data: object) -> None:
@@ -65,15 +59,6 @@ def add(total: dict, turnout: tuple[int, int, int, int], votes: dict[int, int]) 
 
 def empty() -> dict:
     return {"e": 0, "c": 0, "v": 0, "i": 0, "r": defaultdict(int)}
-
-
-def same_village(ours: str, theirs: str) -> bool:
-    """名稱相同，或只差已人工確認的異體字。相容字先正規化。"""
-    ours, theirs = (unicodedata.normalize("NFC", s) for s in (ours, theirs))
-    for a, b in SAME_WRITING:
-        theirs = theirs.replace(b, a)
-        ours = ours.replace(b, a)
-    return ours == theirs
 
 
 def build_contest(year: Year, kind: str, t: Tables, web: Path) -> dict:

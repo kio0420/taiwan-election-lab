@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>村里對應人工審查</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#d5d5d0,#444);--soft:light-dark(#f4f4f1,#26262a);--bad:light-dark(#a32020,#ff9a90);--ok:light-dark(#17602f,#8fd6a4)}
+*{box-sizing:border-box}
+body{font:16px/1.65 system-ui,"Noto Sans TC",sans-serif;margin:0 auto;padding:16px;max-width:880px}
+h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.1rem;margin:0}
+.bar{position:sticky;top:0;background:Canvas;border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:1}
+button,select,input{font:inherit;min-height:44px;padding:4px 10px}
+article{border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+td input{width:7em;text-align:right}
+.scroll{overflow-x:auto}.note{background:var(--soft);padding:8px 10px;border-radius:6px;margin:8px 0}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+label{display:block;margin:10px 0}label input[type=text]{width:100%}
+a{overflow-wrap:anywhere}
+</style>
+<h1>村里對應人工審查</h1>
+<p>以下舊村里無法由公告與人口唯一推算分到哪些新村里。每筆請填「分到各新里的人數」，程式會換算成比例，也必須寫依據。不確定的可以留白，留白就維持「不換算」。</p>
+<p>填寫內容只存在這台裝置的瀏覽器。完成後按「匯出」，把檔案放到專案的 <code>data/crosswalk_manual.csv</code>，再重跑建表程式。</p>
+<div class="bar"><label style="margin:0">鄉鎮市區 <select id="town"></select></label><span id="count" role="status"></span><button id="export" type="button">匯出 CSV</button></div>
+<main id="list"></main>
+<script>
+const DATA=/*DATA*/null;
+const KEY='crosswalk-review';
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const id=i=>i.year+'-'+i.code;
+const fmt=n=>n==null?'—':n.toLocaleString('zh-TW');
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
+const LEVEL={low:'低',medium:'中',high:'高'};
+
+function state(item){
+  const s=saved[id(item)];
+  const filled=Object.entries(s?.people??{}).filter(([,v])=>v!=='');
+  if(!filled.length)return{kind:'empty'};
+  const parts=filled.map(([code,v])=>[code,Number(v)]);
+  if(parts.some(([,n])=>!Number.isFinite(n)||n<0))return{kind:'bad',text:'人數要填 0 以上的數字'};
+  const used=parts.filter(([,n])=>n>0),sum=used.reduce((t,[,n])=>t+n,0);
+  if(!sum)return{kind:'bad',text:'至少一個新里的人數要大於 0'};
+  if(!s.source?.trim())return{kind:'bad',text:'還沒寫依據'};
+  return{kind:'ok',used,sum,text:'可匯出。合計 '+fmt(sum)+' 人，舊里原有 '+fmt(item.people)+' 人'};
+}
+function status(){
+  const n=DATA.items.filter(i=>state(i).kind==='ok').length;
+  document.getElementById('count').textContent='待審 '+DATA.items.length+' 筆，已填好 '+n+' 筆';
+}
+function card(item){
+  const s=()=>saved[id(item)]??={people:{},source:'',confidence:'low',extra:[]};
+  const box=el('article');
+  const msg=el('p',{role:'status'});
+  const update=()=>{const t=state(item);msg.textContent=t.text??'尚未填寫';msg.className=t.kind;status()};
+  const body=el('tbody');
+  const line=code=>{
+    const v=item.villages.find(v=>v.code===code);
+    const input=el('input',{type:'number',min:0,inputMode:'numeric',value:saved[id(item)]?.people?.[code]??''});
+    input.setAttribute('aria-label',item.name+'分到'+v.name+'的人數');
+    input.oninput=()=>{s().people[code]=input.value;keep();update()};
+    return el('tr',{},el('td',{textContent:v.name}),el('td',{textContent:fmt(v.before)}),el('td',{textContent:fmt(v.after)}),el('td',{},input));
+  };
+  const shown=new Set([...item.options,...(saved[id(item)]?.extra??[])]);
+  body.append(...[...shown].map(line));
+  const more=el('select',{},el('option',{value:'',textContent:'加入其他新里…'}),...item.villages.map(v=>el('option',{value:v.code,textContent:v.name})));
+  more.setAttribute('aria-label','加入其他新里');
+  more.onchange=()=>{if(more.value&&!shown.has(more.value)){shown.add(more.value);s().extra.push(more.value);keep();body.append(line(more.value))}more.value=''};
+  const src=el('input',{type:'text',value:saved[id(item)]?.source??'',placeholder:'公告名稱、網址，或計算方式'});
+  src.oninput=()=>{s().source=src.value;keep();update()};
+  const conf=el('select',{},...Object.entries(LEVEL).map(([v,t])=>el('option',{value:v,textContent:t})));
+  conf.value=saved[id(item)]?.confidence??'low';
+  conf.onchange=()=>{s().confidence=conf.value;keep()};
+  const links=el('ul',{},...item.sources.map(t=>el('li',{},/^https:\/\//.test(t)?el('a',{href:t,textContent:decode(t),target:'_blank',rel:'noopener noreferrer'}):t)));
+  const month=m=>Math.floor(m/100)+' 年 '+m%100+' 月';
+  box.append(
+    el('h2',{textContent:item.town+item.name}),
+    el('p',{textContent:item.year+' → '+item.next+' 年；調整日 '+item.dates.join('、')+'；調整前 '+fmt(item.people)+' 人'}),
+    el('p',{className:'note',textContent:item.reason}),
+    el('div',{className:'scroll'},el('table',{},el('thead',{},el('tr',{},...['新里',month(item.months[0]),month(item.months[1]),'分到人數'].map(t=>el('th',{scope:'col',textContent:t})))),body)),
+    el('p',{},more));
+  if(item.inflow.length)box.append(el('p',{textContent:'已確定併入上列新里的其他舊里：'+item.inflow.map(f=>f.from+'→'+f.to+(f.weight<1?'（'+Math.round(f.weight*100)+'%）':'')).join('、')}));
+  if(item.sources.length)box.append(el('p',{textContent:'公告或報導：'}),links);
+  box.append(el('label',{},'依據（必填）',src),el('label',{},'信心 ',conf),msg);
+  update();
+  return box;
+}
+function decode(u){try{return decodeURI(u)}catch{return u}}
+const pick=document.getElementById('town'),list=document.getElementById('list');
+const towns=[...new Set(DATA.items.map(i=>i.town))];
+pick.append(el('option',{value:'',textContent:'全部'}),...towns.map(t=>el('option',{value:t,textContent:t+'（'+DATA.items.filter(i=>i.town===t).length+'）'})));
+const draw=()=>list.replaceChildren(...DATA.items.filter(i=>!pick.value||i.town===pick.value).map(card));
+pick.onchange=draw;draw();status();
+document.getElementById('export').onclick=()=>{
+  const bad=DATA.items.filter(i=>state(i).kind==='bad');
+  if(bad.length){alert('這幾筆還沒填完，不會匯出：'+bad.map(i=>i.name).join('、'))}
+  const rows=DATA.decided.map(r=>DATA.columns.map(c=>r[c]));
+  for(const item of DATA.items){
+    const t=state(item);if(t.kind!=='ok')continue;
+    let rest=1;
+    t.used.forEach(([code,n],k)=>{
+      const w=k===t.used.length-1?rest:n/t.sum;rest-=w;
+      const v=item.villages.find(v=>v.code===code),s=saved[id(item)];
+      rows.push([item.year,item.code,item.name,code,v.name,w,s.confidence??'low',s.source.trim()]);
+    });
+  }
+  const cell=v=>/[",\n]/.test(v)?'"'+String(v).replaceAll('"','""')+'"':String(v);
+  const text=[DATA.columns,...rows].map(r=>r.map(cell).join(',')).join('\n')+'\n';
+  const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'text/csv'})),download:'crosswalk_manual.csv'});
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</html>

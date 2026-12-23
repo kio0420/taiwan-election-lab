@@ -5,7 +5,8 @@ import json
 import polars as pl
 import pytest
 
-from pipeline.publish.web import check_files, same_village
+from pipeline.names import same_village
+from pipeline.publish.web import check_files
 
 KINDS = ("president", "ly_party")
 
