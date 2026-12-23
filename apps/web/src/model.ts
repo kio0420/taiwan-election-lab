@@ -13,8 +13,9 @@ export interface Tally {
 
 export interface Station extends Tally {
   n: string;
-  p: string;
-  a: string;
+  /** 投票所名稱與地址；沒有公布的年份為 null */
+  p: string | null;
+  a: string | null;
   t: string;
   g: string[];
   m: boolean;
@@ -28,26 +29,44 @@ export interface Option {
   seats: number;
 }
 
+/** 選舉區範圍：全國、縣市、縣市內的選區、鄉鎮市區 */
+export type Scope = "nation" | "county" | "area" | "town";
+
 export interface Contest {
   id: string;
   name: string;
+  scope: Scope;
+  /** 投票日與當年其他選舉不同的縣市 */
+  dates: Record<string, string>;
   options: Option[];
 }
 
 export interface Meta {
+  year: number;
   contests: Contest[];
   parties: Record<string, string>;
   areas: Record<string, string>;
+  /** 界圖沒有對應圖形的村里 */
+  noShape: string[];
 }
+
+export const YEARS = [2024, 2022, 2020, 2018, 2016, 2014];
+
+/** 選單用的短名稱 */
+export const yearName = (year: number): string =>
+  `${year} ${year % 4 === 0 ? "總統與立委" : "地方選舉"}`;
+
+export const yearTitle = (year: number): string =>
+  `${year} 年${year % 4 === 0 ? "總統與立法委員" : "地方公職人員"}選舉`;
 
 /** 有值；或不顯示得票率的原因 */
 export type Cell =
   { kind: "ok"; tally: Tally } | { kind: "merged" } | { kind: "few" } | { kind: "none" };
 
-/** 原住民立委在小區域的有效票低於這個數字時不顯示，避免推測個別選民。 */
+/** 原住民選舉在小區域的有效票低於這個數字時不顯示，避免推測個別選民。 */
 export const MIN_VALID = 10;
 
-const isIndigenous = (contest: string) => contest === "ly_lowland" || contest === "ly_highland";
+const isIndigenous = (contest: string) => /_(lowland|highland)$/.test(contest);
 
 export function toCell(contest: string, tally: Tally | undefined): Cell {
   if (!tally) return { kind: "none" };
@@ -177,6 +196,7 @@ export const METRICS = {
 export type Metric = keyof typeof METRICS;
 
 export interface View {
+  year: number;
   contest: string;
   metric: Metric;
   party: number;
@@ -185,6 +205,7 @@ export interface View {
 }
 
 export const DEFAULT_VIEW: View = {
+  year: 2024,
   contest: "president",
   metric: "leader",
   party: 0,
@@ -196,7 +217,9 @@ export function parseHash(hash: string): View {
   const q = new URLSearchParams(hash.replace(/^#/, ""));
   const metric = q.get("m") ?? "";
   const area = q.get("a") ?? "";
+  const year = Number(q.get("y"));
   return {
+    year: YEARS.includes(year) ? year : DEFAULT_VIEW.year,
     contest: q.get("c") ?? DEFAULT_VIEW.contest,
     metric: metric in METRICS ? (metric as Metric) : DEFAULT_VIEW.metric,
     party: Number(q.get("p")) || 0,
@@ -206,7 +229,7 @@ export function parseHash(hash: string): View {
 }
 
 export function toHash(v: View): string {
-  const q = new URLSearchParams({ c: v.contest, m: v.metric });
+  const q = new URLSearchParams({ y: String(v.year), c: v.contest, m: v.metric });
   if (v.party) q.set("p", String(v.party));
   if (v.area) q.set("a", v.area);
   if (v.dots) q.set("d", "1");

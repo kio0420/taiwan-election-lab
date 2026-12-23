@@ -16,7 +16,7 @@ export function Search({
   const [text, setText] = useState("");
   const [active, setActive] = useState(false);
   const villages = useData<Record<string, Record<string, string>>>(
-    active ? "villages.json" : null,
+    active ? `${meta.year}/villages.json` : null,
     onError,
   );
 

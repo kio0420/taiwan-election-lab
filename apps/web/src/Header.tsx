@@ -15,7 +15,7 @@ export function Header({
       <h1>{page === "map" ? "台灣選舉地圖" : "選制實驗室"}</h1>
       <p>{subtitle}</p>
       <nav className="pages" aria-label="頁面">
-        <a href="#c=president" aria-current={page === "map" ? "page" : undefined}>
+        <a href="#y=2024" aria-current={page === "map" ? "page" : undefined}>
           選舉地圖
         </a>
         <a href="#lab" aria-current={page === "lab" ? "page" : undefined}>

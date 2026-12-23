@@ -5,7 +5,29 @@
     - voteData/2016總統立委/平地立委/elctks_T2.csv
   problem: 各有 4,396 個投票所在 elprof 有概況，但 elctks 沒有得票列。
   evidence: docs/cec_inventory.csv 的 station_without_votes 欄；old/ 資料夾同名檔案為 0。
-  status: 待處理。建議改用 old/ 資料夾，並建立新舊行政區代碼對照。
+  status: 已處理。得票改用 old/ 資料夾；兩份檔案共有的得票列數字相同。行政區代碼依總統票的同一投票所轉換，結果與官網一致。
+
+- id: cec-2016-district-old-folder-differs
+  files: [voteData/2016總統立委/old/區域立委/elctks_T1.csv]
+  problem: 桃園市第 3、4 選舉區有 118 筆投票所得票，與主資料夾的 區域立委 不同。
+  evidence: 官網的 354 位候選人得票，主資料夾全部相符，old/ 有 5 位不符。
+  status: 已處理。區域立委使用主資料夾。
+
+- id: cec-2016-2020-merged-village-codes
+  files:
+    - voteData/2016總統立委/總統/elbase_P1.csv
+    - voteData/2020總統立委/總統/elbase.csv
+  problem: 合併投票所的成員村里，在當年檔案裡沒有自己的代碼（2016 年 49 筆、2020 年 50 筆）。
+  evidence: 2014、2018、2022 年得票檔中，同鄉鎮同名村里的代碼都只有一種。
+  status: 已處理。對照與依據在 data/village_code_supplement.csv。
+
+- id: cec-tied-candidates
+  files:
+    - voteData/2018-107年地方公職人員選舉
+    - voteData/2022-111年地方公職人員選舉
+  problem: 40 位候選人的當選註記是「?」（2018 年 22 位、2022 年 18 位），欄位說明檔沒有解釋。
+  evidence: 每一組「?」都是同票，且剩下的名額不夠分。抽籤結果不在檔案內。
+  status: 當選欄位留空，不判定當選或落選。涉及代表與村里長，網站未顯示。
 
 - id: cec-2009-zhubei-council-village-rows
   files: [voteData/20091205-縣市長縣市議員及鄉鎮長/區域議員/elprof.csv]

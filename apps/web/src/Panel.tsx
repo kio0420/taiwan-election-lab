@@ -20,7 +20,7 @@ const pct = (n: number) => `${n.toFixed(1)}%`;
 export const REASON: Record<Exclude<Cell["kind"], "ok">, string> = {
   merged: "與其他村里合併計票",
   few: "有效票少於 10，不顯示",
-  none: "無資料",
+  none: "沒有這項選舉的投票所",
 };
 
 const Swatch = ({ party }: { party: number }) => (
@@ -60,7 +60,7 @@ const Bars = ({ rows }: { rows: Bar[] }) => (
   </ol>
 );
 
-/** 全國的區域立委：三百多位候選人改以政黨合計呈現。 */
+/** 全國有多個選舉區時，候選人太多，改以政黨合計呈現。 */
 function PartyTotals({ tally, contest, meta }: { tally: Tally; contest: Contest; meta: Meta }) {
   const seats = new Map<number, number>();
   for (const o of contest.options) seats.set(o.party, (seats.get(o.party) ?? 0) + o.seats);
@@ -78,7 +78,7 @@ function PartyTotals({ tally, contest, meta }: { tally: Tally; contest: Contest;
   return (
     <>
       <Bars rows={rows} />
-      <p className="note">各選舉區同黨候選人得票合計。選擇縣市可看各選舉區候選人。</p>
+      <p className="note">各選舉區同黨候選人得票合計。選擇縣市可看候選人。</p>
     </>
   );
 }
@@ -117,12 +117,12 @@ export function Result({
           <dd>{int.format(tally.i)}</dd>
         </div>
       </dl>
-      {nation && contest.id === "ly_district" ? (
+      {nation && contest.scope !== "nation" ? (
         <PartyTotals tally={tally} contest={contest} meta={meta} />
       ) : (
         byDistrict(tally, contest.options).map((g) => (
           <div key={g.district}>
-            {g.district && <h4>{g.district}</h4>}
+            {g.district && contest.scope !== "county" && <h4>{g.district}</h4>}
             <Bars
               rows={g.rows.map(({ option, n, pct }) => ({
                 key: String(option.no),
@@ -234,13 +234,16 @@ export function Stations({
   return (
     <section>
       <h3>{title}</h3>
+      {stations.some((s) => !s.p) && (
+        <p className="note">官方沒有提供這一年的投票所名稱與地址檔。</p>
+      )}
       {stations.map((s) => {
         const cell = toCell(contest.id, s);
         return (
           <details key={s.n} className="station">
             <summary>
-              第 {Number(s.n)} 投票所　{s.p}
-              <small>{s.a}</small>
+              第 {Number(s.n)} 投票所{s.p && `　${s.p}`}
+              {s.a && <small>{s.a}</small>}
             </summary>
             {s.m && (
               <p className="note">

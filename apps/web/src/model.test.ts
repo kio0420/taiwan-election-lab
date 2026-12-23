@@ -48,6 +48,8 @@ describe("villageCells", () => {
 it("只在原住民選舉遮蔽過少的票數", () => {
   const few = station("1", ["A"], { 0: 9 });
   expect(toCell("ly_lowland", few).kind).toBe("few");
+  expect(toCell("council_highland", few).kind).toBe("few");
+  expect(toCell("council_district", few).kind).toBe("ok");
   expect(toCell("president", few).kind).toBe("ok");
   expect(toCell("president", undefined).kind).toBe("none");
 });
@@ -87,6 +89,7 @@ it("刻度涵蓋全部數值且不超過 5 級", () => {
 
 it("網址可還原設定，並忽略不合法的值", () => {
   const view = {
+    year: 2020,
     contest: "ly_party",
     metric: "share",
     party: 350,
@@ -94,7 +97,8 @@ it("網址可還原設定，並忽略不合法的值", () => {
     dots: true,
   } as const;
   expect(parseHash(toHash(view))).toEqual(view);
-  expect(parseHash("#m=bogus&a=../x&p=abc")).toMatchObject({
+  expect(parseHash("#y=1999&m=bogus&a=../x&p=abc")).toMatchObject({
+    year: 2024,
     metric: "leader",
     area: "",
     party: 0,

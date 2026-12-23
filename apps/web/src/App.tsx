@@ -23,6 +23,9 @@ import {
   turnout,
   type View,
   villageCells,
+  YEARS,
+  yearName,
+  yearTitle,
 } from "./model";
 import { Children, REASON, Result, Stations } from "./Panel";
 import { partyColor, partyShort } from "./parties";
@@ -191,9 +194,10 @@ export function App() {
 }
 
 function MapPage() {
+  const [view, change] = useView();
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const meta = useData<Meta>("meta.json", setError);
+  const meta = useData<Meta>(`${view.year}/meta.json`, setError);
   if (error)
     return (
       <main className="message">
@@ -210,11 +214,21 @@ function MapPage() {
       </main>
     );
   if (!meta) return <main className="message">載入選舉資料中…</main>;
-  return <Explorer key={attempt} meta={meta} onError={setError} />;
+  return <Explorer key={attempt} meta={meta} view={view} change={change} onError={setError} />;
 }
 
-function Explorer({ meta, onError }: { meta: Meta; onError: (m: string) => void }) {
-  const [view, change] = useView();
+function Explorer({
+  meta,
+  view,
+  change,
+  onError,
+}: {
+  meta: Meta;
+  view: View;
+  change: (patch: Partial<View>) => void;
+  onError: (m: string) => void;
+}) {
+  const { year } = meta;
   const contest = (meta.contests.find((c) => c.id === view.contest) ?? meta.contests[0]) as Contest;
 
   const county = meta.areas[view.area.slice(0, 5)] ? view.area.slice(0, 5) : "";
@@ -222,16 +236,16 @@ function Explorer({ meta, onError }: { meta: Meta; onError: (m: string) => void 
   const inTown = Boolean(county && townCode.length === 8 && meta.areas[townCode]);
   const town = inTown ? townCode : "";
 
-  const totals = useData<Record<string, Tally>>(`results/${contest.id}.json`, onError);
+  const totals = useData<Record<string, Tally>>(`${year}/results/${contest.id}.json`, onError);
   const counties = useData<Shapes>("geo/counties.json", onError);
   const towns = useData<Shapes>(county ? `geo/towns/${county}.json` : null, onError);
   const villageShapes = useData<Shapes>(inTown ? `geo/villages/${county}.json` : null, onError);
   const allStations = useData<Station[]>(
-    inTown ? `results/${contest.id}/${county}.json` : null,
+    inTown && totals?.[county] ? `${year}/results/${contest.id}/${county}.json` : null,
     onError,
   );
   const allVillages = useData<Record<string, Record<string, string>>>(
-    inTown ? "villages.json" : null,
+    inTown ? `${year}/villages.json` : null,
     onError,
   );
 
@@ -250,16 +264,18 @@ function Explorer({ meta, onError }: { meta: Meta; onError: (m: string) => void 
     return (
       villageShapes && {
         ...villageShapes,
-        features: villageShapes.features.filter((f) => f.properties.code.startsWith(town)),
+        features: villageShapes.features.filter(
+          ({ properties: { code } }) => villageNames[code] && !meta.noShape.includes(code),
+        ),
       }
     );
-  }, [inTown, county, town, counties, towns, villageShapes]);
+  }, [inTown, county, counties, towns, villageShapes, villageNames, meta]);
 
   const names = inTown ? villageNames : meta.areas;
   const cells = useMemo(() => {
     const out: Record<string, Cell> = {};
     if (inTown) {
-      if (!allStations) return out;
+      if (!allStations && totals?.[county]) return out;
       const found = villageCells(contest.id, stations);
       for (const code of Object.keys(villageNames)) out[code] = found[code] ?? { kind: "none" };
       return out;
@@ -309,11 +325,21 @@ function Explorer({ meta, onError }: { meta: Meta; onError: (m: string) => void 
 
   return (
     <div className="app">
-      <Header page="map" subtitle="2024 年總統與立法委員選舉">
+      <Header page="map" subtitle={yearTitle(year)}>
         <Search meta={meta} onPick={go} onError={onError} />
       </Header>
 
       <div className="controls">
+        <label>
+          年份
+          <select id="year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
+            {YEARS.map((y) => (
+              <option key={y} value={y}>
+                {yearName(y)}
+              </option>
+            ))}
+          </select>
+        </label>
         <label>
           選舉
           <select
@@ -415,8 +441,18 @@ function Explorer({ meta, onError }: { meta: Meta; onError: (m: string) => void 
           ) : (
             <p>載入中…</p>
           )}
-          {contest.id === "ly_district" && (
-            <p className="note">地圖把同一政黨在各選舉區的得票合計，不代表當選席次。</p>
+          {contest.scope !== "nation" && !(contest.scope === "county" && county) && !village && (
+            <p className="note">
+              地圖與表格把同一政黨在各選舉區的得票合計，無黨籍也合為一類，不代表當選席次。
+            </p>
+          )}
+          {Object.entries(contest.dates).map(
+            ([code, date]) =>
+              (!county || county === code) && (
+                <p key={code} className="note">
+                  {meta.areas[code]}的{contest.name}選舉是重行選舉，投票日為 {date}。
+                </p>
+              ),
           )}
           {village ? (
             <Stations
@@ -451,7 +487,7 @@ function Explorer({ meta, onError }: { meta: Meta; onError: (m: string) => void 
       <footer>
         得票：中央選舉委員會<a href="https://data.gov.tw/dataset/13119">選舉資料庫</a>
         ，依政府資料開放授權條款第 1 版使用。界線：內政部國土測繪中心村里界圖，經 taiwan-atlas
-        2021.9.20 版簡化，僅供開發使用，並非 2024 年界線。
+        2021.9.20 版簡化，僅供開發使用，並非 {year} 年界線。
       </footer>
     </div>
   );

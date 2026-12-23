@@ -10,9 +10,12 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote
+
+from pipeline.elections import YEARS
 
 RAW = Path("data/raw")
 MANIFEST = RAW / "manifest.json"
@@ -31,35 +34,62 @@ SOURCES |= {
     f"atlas/{f}-10t.json": f"{ATLAS}{f}-10t.json" for f in ("counties", "towns", "villages")
 }
 
-# 中選會選舉資料庫網站的全國與縣市總數，只用來獨立核對，不併入發布資料。
+# 中選會選舉資料庫網站的數字，只用來獨立核對，不併入發布資料。
 CEC_DB = "https://db.cec.gov.tw/static/elections/data/"
-OFFICIAL_2024 = {
-    "president": "ELC/P0/00/4d83db17c1707e3defae5dc4d4e9c800",
-    "ly_district": "ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b",
-    "ly_lowland": "ELC/L0/L2/9f382748c91a4096d8a4f203530a57ab",
-    "ly_highland": "ELC/L0/L3/7fbfcdb409c14531893107df396133cb",
-    "ly_party": "ELC/L0/L4/e753a8e7a7bcc09fa51d1aea0024a843",
-}
-SOURCES |= {
-    f"official/2024/{kind}-{table}-{level}.json": (
-        f"{CEC_DB}{table}/{path}/{level}/00_000_00_000_0000.json"
-    )
-    for kind, path in OFFICIAL_2024.items()
-    for table in ("tickets", "profiles")
-    for level in ("N", "C")
+NATION = "00_000_00_000_0000"
+# 核對層級：N 全國、C 縣市、A 選舉區、D 鄉鎮市區；A 與 D 各縣市一檔
+LEVELS = {
+    "mayor": {"tickets": "C", "profiles": "C"},
+    "township": {"tickets": "D", "profiles": "CD"},
+    "ly_district": {"tickets": "NCA", "profiles": "NC"},
+    **dict.fromkeys(
+        ("president", "ly_party", "ly_lowland", "ly_highland"),
+        {"tickets": "NC", "profiles": "NC"},
+    ),
+    **dict.fromkeys(
+        (
+            "council_district",
+            "council_lowland",
+            "council_highland",
+            "rep_district",
+            "rep_lowland",
+        ),
+        {"tickets": "A", "profiles": "CA"},
+    ),
 }
 
-# 區域立委的縣市檔不分選區，逐選區得票要從各縣市的 A 層檔案取得。
-COUNTIES = [
-    *("63_000", "64_000", "65_000", "66_000", "67_000", "68_000", "09_007", "09_020"),
-    *(f"10_{n:03d}" for n in (2, 4, 5, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 20)),
-]
-SOURCES |= {
-    f"official/2024/ly_district-tickets-A-{c}.json": (
-        f"{CEC_DB}tickets/{OFFICIAL_2024['ly_district']}/A/{c}_00_000_0000.json"
-    )
-    for c in COUNTIES
-}
+
+def official_sources() -> tuple[dict[str, str], list[tuple[str, str, str]]]:
+    """回傳（全國一檔的來源, 各縣市一檔的網址樣板）。
+
+    有哪些縣市要看該選舉的縣市概況檔，所以第二項等第一項下載後才能展開。
+    """
+    single, split = {}, []
+    for year in YEARS.values():
+        for kind, themes in year.official.items():
+            for i, theme in enumerate(themes, 1):
+                suffix = f"-{i}" if len(themes) > 1 else ""
+                index = f"official/{year.year}/{kind}-profiles-C{suffix}.json"
+                for table, levels in LEVELS[kind].items():
+                    for level in levels:
+                        name = f"official/{year.year}/{kind}-{table}-{level}"
+                        url = f"{CEC_DB}{table}/ELC/{theme}/{level}/"
+                        if level in "NC":
+                            single[f"{name}{suffix}.json"] = f"{url}{NATION}.json"
+                        else:
+                            split.append((f"{name}-{{}}.json", index, url + "{}_00_000_0000.json"))
+    return single, split
+
+
+def expand(split: list[tuple[str, str, str]]) -> dict[str, str]:
+    out = {}
+    for name, index, url in split:
+        rows = json.loads((RAW / index).read_text("utf-8")).values()
+        for county in sorted({f"{r['prv_code']}_{r['city_code']}" for g in rows for r in g}):
+            if name.format(county) in out:
+                raise ValueError(f"兩個來源要存成同一個檔案：{name.format(county)}")
+            out[name.format(county)] = url.format(county)
+    return out
 
 
 def sha256(path: Path) -> str:
@@ -102,14 +132,25 @@ def extract(archive: Path, dest: Path) -> None:
             target.chmod(0o444)
 
 
+def fetch_missing(sources: dict[str, str]) -> None:
+    missing = [(url, RAW / name) for name, url in sources.items() if not (RAW / name).exists()]
+    if missing:
+        print(f"下載 {len(missing)} 個檔案", flush=True)
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda job: fetch(*job), missing))
+
+
 def main() -> int:
     manifest = json.loads(MANIFEST.read_text("utf-8")) if MANIFEST.exists() else {}
     changed = []
-    for name, url in SOURCES.items():
+    single, split = official_sources()
+    sources = SOURCES | single
+    fetch_missing(sources)
+    counties = expand(split)
+    fetch_missing(counties)
+    sources |= counties
+    for name, url in sources.items():
         dest = RAW / name
-        if not dest.exists():
-            print("下載", name)
-            fetch(url, dest)
         digest = sha256(dest)
         known = manifest.get(name)
         if known and known["sha256"] != digest:
