@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "workspaces": [
+    "packages/electoral-engine",
     "apps/web"
   ],
   "scripts": {
-    "check": "biome ci apps && npm run -w apps/web typecheck && npm test",
-    "format": "biome check --write apps",
-    "test": "npm run -w apps/web test",
+    "check": "biome ci apps packages && npm run typecheck --workspaces && npm test",
+    "format": "biome check --write apps packages",
+    "test": "npm test --workspaces",
     "dev": "npm run -w apps/web dev",
     "build": "npm run -w apps/web build"
   },

@@ -1,0 +1,784 @@
+[
+ {
+  "year": 2008,
+  "date": "2008-01-12",
+  "source": "data.gov.tw/13119 votedata.zip voteData/2008立委",
+  "parties": [
+   {
+    "id": 1,
+    "name": "中國國民黨",
+    "votes": 5010801,
+    "listSize": 34,
+    "district": 57,
+    "indigenous": 4,
+    "list": 20
+   },
+   {
+    "id": 16,
+    "name": "民主進步黨",
+    "votes": 3610106,
+    "listSize": 33,
+    "district": 13,
+    "indigenous": 0,
+    "list": 14
+   },
+   {
+    "id": 73,
+    "name": "公民黨",
+    "votes": 48192,
+    "listSize": 4,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 74,
+    "name": "新黨",
+    "votes": 386660,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 79,
+    "name": "綠黨",
+    "votes": 58473,
+    "listSize": 4,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 90,
+    "name": "親民黨",
+    "votes": 0,
+    "listSize": 0,
+    "district": 0,
+    "indigenous": 1,
+    "list": 0
+   },
+   {
+    "id": 95,
+    "name": "台灣團結聯盟",
+    "votes": 344887,
+    "listSize": 15,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 106,
+    "name": "無黨團結聯盟",
+    "votes": 68527,
+    "listSize": 2,
+    "district": 2,
+    "indigenous": 1,
+    "list": 0
+   },
+   {
+    "id": 121,
+    "name": "客家黨",
+    "votes": 42004,
+    "listSize": 3,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 128,
+    "name": "台灣農民黨",
+    "votes": 57144,
+    "listSize": 8,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 130,
+    "name": "第三社會黨",
+    "votes": 45594,
+    "listSize": 5,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 133,
+    "name": "紅黨",
+    "votes": 77870,
+    "listSize": 7,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 134,
+    "name": "制憲聯盟",
+    "votes": 30315,
+    "listSize": 3,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 999,
+    "name": "無黨籍及未經政黨推薦",
+    "votes": 0,
+    "listSize": 0,
+    "district": 1,
+    "indigenous": 0,
+    "list": 0
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "date": "2012-01-14",
+  "source": "data.gov.tw/13119 votedata.zip voteData/20120114-總統及立委",
+  "parties": [
+   {
+    "id": 1,
+    "name": "中國國民黨",
+    "votes": 5863279,
+    "listSize": 34,
+    "district": 44,
+    "indigenous": 4,
+    "list": 16
+   },
+   {
+    "id": 16,
+    "name": "民主進步黨",
+    "votes": 4556424,
+    "listSize": 33,
+    "district": 27,
+    "indigenous": 0,
+    "list": 13
+   },
+   {
+    "id": 74,
+    "name": "新黨",
+    "votes": 195960,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 79,
+    "name": "綠黨",
+    "votes": 229566,
+    "listSize": 2,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 90,
+    "name": "親民黨",
+    "votes": 722089,
+    "listSize": 18,
+    "district": 0,
+    "indigenous": 1,
+    "list": 2
+   },
+   {
+    "id": 95,
+    "name": "台灣團結聯盟",
+    "votes": 1178797,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 3
+   },
+   {
+    "id": 106,
+    "name": "無黨團結聯盟",
+    "votes": 0,
+    "listSize": 0,
+    "district": 1,
+    "indigenous": 1,
+    "list": 0
+   },
+   {
+    "id": 133,
+    "name": "台灣國民會議",
+    "votes": 118632,
+    "listSize": 5,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 153,
+    "name": "人民最大黨",
+    "votes": 84818,
+    "listSize": 2,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 166,
+    "name": "台灣主義黨",
+    "votes": 29889,
+    "listSize": 8,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 189,
+    "name": "健保免費連線",
+    "votes": 163344,
+    "listSize": 3,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 195,
+    "name": "中華民國臺灣基本法連線",
+    "votes": 19274,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 999,
+    "name": "無黨籍及未經政黨推薦",
+    "votes": 0,
+    "listSize": 0,
+    "district": 1,
+    "indigenous": 0,
+    "list": 0
+   }
+  ]
+ },
+ {
+  "year": 2016,
+  "date": "2016-01-16",
+  "source": "data.gov.tw/13119 votedata.zip voteData/2016總統立委",
+  "parties": [
+   {
+    "id": 1,
+    "name": "中國國民黨",
+    "votes": 3280949,
+    "listSize": 33,
+    "district": 20,
+    "indigenous": 4,
+    "list": 11
+   },
+   {
+    "id": 16,
+    "name": "民主進步黨",
+    "votes": 5370953,
+    "listSize": 34,
+    "district": 49,
+    "indigenous": 1,
+    "list": 18
+   },
+   {
+    "id": 74,
+    "name": "新黨",
+    "votes": 510074,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 90,
+    "name": "親民黨",
+    "votes": 794838,
+    "listSize": 16,
+    "district": 0,
+    "indigenous": 0,
+    "list": 3
+   },
+   {
+    "id": 95,
+    "name": "台灣團結聯盟",
+    "votes": 305675,
+    "listSize": 15,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 106,
+    "name": "無黨團結聯盟",
+    "votes": 77672,
+    "listSize": 7,
+    "district": 0,
+    "indigenous": 1,
+    "list": 0
+   },
+   {
+    "id": 113,
+    "name": "中華統一促進黨",
+    "votes": 56347,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 134,
+    "name": "大愛憲改聯盟",
+    "votes": 15442,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 189,
+    "name": "健保免費連線",
+    "votes": 51024,
+    "listSize": 3,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 258,
+    "name": "軍公教聯盟黨",
+    "votes": 87213,
+    "listSize": 5,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 259,
+    "name": "樹黨",
+    "votes": 77174,
+    "listSize": 2,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 266,
+    "name": "和平鴿聯盟黨",
+    "votes": 30617,
+    "listSize": 3,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 267,
+    "name": "時代力量",
+    "votes": 744315,
+    "listSize": 6,
+    "district": 3,
+    "indigenous": 0,
+    "list": 2
+   },
+   {
+    "id": 268,
+    "name": "民國黨",
+    "votes": 197627,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 272,
+    "name": "自由台灣黨",
+    "votes": 47988,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 273,
+    "name": "台灣獨立黨",
+    "votes": 27496,
+    "listSize": 1,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 281,
+    "name": "綠黨社會民主黨聯盟",
+    "votes": 308106,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 283,
+    "name": "信心希望聯盟",
+    "votes": 206629,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 999,
+    "name": "無黨籍及未經政黨推薦",
+    "votes": 0,
+    "listSize": 0,
+    "district": 1,
+    "indigenous": 0,
+    "list": 0
+   }
+  ]
+ },
+ {
+  "year": 2020,
+  "date": "2020-01-11",
+  "source": "data.gov.tw/13119 votedata.zip voteData/2020總統立委",
+  "parties": [
+   {
+    "id": 1,
+    "name": "中國國民黨",
+    "votes": 4723504,
+    "listSize": 31,
+    "district": 22,
+    "indigenous": 3,
+    "list": 13
+   },
+   {
+    "id": 15,
+    "name": "勞動黨",
+    "votes": 19941,
+    "listSize": 2,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 16,
+    "name": "民主進步黨",
+    "votes": 4811241,
+    "listSize": 33,
+    "district": 46,
+    "indigenous": 2,
+    "list": 13
+   },
+   {
+    "id": 74,
+    "name": "新黨",
+    "votes": 147373,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 79,
+    "name": "綠黨",
+    "votes": 341465,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 90,
+    "name": "親民黨",
+    "votes": 518921,
+    "listSize": 22,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 95,
+    "name": "台灣團結聯盟",
+    "votes": 50435,
+    "listSize": 7,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 113,
+    "name": "中華統一促進黨",
+    "votes": 32966,
+    "listSize": 7,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 267,
+    "name": "時代力量",
+    "votes": 1098100,
+    "listSize": 11,
+    "district": 0,
+    "indigenous": 0,
+    "list": 3
+   },
+   {
+    "id": 303,
+    "name": "台灣基進",
+    "votes": 447286,
+    "listSize": 6,
+    "district": 1,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 319,
+    "name": "宗教聯盟",
+    "votes": 31117,
+    "listSize": 8,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 341,
+    "name": "國會政黨聯盟",
+    "votes": 40331,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 342,
+    "name": "合一行動聯盟",
+    "votes": 17515,
+    "listSize": 8,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 346,
+    "name": "安定力量",
+    "votes": 94563,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 348,
+    "name": "喜樂島聯盟",
+    "votes": 29324,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 350,
+    "name": "台灣民眾黨",
+    "votes": 1588806,
+    "listSize": 28,
+    "district": 0,
+    "indigenous": 0,
+    "list": 5
+   },
+   {
+    "id": 352,
+    "name": "一邊一國行動黨",
+    "votes": 143617,
+    "listSize": 5,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 355,
+    "name": "台澎黨",
+    "votes": 11681,
+    "listSize": 4,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 356,
+    "name": "台灣維新",
+    "votes": 11952,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 999,
+    "name": "無黨籍及未經政黨推薦",
+    "votes": 0,
+    "listSize": 0,
+    "district": 4,
+    "indigenous": 1,
+    "list": 0
+   }
+  ]
+ },
+ {
+  "year": 2024,
+  "date": "2024-01-13",
+  "source": "data.gov.tw/13119 votedata.zip voteData/2024總統立委",
+  "parties": [
+   {
+    "id": 1,
+    "name": "中國國民黨",
+    "votes": 4764576,
+    "listSize": 34,
+    "district": 36,
+    "indigenous": 3,
+    "list": 13
+   },
+   {
+    "id": 16,
+    "name": "民主進步黨",
+    "votes": 4982062,
+    "listSize": 34,
+    "district": 36,
+    "indigenous": 2,
+    "list": 13
+   },
+   {
+    "id": 74,
+    "name": "新黨",
+    "votes": 40288,
+    "listSize": 8,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 79,
+    "name": "台灣綠黨",
+    "votes": 117298,
+    "listSize": 8,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 90,
+    "name": "親民黨",
+    "votes": 69818,
+    "listSize": 10,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 95,
+    "name": "台灣團結聯盟",
+    "votes": 43375,
+    "listSize": 6,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 113,
+    "name": "中華統一促進黨",
+    "votes": 17423,
+    "listSize": 4,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 153,
+    "name": "人民最大黨",
+    "votes": 11746,
+    "listSize": 2,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 195,
+    "name": "制度救世島",
+    "votes": 19665,
+    "listSize": 5,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 267,
+    "name": "時代力量",
+    "votes": 353412,
+    "listSize": 8,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 303,
+    "name": "台灣基進",
+    "votes": 95078,
+    "listSize": 7,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 350,
+    "name": "台灣民眾黨",
+    "votes": 3040615,
+    "listSize": 34,
+    "district": 0,
+    "indigenous": 0,
+    "list": 8
+   },
+   {
+    "id": 356,
+    "name": "台灣維新",
+    "votes": 10300,
+    "listSize": 3,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 357,
+    "name": "小民參政歐巴桑聯盟",
+    "votes": 128613,
+    "listSize": 3,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 366,
+    "name": "臺灣雙語無法黨",
+    "votes": 44852,
+    "listSize": 2,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 382,
+    "name": "司法改革黨",
+    "votes": 37615,
+    "listSize": 9,
+    "district": 0,
+    "indigenous": 0,
+    "list": 0
+   },
+   {
+    "id": 999,
+    "name": "無黨籍及未經政黨推薦",
+    "votes": 0,
+    "listSize": 0,
+    "district": 1,
+    "indigenous": 1,
+    "list": 0
+   }
+  ]
+ }
+]
