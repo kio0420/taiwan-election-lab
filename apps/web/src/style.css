@@ -812,3 +812,70 @@ aside .actions {
     height: 88vh;
   }
 }
+.ensemble .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.seed input {
+  width: 120px;
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 0 10px;
+  border: 1px solid #8b8f98;
+  border-radius: 6px;
+}
+progress {
+  width: 120px;
+  accent-color: var(--ink);
+}
+.spread {
+  margin-top: 16px;
+}
+.spread caption {
+  font-weight: 600;
+  text-align: left;
+}
+.spread th:first-child {
+  width: 52px;
+  white-space: nowrap;
+}
+.spread th:last-child,
+.spread td:last-child {
+  width: 52px;
+  text-align: right;
+}
+.spread td button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.spread tbody tr {
+  height: 44px;
+}
+.spread-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.spread-bar i {
+  height: 14px;
+  min-width: 1px;
+  border-radius: 0 4px 4px 0;
+}
+.spread-bar b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.spread em {
+  margin-right: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font-size: 13px;
+  font-style: normal;
+}

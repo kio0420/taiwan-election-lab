@@ -74,7 +74,13 @@ def test_groups_join_transitively():
 
 def test_official_check_reports_gap_and_wrong_winner():
     plan = {
-        **{"name": "某縣", "seats": 1, "edges": [], "labels": {"1": "一黨", "2": "二黨"}},
+        **{
+            "name": "某縣",
+            "seats": 1,
+            "edges": [],
+            "bridges": [],
+            "labels": {"1": "一黨", "2": "二黨"},
+        },
         "units": [{"d": 1}, {"d": 1}],
         "votes": {"ly_district": [{"1": 5}, {"2": 3}]},
     }

@@ -54,7 +54,7 @@ describe("選區圖檢查", () => {
   });
 
   it("重新加總後總票數不變，未指定的不計入任何選區", () => {
-    const votes = [{ a: 3, b: 1 }, { a: 1 }, { b: 5 }];
+    const votes: Record<string, number>[] = [{ a: 3, b: 1 }, { a: 1 }, { b: 5 }];
     expect(tallyPlan([1, 2, 2], votes, 2)).toEqual([
       { a: 3, b: 1 },
       { a: 1, b: 5 },

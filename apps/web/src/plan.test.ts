@@ -13,6 +13,7 @@ import {
   officialPlan,
   parseDraw,
   problemsOf,
+  renumber,
   toDrawHash,
   toFile,
 } from "./plan";
@@ -42,6 +43,7 @@ const c: County = {
     [0, 1],
     [1, 2],
   ],
+  bridges: [],
   links: [],
   map: { a: 0, b: 1, c: 2, d: 2 },
   extra: { d: { c: [3.5, 0.5], p: [[square(3)]] } },
@@ -77,10 +79,17 @@ describe("網址", () => {
       limit: 10,
       stamp: "x",
       plan: "3ab",
+      seed: 42,
+      keepTowns: false,
     } as const;
     expect(isDraw(toDrawHash(view))).toBe(true);
     expect(parseDraw(toDrawHash(view))).toEqual(view);
-    expect(parseDraw("#draw&c=toString&l=99")).toMatchObject({ county: "10004", limit: 15 });
+    expect(parseDraw("#draw&c=toString&l=99")).toMatchObject({
+      county: "10004",
+      limit: 15,
+      seed: 1,
+      keepTowns: true,
+    });
   });
 });
 
@@ -118,6 +127,12 @@ describe("匯出與讀入", () => {
     expect(() => fromFile(withVillages({ a: 1, b: 1, c: 1, d: 2 }), c)).toThrow("同一個選區");
     expect(() => fromFile(withVillages({ a: 9, b: 1, c: 1, d: 1 }), c)).toThrow("不存在");
   });
+});
+
+it("重新編號只改號碼，沿用重疊最多的現行選區", () => {
+  expect(renumber(c, [2, 2, 1])).toEqual([1, 1, 2]);
+  expect(renumber(c, [2, 1, 1])).toEqual([1, 2, 2]);
+  expect(renumber(c, [2, 2, 0])).toEqual([1, 1, 0]);
 });
 
 describe("圖形", () => {

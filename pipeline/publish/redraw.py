@@ -234,7 +234,7 @@ def check_official(plan: dict, winners: dict[int, str]) -> list[str]:
     """現行選區圖必須連續，而且用原區域票算出的領先者就是當年的當選人。"""
     errors = []
     around = defaultdict(set)
-    for i, j in plan["edges"]:
+    for i, j in plan["edges"] + plan["bridges"]:
         around[i].add(j)
         around[j].add(i)
     units = plan["units"]
@@ -326,11 +326,12 @@ def main(web: Path) -> list[str]:
                 if j is not None and i != j:
                     edges.add((min(i, j), max(i, j)))
         links = []
+        bridges = set()
         for one, two, why in LINKS:
             if one[0].startswith(county):
                 links.append(why)
                 a, b = ({i for c, i in index.items() if c.startswith(tuple(s))} for s in (one, two))
-                edges |= {(min(i, j), max(i, j)) for i in a for j in b if i != j}
+                bridges |= {(min(i, j), max(i, j)) for i in a for j in b if i != j}
 
         # 兩種票源。無黨籍與未經推薦者逐人分開，不能合併成一個「政黨」
         votes = {}
@@ -366,6 +367,7 @@ def main(web: Path) -> list[str]:
             "names": {c: names[c] for c in index},
             "units": units,
             "edges": sorted(edges),
+            "bridges": sorted(bridges - edges),
             "links": sorted(set(links)),
             "map": areas_on_map,
             "extra": {

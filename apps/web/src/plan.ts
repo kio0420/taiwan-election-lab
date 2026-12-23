@@ -22,7 +22,10 @@ export interface County {
   towns: Record<string, string>;
   names: Record<string, string>;
   units: Unit[];
+  /** 共用一段界線 */
   edges: [number, number][];
+  /** 人工定義的相鄰 */
+  bridges: [number, number][];
   links: string[];
   map: Record<string, number>;
   extra: Record<string, { c: [number, number]; p: [number, number][][][] }>;
@@ -34,6 +37,7 @@ export const SOURCES = { ly_party: "政黨票代理", ly_district: "原區域票
 export type Source = keyof typeof SOURCES;
 export const LIMITS = [5, 10, 15, 20, 25];
 export const DEFAULT_LIMIT = 15;
+export const MAX_SEED = 999999;
 /** 應選兩席以上的縣市，依中選會代碼順序 */
 export const COUNTIES: Record<string, string> = {
   "63000": "臺北市",
@@ -58,6 +62,9 @@ export interface DrawView {
   stamp: string;
   /** 編碼後的選區圖；空字串是現行選區 */
   plan: string;
+  /** 自動產生選區圖的種子，與是否盡量不切開鄉鎮市區 */
+  seed: number;
+  keepTowns: boolean;
 }
 
 export const isDraw = (hash: string): boolean => /^#draw(&|$)/.test(hash);
@@ -66,12 +73,15 @@ export function parseDraw(hash: string): DrawView {
   const q = new URLSearchParams(hash.replace(/^#/, ""));
   const county = q.get("c") ?? "";
   const limit = Number(q.get("l"));
+  const seed = Number(q.get("g") || 1);
   return {
     county: Object.hasOwn(COUNTIES, county) ? county : "10004",
     source: q.get("s") === "ly_district" ? "ly_district" : "ly_party",
     limit: LIMITS.includes(limit) ? limit : DEFAULT_LIMIT,
     stamp: q.get("k") ?? "",
     plan: q.get("p") ?? "",
+    seed: Number.isInteger(seed) && seed >= 1 && seed <= MAX_SEED ? seed : 1,
+    keepTowns: q.get("w") !== "0",
   };
 }
 
@@ -81,6 +91,8 @@ export function toDrawHash(v: DrawView): string {
     q.set("k", v.stamp);
     q.set("p", v.plan);
   }
+  if (v.seed !== 1) q.set("g", String(v.seed));
+  if (!v.keepTowns) q.set("w", "0");
   return `#draw&${q}`;
 }
 
@@ -115,12 +127,41 @@ export const officialPlan = (c: County): number[] => c.units.map((u) => u.d);
 export const graphOf = (c: County) =>
   toGraph(
     c.units.map((u) => u.p),
+    [...c.edges, ...c.bridges],
+    c.seats,
+  );
+/** 只含真正共用界線的鄰接，用來算選區形狀；人工定義的相鄰沒有界線長短可言。 */
+export const landOf = (c: County) =>
+  toGraph(
+    c.units.map((u) => u.p),
     c.edges,
     c.seats,
   );
+export const townsOf = (c: County): string[] => c.units.map((_, i) => townOf(c, i));
 export const unitName = (c: County, i: number): string =>
   (c.units[i]?.v ?? []).map((v) => c.names[v]).join("＋");
 export const townOf = (c: County, i: number): string => c.units[i]?.v[0]?.slice(0, 8) ?? "";
+
+/** 重新編號，讓每區盡量沿用現行選區中重疊人口最多的號碼。只改號碼，不改劃法。 */
+export function renumber(c: County, plan: readonly number[]): number[] {
+  const overlap = new Map<string, number>();
+  c.units.forEach((u, i) => {
+    const key = `${plan[i]},${u.d}`;
+    overlap.set(key, (overlap.get(key) ?? 0) + u.p);
+  });
+  const all = Array.from({ length: c.seats }, (_, i) => i + 1);
+  const pairs = all
+    .flatMap((from) => all.map((to) => ({ from, to, n: overlap.get(`${from},${to}`) ?? 0 })))
+    .sort((a, b) => b.n - a.n);
+  const names = new Map<number, number>();
+  const used = new Set<number>();
+  for (const { from, to } of pairs)
+    if (!names.has(from) && !used.has(to)) {
+      names.set(from, to);
+      used.add(to);
+    }
+  return plan.map((d) => names.get(d) ?? 0);
+}
 
 /** 選區圖不能當成有效結果的原因；合法時是空清單。 */
 export function problemsOf(c: County, check: PlanCheck, limit: number): string[] {
