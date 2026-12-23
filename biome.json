@@ -1,15 +1,17 @@
 {
   "files": {
-    "includes": [
-      "apps/**",
-      "packages/**",
-      "!**/dist",
-      "!**/public/data"
-    ]
+    "includes": ["apps/**", "packages/**", "!**/dist", "!**/public/data"]
   },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100
+  },
+  "linter": {
+    "rules": {
+      "style": {
+        "noDescendingSpecificity": "off"
+      }
+    }
   }
 }

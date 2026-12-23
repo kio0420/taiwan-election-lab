@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useData } from "./data";
+import { Header } from "./Header";
+import { isLab } from "./lab";
 import type { Paint, Shapes } from "./MapView";
 import {
   breaks,
@@ -27,6 +29,7 @@ import { partyColor, partyShort } from "./parties";
 import { Search } from "./Search";
 
 const MapView = lazy(() => import("./MapView").then((m) => ({ default: m.MapView })));
+const Lab = lazy(() => import("./Lab").then((m) => ({ default: m.Lab })));
 
 const NEUTRAL = "#5b4a8a"; // 投票率用色，避開三個主要政黨色
 const NO_DATA = "#c9c9c3";
@@ -168,6 +171,26 @@ function paintAreas(
 }
 
 export function App() {
+  const [lab, setLab] = useState(() => isLab(location.hash));
+  const [visit, setVisit] = useState(0);
+  useEffect(() => {
+    // 網址由外部改變（連結、上一頁、手動輸入）時重新讀取設定
+    const read = () => {
+      setLab(isLab(location.hash));
+      setVisit((n) => n + 1);
+    };
+    addEventListener("hashchange", read);
+    return () => removeEventListener("hashchange", read);
+  }, []);
+  if (!lab) return <MapPage />;
+  return (
+    <Suspense fallback={<main className="message">載入中…</main>}>
+      <Lab key={visit} />
+    </Suspense>
+  );
+}
+
+function MapPage() {
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const meta = useData<Meta>("meta.json", setError);
@@ -286,11 +309,9 @@ function Explorer({ meta, onError }: { meta: Meta; onError: (m: string) => void 
 
   return (
     <div className="app">
-      <header>
-        <h1>台灣選舉地圖</h1>
-        <p>2024 年總統與立法委員選舉</p>
+      <Header page="map" subtitle="2024 年總統與立法委員選舉">
         <Search meta={meta} onPick={go} onError={onError} />
-      </header>
+      </Header>
 
       <div className="controls">
         <label>
