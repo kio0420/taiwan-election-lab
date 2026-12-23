@@ -113,7 +113,7 @@
 |---|---|
 | `from_id` / `to_id` | 舊村里版本與新村里版本 |
 | `weight` | 分配權重，同一 `from_id` 的總和必須等於 1 |
-| `method` | `exact`、`rename`、`merge`、`split_pop`、`split_area`、`manual` |
+| `method` | `exact`、`code_name`、`rename`、`merge`、`split_pop`、`split_electors`、`split_area`、`manual` |
 | `confidence` | `high`、`medium`、`low` |
 | `source` | 依據文件或計算方式 |
 
@@ -124,6 +124,14 @@
 3. 有人口資料時依人口加權。
 4. 只有界線時依面積加權，信心標為 `low`。
 5. 其餘列入人工審查清單，不自動猜測。
+
+**2009 至 2016 年的例外**（沒有同期村里界圖，見 `docs/DECISIONS.md` D005）：
+
+1. 代碼與名稱皆相同：`code_name`，信心最高為 `medium`。舊制代碼須先轉成戶政代碼。
+2. 官方公告的改名或整併：`rename`、`merge`，信心最高為 `medium`。
+3. 需要拆分時，依得票檔的村里選舉人數加權：`split_electors`，信心最高為 `medium`。
+4. 其餘列入人工審查清單。
+5. 地圖使用民國 106 年版界圖，並標示「非當年界線」。
 
 ### 4.3 特殊情況
 
