@@ -3,7 +3,9 @@ name = "taiwan-election-lab"
 version = "0.0.0"
 description = "台灣選舉資料平台與選制實驗室：資料管線"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "polars>=2.2.0",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]

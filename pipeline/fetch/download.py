@@ -25,6 +25,36 @@ SOURCES = {
     "cec/legislative_districts_11.csv": CEC + "第11屆立法委員選舉區範圍/立法委員選舉區範圍.csv",
 }
 
+# 中選會選舉資料庫網站的全國與縣市總數，只用來獨立核對，不併入發布資料。
+CEC_DB = "https://db.cec.gov.tw/static/elections/data/"
+OFFICIAL_2024 = {
+    "president": "ELC/P0/00/4d83db17c1707e3defae5dc4d4e9c800",
+    "ly_district": "ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b",
+    "ly_lowland": "ELC/L0/L2/9f382748c91a4096d8a4f203530a57ab",
+    "ly_highland": "ELC/L0/L3/7fbfcdb409c14531893107df396133cb",
+    "ly_party": "ELC/L0/L4/e753a8e7a7bcc09fa51d1aea0024a843",
+}
+SOURCES |= {
+    f"official/2024/{kind}-{table}-{level}.json": (
+        f"{CEC_DB}{table}/{path}/{level}/00_000_00_000_0000.json"
+    )
+    for kind, path in OFFICIAL_2024.items()
+    for table in ("tickets", "profiles")
+    for level in ("N", "C")
+}
+
+# 區域立委的縣市檔不分選區，逐選區得票要從各縣市的 A 層檔案取得。
+COUNTIES = [
+    *("63_000", "64_000", "65_000", "66_000", "67_000", "68_000", "09_007", "09_020"),
+    *(f"10_{n:03d}" for n in (2, 4, 5, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 20)),
+]
+SOURCES |= {
+    f"official/2024/ly_district-tickets-A-{c}.json": (
+        f"{CEC_DB}tickets/{OFFICIAL_2024['ly_district']}/A/{c}_00_000_0000.json"
+    )
+    for c in COUNTIES
+}
+
 
 def sha256(path: Path) -> str:
     with path.open("rb") as f:

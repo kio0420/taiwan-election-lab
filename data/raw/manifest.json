@@ -22,5 +22,257 @@
     "downloaded_at": "2026-12-23T10:18:51+00:00",
     "bytes": 15854,
     "sha256": "8141cc1cf12b9afb4cf8d10d44ee992bf33c4c6c5090e79a71a08dc0bb8ce1ba"
+  },
+  "official/2024/president-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/P0/00/4d83db17c1707e3defae5dc4d4e9c800/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:48+00:00",
+    "bytes": 3078,
+    "sha256": "53e33cad80e9276cab86987691174071aa46e6c082c43cf31485139f8b3a386b"
+  },
+  "official/2024/president-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/P0/00/4d83db17c1707e3defae5dc4d4e9c800/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:50+00:00",
+    "bytes": 67384,
+    "sha256": "8ca796ce664093d3b32a4aab34e8f6a39babbe517c3104ac2ab4de9e42254f01"
+  },
+  "official/2024/president-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/P0/00/4d83db17c1707e3defae5dc4d4e9c800/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:51+00:00",
+    "bytes": 593,
+    "sha256": "cdde7586ed08a774fa8b5e365da820d8d92be86ffeedd652b3104252b123c3fa"
+  },
+  "official/2024/president-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/P0/00/4d83db17c1707e3defae5dc4d4e9c800/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:51+00:00",
+    "bytes": 12396,
+    "sha256": "fadab86e5b54d4191478b7ba38ff6b544ed84c94b11934f1e7c76542c28bba39"
+  },
+  "official/2024/ly_district-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:52+00:00",
+    "bytes": 170536,
+    "sha256": "47c00c0f0e4c8f10040331bee7718cdc4368e2b14af197f1718eaddf79c47480"
+  },
+  "official/2024/ly_district-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:52+00:00",
+    "bytes": 165901,
+    "sha256": "2ad5b93bfffe208148e646aec65cb2c5379b0c6827af2be4c7a790d0db1edbc2"
+  },
+  "official/2024/ly_district-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:53+00:00",
+    "bytes": 602,
+    "sha256": "7688d80a72dd5f574078982c6f42f90b2f2399075bfa81f4161800d88e346342"
+  },
+  "official/2024/ly_district-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:54+00:00",
+    "bytes": 12420,
+    "sha256": "26a531510b784e47417c5d74e05827db9806d4155ce238c99e211a0221e03bad"
+  },
+  "official/2024/ly_lowland-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L2/9f382748c91a4096d8a4f203530a57ab/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:54+00:00",
+    "bytes": 4670,
+    "sha256": "803ba09e2f84975110d29923fc3999d4c387578d3592e2f82bb5035c85086628"
+  },
+  "official/2024/ly_lowland-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L2/9f382748c91a4096d8a4f203530a57ab/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:56+00:00",
+    "bytes": 102479,
+    "sha256": "d5a17a44fb75c4877767ddd295f6bb9d12d35815d33d0b28978b888592c9241d"
+  },
+  "official/2024/ly_lowland-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L2/9f382748c91a4096d8a4f203530a57ab/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:56+00:00",
+    "bytes": 583,
+    "sha256": "a666a65ae37bb2fbbb8ffc21ece5b1a6fefa55a6ef460ac238ea84e6253410d4"
+  },
+  "official/2024/ly_lowland-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L2/9f382748c91a4096d8a4f203530a57ab/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:56+00:00",
+    "bytes": 12160,
+    "sha256": "2439f9b49f6f7af918a7942bb445279efb7f12161551345445f351826837d793"
+  },
+  "official/2024/ly_highland-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L3/7fbfcdb409c14531893107df396133cb/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:57+00:00",
+    "bytes": 5250,
+    "sha256": "25187d4b61a2323a12620751a4bc90ac1d5f8d26692693643d4eeed3c1062084"
+  },
+  "official/2024/ly_highland-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L3/7fbfcdb409c14531893107df396133cb/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:57+00:00",
+    "bytes": 115228,
+    "sha256": "66ef214e251be353df874b64b304c2b99460dbb556cef4a085412502840337b6"
+  },
+  "official/2024/ly_highland-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L3/7fbfcdb409c14531893107df396133cb/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:57+00:00",
+    "bytes": 583,
+    "sha256": "545a569616c65a26099b9953c5f1c09526864877dc75e44b8f91d48dab268d2b"
+  },
+  "official/2024/ly_highland-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L3/7fbfcdb409c14531893107df396133cb/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:58+00:00",
+    "bytes": 12177,
+    "sha256": "e13be838ced8e1fdf21529c32dd7090748584044114f00e9161b3b25d6f0379e"
+  },
+  "official/2024/ly_party-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L4/e753a8e7a7bcc09fa51d1aea0024a843/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:59+00:00",
+    "bytes": 6516,
+    "sha256": "b4df0f34e4cf0cfe232a164ae8e456ec69c1b143a7390b3a8e1de7230999a3a2"
+  },
+  "official/2024/ly_party-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L4/e753a8e7a7bcc09fa51d1aea0024a843/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:27:59+00:00",
+    "bytes": 143619,
+    "sha256": "8ae207b3ddd84801b7c44f67d8cb360555a2620ee6208f647e7b80ba5c68fe2c"
+  },
+  "official/2024/ly_party-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L4/e753a8e7a7bcc09fa51d1aea0024a843/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:00+00:00",
+    "bytes": 600,
+    "sha256": "89ed4740685be52d5958c4e1af89c9fe24c9e5683e51a3dca0058173f7647bfe"
+  },
+  "official/2024/ly_party-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L4/e753a8e7a7bcc09fa51d1aea0024a843/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:00+00:00",
+    "bytes": 12563,
+    "sha256": "749aa151ec0eca70af14af83a55dcc5ce010e354b699694a28677c1a691c5ba3"
+  },
+  "official/2024/ly_district-tickets-A-63_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/63_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:41+00:00",
+    "bytes": 27798,
+    "sha256": "1941a18fe64819d6d18ec0f02d8b851b90078b7a245d1777dc215e4713809074"
+  },
+  "official/2024/ly_district-tickets-A-64_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/64_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:42+00:00",
+    "bytes": 14710,
+    "sha256": "179f8ac0e1f1ddbbde5300b15aae7db7aff2e81ff4092a7dbe970a148e285bec"
+  },
+  "official/2024/ly_district-tickets-A-65_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/65_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:43+00:00",
+    "bytes": 24653,
+    "sha256": "259d4d675703a2c16fad32303aa89c7f37f83719ed2ca3e2d151ab5bccaa6647"
+  },
+  "official/2024/ly_district-tickets-A-66_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/66_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:43+00:00",
+    "bytes": 17901,
+    "sha256": "9364dce7247af246f69ca741f8b36649ac23bd09d6afe74a0be104f1bec8c479"
+  },
+  "official/2024/ly_district-tickets-A-67_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/67_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:44+00:00",
+    "bytes": 10017,
+    "sha256": "4fb19465818ab6cd0d2a4bf712ca1df1ac93d07e8a8af400a7687b9530c21090"
+  },
+  "official/2024/ly_district-tickets-A-68_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/68_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:45+00:00",
+    "bytes": 13660,
+    "sha256": "1263d5bb8c7856fa47ee92327b366854e374e8ea19d4049896aa5747b7186b66"
+  },
+  "official/2024/ly_district-tickets-A-09_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/09_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:45+00:00",
+    "bytes": 1586,
+    "sha256": "63ee88a1f0e15e387c376cd950b91dac50265780a69d07d352436bb807703fdc"
+  },
+  "official/2024/ly_district-tickets-A-09_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/09_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:46+00:00",
+    "bytes": 1601,
+    "sha256": "c4ec239a3a9400351ea376c0a7ebdf5cea9463c8dfbba1daa7f9554f51a8706a"
+  },
+  "official/2024/ly_district-tickets-A-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:46+00:00",
+    "bytes": 3168,
+    "sha256": "45298703175fda46229956bbddd6321f89b0b11bc9f694ecd5f2b89f9dd43039"
+  },
+  "official/2024/ly_district-tickets-A-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:47+00:00",
+    "bytes": 4192,
+    "sha256": "b24bbbf624f3d22303bd96f33fce7261b179063a3f57ad2fac458a0927a7e5a4"
+  },
+  "official/2024/ly_district-tickets-A-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:48+00:00",
+    "bytes": 2139,
+    "sha256": "927311f5c56e02a603addd816fe5093439596a3c8d749128f0af63520f7c03d3"
+  },
+  "official/2024/ly_district-tickets-A-10_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:48+00:00",
+    "bytes": 6847,
+    "sha256": "bf7cb6aaa9d62d68ce532e02504b590858e17e5f1cd816d7e1caec072ebcfcd5"
+  },
+  "official/2024/ly_district-tickets-A-10_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:49+00:00",
+    "bytes": 4216,
+    "sha256": "f34cf3b11c4afe8d65ebe421cbab7081de5be07d09047c7ff74df8b6aa22a4f4"
+  },
+  "official/2024/ly_district-tickets-A-10_009.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_009_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:49+00:00",
+    "bytes": 4222,
+    "sha256": "7c1aee1645d0f93b34f8348204b705ebb3fdac6369109b8ea6fc04ef2380311c"
+  },
+  "official/2024/ly_district-tickets-A-10_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:50+00:00",
+    "bytes": 3709,
+    "sha256": "5cc2e9a6ee3ea4997f8472a4f3ed073bcac9d47e38ee24abc68d2c0fbc910b2c"
+  },
+  "official/2024/ly_district-tickets-A-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:51+00:00",
+    "bytes": 5292,
+    "sha256": "c54a5a62762870ec5cd4e6a25e0612b5e0a1df523071b142deaec7369856c82a"
+  },
+  "official/2024/ly_district-tickets-A-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:51+00:00",
+    "bytes": 3201,
+    "sha256": "66f56c73764a2de5828fd5e8b28b794ce5f7d66f9365bddef4e82cdbf7a48d7b"
+  },
+  "official/2024/ly_district-tickets-A-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:52+00:00",
+    "bytes": 2124,
+    "sha256": "b8a400a1d4733ffd7000bd4167cbddb7ac2948e734e5d1a8b29c9f70bcf078d9"
+  },
+  "official/2024/ly_district-tickets-A-10_016.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_016_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:52+00:00",
+    "bytes": 1597,
+    "sha256": "12363853405853fcfcd610786151dcc0e48517093c89b8b5b305f8e64ae75e0d"
+  },
+  "official/2024/ly_district-tickets-A-10_017.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_017_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:53+00:00",
+    "bytes": 3191,
+    "sha256": "ac8739a0d9ac24365213ab8c238459e70fb2ae0eb516398a5e09d39fc4c5d20e"
+  },
+  "official/2024/ly_district-tickets-A-10_018.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_018_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:54+00:00",
+    "bytes": 3692,
+    "sha256": "9c44cfd3a1da4b8687a6d24e50d6a50a759bae6e780e6870674bda970b4f2445"
+  },
+  "official/2024/ly_district-tickets-A-10_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/9c96a2080bfc199c590ec54f3a2bda7b/A/10_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T10:28:54+00:00",
+    "bytes": 3181,
+    "sha256": "8d742cf7539c654f8bff8704649625baef31848ea9723a7c67aeffc7f3953463"
   }
 }
