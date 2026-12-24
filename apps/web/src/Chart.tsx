@@ -8,8 +8,11 @@ export interface Series {
   points: { year: number; value: number; converted: boolean }[];
 }
 
+/** 線尾的名稱最多四個字，全名在圖例。 */
+const brief = (name: string) => (name.length > 4 ? `${name.slice(0, 3)}…` : name);
+
 const HEIGHT = 240;
-const PAD = { top: 14, right: 54, bottom: 28, left: 44 };
+const PAD = { top: 14, right: 92, bottom: 28, left: 44 };
 
 /** 折線圖。空心點是換算值；完整數字在圖下的表格。 */
 export function LineChart({
@@ -137,7 +140,7 @@ export function LineChart({
         ))}
         {ends.map((e) => (
           <text key={e.name} x={x(e.last.year) + 12} y={e.at + 4} className="end">
-            {e.last.value.toFixed(1)}%
+            {brief(e.name)} {e.last.value.toFixed(1)}%
           </text>
         ))}
         {years.map((year) => (

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useBackground } from "./background";
 import { EVEN, type Goal, goalsOf, resultOf, type search } from "./challenge";
 import { type County, officialPlan, renumber, type Source } from "./plan";
+import { Scroll } from "./Scroll";
 
 interface Found {
   key: string;
@@ -96,7 +97,7 @@ export function ChallengePanel({
       {error && <p className="reason">{error}。可以放寬人口偏差上限後再試。</p>}
       {(rows.length > 0 || current.length > 0) && (
         <>
-          <div className="scroll">
+          <Scroll label="挑戰">
             <table className="districts">
               <thead>
                 <tr>
@@ -134,7 +135,7 @@ export function ChallengePanel({
                 ))}
               </tbody>
             </table>
-          </div>
+          </Scroll>
           <p className="note">
             電腦的圖都通過檢查（人口偏差 ±{limit}%
             以內、各區連續），但只是搜尋到的最好結果，不保證沒有更好的。現行選區不一定符合這個上限。

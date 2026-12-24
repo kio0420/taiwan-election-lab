@@ -6,6 +6,7 @@ import { EnsemblePanel } from "./EnsemblePanel";
 import { Header } from "./Header";
 import type { Paint, Shapes } from "./MapView";
 import { tint } from "./model";
+import { useTitle } from "./page";
 import { partyColor, partyShort } from "./parties";
 import {
   COUNTIES,
@@ -29,6 +30,7 @@ import {
   unitName,
 } from "./plan";
 import { signed } from "./profile";
+import { Scroll } from "./Scroll";
 
 const MapView = lazy(() => import("./MapView").then((m) => ({ default: m.MapView })));
 
@@ -65,6 +67,8 @@ export function Redraw() {
     const timer = setTimeout(() => history.replaceState(null, "", toDrawHash(view)), 250);
     return () => clearTimeout(timer);
   }, [view]);
+
+  useTitle("選區重畫｜台灣選舉資料平台");
 
   if (error)
     return (
@@ -253,7 +257,7 @@ function Editor({
 
   return (
     <>
-      <div className="controls">
+      <section className="controls" aria-label="選擇縣市與設定">
         <label>
           縣市
           <select
@@ -307,7 +311,7 @@ function Editor({
             <option value="party">依領先政黨</option>
           </select>
         </label>
-      </div>
+      </section>
 
       <main>
         <div className="stage">
@@ -318,7 +322,7 @@ function Editor({
                 key={d}
                 type="button"
                 aria-pressed={active === d}
-                aria-label={d ? `第 ${d} 選區` : "未指定"}
+                aria-label={d ? `第 ${d} 選區` : "清除，改為未指定"}
                 style={{ background: TINTS[d] }}
                 onClick={() => setActive(d)}
               >
@@ -349,6 +353,7 @@ function Editor({
           </fieldset>
           <Suspense fallback={<div className="map loading">載入地圖中…</div>}>
             <MapView
+              title="選區圖，也可以用下方「用清單指定」操作"
               base={counties}
               shapes={drawing.shapes}
               paint={paint}
@@ -437,7 +442,7 @@ function Editor({
           <p className="note">網址會記住目前的選區圖，複製網址就能分享。</p>
 
           <h3>各選區</h3>
-          <div className="scroll">
+          <Scroll label="各選區">
             <table className="districts">
               <thead>
                 <tr>
@@ -490,7 +495,7 @@ function Editor({
                 })}
               </tbody>
             </table>
-          </div>
+          </Scroll>
           <p className="note">
             平均每區 {int.format(Math.round(graph.population.reduce((s, n) => s + n, 0) / c.seats))}{" "}
             人（2024 年 1 月戶籍人口，扣除原住民）。偏差是與平均相差的比例，領先是百分點。

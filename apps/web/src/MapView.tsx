@@ -32,6 +32,8 @@ export interface MapGroup {
 }
 
 interface Props {
+  /** 給報讀器的名稱 */
+  title: string;
   /** 並排時共用的群組 */
   group?: MapGroup;
   base: Shapes | undefined;
@@ -79,6 +81,7 @@ function hideOverlaps(markers: { el: HTMLElement; weight: number }[]) {
 }
 
 export function MapView({
+  title,
   base,
   shapes,
   paint,
@@ -171,6 +174,11 @@ export function MapView({
         pitchWithRotate: false,
         cooperativeGestures: false,
         maxZoom: 16,
+        locale: {
+          "Map.Title": "地圖",
+          "NavigationControl.ZoomIn": "放大",
+          "NavigationControl.ZoomOut": "縮小",
+        },
       });
     } catch {
       setFailed(true); // 沒有 WebGL 時仍可用右側表格
@@ -241,6 +249,10 @@ export function MapView({
       m.remove();
     };
   }, [group]);
+
+  useEffect(() => {
+    if (ready) map.current?.getCanvas().setAttribute("aria-label", title);
+  }, [ready, title]);
 
   useEffect(() => {
     if (ready && base) map.current?.getSource<GeoJSONSource>("base")?.setData(base);

@@ -50,6 +50,7 @@ export function Search({
   return (
     <form
       className="search"
+      onKeyDown={(e) => e.key === "Escape" && setText("")}
       onSubmit={(e) => {
         e.preventDefault();
         if (hits[0]) choose(hits[0].code);
@@ -65,6 +66,9 @@ export function Search({
         onFocus={() => setActive(true)}
         onChange={(e) => setText(e.target.value)}
       />
+      <span className="sr-only" role="status">
+        {query && (villages || hits.length > 0) ? `找到 ${found.length} 個地名` : ""}
+      </span>
       {query && (
         <ul>
           {hits.map((h) => (

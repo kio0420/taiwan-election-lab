@@ -1,0 +1,134 @@
+table,column,description
+elections,election_id,選舉代碼。2009／2010 年直轄市以外的縣市另加 -counties；2022 年嘉義市長重行選舉另列一筆
+elections,date,投票日
+elections,type,選舉種類代碼
+elections,name,選舉種類名稱
+elections,source_id,來源代碼
+contests,contest_id,選舉區代碼；全國性選舉只有一個
+contests,election_id,所屬選舉，對應 elections
+contests,district_name,選舉區名稱
+contests,seats,應選名額。議員與代表的得票檔沒有這個數字，留空
+candidates,candidate_id,候選人代碼；政黨票則是政黨
+candidates,contest_id,所屬選舉區，對應 contests
+candidates,number,號次
+candidates,name,姓名；政黨票是政黨名稱。原始檔的罕用字無法確認時寫成「〓」
+candidates,party_id,中選會政黨代碼，對應 parties；999 是無黨籍及未經政黨推薦
+candidates,is_deputy,是否為副總統候選人
+candidates,elected,是否當選；原始檔標示同票而無法判定時留空
+candidates,src_file,原始檔路徑（votedata.zip 內）
+candidates,src_line,原始檔列號，從 1 起算
+list_candidates,contest_id,所屬選舉區，對應 contests
+list_candidates,party_id,提出名單的政黨，對應 parties
+list_candidates,rank,名單順位
+list_candidates,name,姓名
+list_candidates,elected,是否當選
+list_candidates,src_file,原始檔路徑（votedata.zip 內）
+list_candidates,src_line,原始檔列號，從 1 起算
+parties,party_id,中選會政黨代碼。同一代碼在不同年份可能改名
+parties,name,當年的政黨名稱
+areas,code,縣市 5 碼或鄉鎮市區 8 碼的戶政代碼。2009 至 2012 年由名稱轉換
+areas,level,county 是縣市，town 是鄉鎮市區
+areas,name,當年名稱
+villages,village_version_id,村里代碼加投票日，例如 63000010002@2024-01-13
+villages,code,村里 11 碼的戶政代碼。2009 至 2012 年由名稱轉換；末三碼 901 以上是本專案自編，不是官方代碼
+villages,name,當年名稱
+villages,town_code,所屬鄉鎮市區，對應 areas
+villages,valid_from,生效日。目前沒有可靠依據，全部留空
+villages,valid_to,失效日。目前沒有可靠依據，全部留空
+villages,src_file,原始檔路徑（votedata.zip 內）；補登的村里寫 village_code_supplement.csv
+villages,src_line,原始檔列號，從 1 起算
+stations,station_id,投票所代碼：年份-縣市碼-編號。只在同一次選舉內有效，不可跨年比對
+stations,name,投票所名稱；官方只提供 2014 與 2024 年，其他年份留空
+stations,address,地址；只有 2014 與 2024 年
+stations,src_file,名稱與地址的原始檔
+stations,src_line,原始檔列號
+station_turnout,station_id,投票所，對應 stations
+station_turnout,contest_id,選舉區，對應 contests
+station_turnout,town_code,投票所所在鄉鎮市區，對應 areas
+station_turnout,eligible,選舉人數
+station_turnout,ballots_cast,投票數
+station_turnout,valid,有效票
+station_turnout,invalid,無效票
+station_turnout,src_file,原始檔路徑（votedata.zip 內）
+station_turnout,src_line,原始檔列號，從 1 起算
+station_results,station_id,投票所，對應 stations
+station_results,contest_id,選舉區，對應 contests
+station_results,candidate_id,候選人，對應 candidates
+station_results,votes,得票數
+station_results,src_file,原始檔路徑（votedata.zip 內）
+station_results,src_line,原始檔列號，從 1 起算
+station_villages,station_id,投票所，對應 stations
+station_villages,contest_id,選舉區，對應 contests
+station_villages,village_version_id,投票所服務的村里，對應 villages。同一投票所可能有多列，票數不可重複加總
+station_villages,method,single 只服務一個村里；listed 原始檔列出多個村里；whole_town 服務整個鄉鎮市區
+unknown_chars,codepoint,無法確認的私用區字元
+unknown_chars,text,含有該字元的原文，字元以「〓」代替
+unknown_chars,src_file,原始檔路徑
+unknown_chars,src_line,原始檔列號，從 1 起算
+area_candidates,kind,選舉種類：village_chief 是五都以外的村里長，rep 是鄉鎮市民代表
+area_candidates,date,投票日
+area_candidates,province,省市碼（中選會自訂代碼，不是戶政代碼）
+area_candidates,city,縣市碼（同上）
+area_candidates,area,選舉區碼
+area_candidates,town,鄉鎮市區碼（同上）
+area_candidates,village,村里碼（同上）
+area_candidates,number,號次
+area_candidates,name,姓名
+area_candidates,party,原始檔的政黨名稱
+area_candidates,votes,得票數。有 9 筆縣市合計與官網不符，見 known_issues.yaml
+area_candidates,elected,是否當選
+area_candidates,src_file,原始檔路徑（votedata.zip 內）
+area_candidates,src_line,原始檔列號，從 1 起算
+area_turnout,kind,選舉種類，同 area_candidates
+area_turnout,province,省市碼（中選會自訂代碼）
+area_turnout,city,縣市碼（同上）
+area_turnout,area,選舉區碼
+area_turnout,town,鄉鎮市區碼（同上）
+area_turnout,village,村里碼（同上）。各層級的彙總列也在這張表，加總前要先選定層級
+area_turnout,valid,有效票
+area_turnout,invalid,無效票
+area_turnout,ballots_cast,投票數
+area_turnout,eligible,選舉人數
+area_turnout,src_file,原始檔路徑（votedata.zip 內）
+area_turnout,src_line,原始檔列號，從 1 起算
+crosswalk,from_id,舊村里，對應 villages 的 village_version_id
+crosswalk,to_id,下一次選舉的村里
+crosswalk,weight,分配比例。同一個 from_id 合計為 1；待審的舊村里不在表內
+crosswalk,method,對應方法：code_name 代碼名稱相同；rename 改名或改代碼；merge 整里併入；split_pop 依人口拆分；split_electors 依選舉人數拆分；manual 人工審定
+crosswalk,confidence,信心：high、medium、low
+crosswalk,source,依據或計算方式
+crosswalk,from_year,舊村里的年份；2009／2010 年寫 2010
+crosswalk,to_year,新村里的年份
+crosswalk,from_name,舊村里全名
+crosswalk,to_name,新村里全名
+crosswalk_latest,from_id,舊村里
+crosswalk_latest,to_id,2024 年的村里
+crosswalk_latest,weight,分配比例，由各段相乘。同一個 from_id 合計為 1；無法換算的不在表內
+crosswalk_latest,method,途中影響最大的對應方法，代碼同 crosswalk
+crosswalk_latest,confidence,途中最低的信心
+crosswalk_latest,source,依據或計算方式
+crosswalk_latest,from_year,舊村里的年份；2009／2010 年寫 2010
+crosswalk_latest,to_year,固定為 2024
+crosswalk_latest,from_name,舊村里全名
+crosswalk_latest,to_name,新村里全名
+review,from_id,還無法換算的舊村里
+review,from_year,舊村里的年份
+review,to_year,下一次選舉的年份
+review,from_name,舊村里全名
+review,reason,無法換算的原因
+review,candidates,可能的去向，以頓號分隔
+review,source,依據
+seats,year,立委選舉年份
+seats,date,投票日
+seats,party_id,中選會政黨代碼
+seats,name,政黨名稱
+seats,votes,不分區政黨票；0 表示沒有提名單
+seats,list_size,登記的不分區名單人數；0 表示沒有提名單
+seats,district_seats,區域當選人數
+seats,indigenous_seats,原住民當選人數
+seats,list_seats,不分區當選人數
+population,month,年月，例如 202401 是 2024 年 1 月
+population,code,村里戶政代碼；早期的檔案沒有代碼，留空
+population,town,縣市加鄉鎮市區名稱
+population,village,村里名稱
+population,people,戶籍人口。這是對應表用到的月份，不是完整的時間序列

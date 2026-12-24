@@ -15,7 +15,9 @@ import {
   smallestChanges,
   toLabHash,
 } from "./lab";
+import { useTitle } from "./page";
 import { partyColor, partyShort } from "./parties";
+import { Scroll } from "./Scroll";
 
 const short = (r: Row) => partyShort(r.party, { [r.party]: r.name });
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
@@ -40,10 +42,10 @@ function SeatBar({
   const fits = (n: number) => n / scale > (n < 10 ? 0.04 : n < 100 ? 0.065 : 0.1);
   return (
     <div className="seatbar">
-      <h3>
+      <h2>
         {title}
         <small>共 {total} 席</small>
-      </h3>
+      </h2>
       <div className="segments">
         {rows
           .filter((r) => seats(r) > 0)
@@ -107,7 +109,7 @@ function OneMore({ view, change }: { view: LabView; change: (patch: Partial<LabV
         <p className="reason">在可調整的範圍內，只改一項無法讓{party.name}增加席次。</p>
       )}
       {changes.length > 0 && (
-        <div className="scroll">
+        <Scroll label="挑戰：讓某黨多一席">
           <table>
             <thead>
               <tr>
@@ -143,7 +145,7 @@ function OneMore({ view, change }: { view: LabView; change: (patch: Partial<LabV
               ))}
             </tbody>
           </table>
-        </div>
+        </Scroll>
       )}
       {changes.length > 0 && (
         <p className="note">
@@ -166,6 +168,7 @@ export function Lab() {
   };
 
   const { election, rows, result, error } = useMemo(() => simulate(view), [view]);
+  useTitle(`${election.year} 年｜選制實驗室`);
   const names = new Map(election.parties.map((p) => [String(p.id), p.name]));
   const readable = (line: string) => line.replace(/\{(\w+)\}/g, (_, id) => names.get(id) ?? id);
   const overhang = Object.entries(result?.overhang ?? {});
@@ -318,7 +321,7 @@ export function Lab() {
               {result.undecidedSeats > 0 && (
                 <p className="note">有 {result.undecidedSeats} 席因數值相同，須抽籤決定。</p>
               )}
-              <div className="scroll">
+              <Scroll label="各政黨席次">
                 <table>
                   <thead>
                     <tr>
@@ -349,7 +352,7 @@ export function Lab() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </Scroll>
               <p className="note">
                 政黨名稱旁是政黨票得票率。
                 {others > 0 && `另有 ${others} 個政黨參選但沒有席次。`}

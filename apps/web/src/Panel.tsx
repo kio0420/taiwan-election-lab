@@ -13,6 +13,7 @@ import {
   turnout,
 } from "./model";
 import { partyColor, partyShort } from "./parties";
+import { Scroll } from "./Scroll";
 
 const int = new Intl.NumberFormat("zh-TW");
 const pct = (n: number) => `${n.toFixed(1)}%`;
@@ -166,7 +167,7 @@ export function Children({
   return (
     <section>
       <h3>{title}</h3>
-      <div className="scroll">
+      <Scroll label={title}>
         <table>
           <thead>
             <tr>
@@ -212,7 +213,7 @@ export function Children({
             })}
           </tbody>
         </table>
-      </div>
+      </Scroll>
       <p className="note">差距是前兩名政黨得票率相差的百分點。</p>
     </section>
   );

@@ -16,7 +16,7 @@ from pipeline.crosswalk.build import OUT as CROSSWALK
 from pipeline.crosswalk.early import REDRAWN
 from pipeline.elections import KINDS, YEARS, Year
 from pipeline.names import same_village
-from pipeline.publish import redraw, village
+from pipeline.publish import download, redraw, village
 from pipeline.publish.files import dump
 from pipeline.publish.topo import decode_arcs, largest_part_centroid, polygons
 from pipeline.validate import run
@@ -261,14 +261,21 @@ def main() -> int:
             print(summary)
             errors += found
         shapes.result()
+        # 票數多的年份先做，三個程序的工作量比較平均
+        release = download.version()
+        packs = [str(y) for y in sorted(YEARS, reverse=True)] + [download.CROSS]
+        jobs = [pool.submit(download.build, p, release, WEB / "download") for p in packs]
+        done = [j.result() for j in jobs]
+    download.write_index(WEB, release, [pack for pack, _ in done])
+    errors += [e for _, found in done for e in found]
     errors += village.main(WEB)
     errors += redraw.main(WEB)
     if errors:
         print("\n".join(errors[:20]), file=sys.stderr)
         return 1
     print("網站檔案從投票所加總到全國：零誤差；檔案頁換算前後票數相同")
-    size = sum(p.stat().st_size for p in WEB.rglob("*.json"))
-    print(f"網站資料共 {size / 1e6:.1f} MB")
+    size = {k: sum(p.stat().st_size for p in WEB.rglob(k)) / 1e6 for k in ("*.json", "*.zip")}
+    print(f"網站資料 {size['*.json']:.1f} MB，下載檔 {size['*.zip']:.1f} MB，版本 {release}")
     return 0
 
 

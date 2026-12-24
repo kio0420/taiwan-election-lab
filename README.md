@@ -2,7 +2,7 @@
 
 把台灣歷屆選舉整理成可跨年份比較、可追溯出處的資料，並讓使用者改變選舉規則，看同一批選票的不同結果。
 
-目前進度：T15 第三批（2009 至 2024 年八次選舉的地圖與雙地圖比較、每個村里的歷年檔案頁、2008 至 2024 年立委席次的選制實驗室、選區重畫與自動產生選區圖的比較、挑戰模式，以及 2014 至 2024 年村里對應表）。規格見 [SPEC.md](SPEC.md)，資料現況見 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)。
+目前進度：T16（2009 至 2024 年八次選舉的地圖與雙地圖比較、每個村里的歷年檔案頁、2008 至 2024 年立委席次的選制實驗室、選區重畫與自動產生選區圖的比較、挑戰模式、資料下載與方法說明，以及 2009 至 2024 年村里對應表）。規格見 [SPEC.md](SPEC.md)，資料現況見 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)。
 
 ## 開發
 
@@ -21,6 +21,19 @@ npm ci
 npm run check
 npm run dev
 ```
+
+## 無障礙與效能檢查
+
+需要先產生網站資料並執行 `npm run build`。第一次使用前先安裝瀏覽器：`npx playwright install chromium`。
+
+```bash
+npm run audit -w apps/web
+```
+
+## 方法與欄位
+
+- [方法說明](docs/METHODOLOGY.md)
+- [欄位說明](docs/data_dictionary.csv)
 
 ## 村里對應表
 

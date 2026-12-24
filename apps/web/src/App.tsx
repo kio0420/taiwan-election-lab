@@ -28,6 +28,7 @@ import {
   yearTitle,
 } from "./model";
 import { Children, REASON, Result, Stations } from "./Panel";
+import { focusContent, useTitle } from "./page";
 import { type Pane, usePane } from "./pane";
 import { partyColor, partyShort } from "./parties";
 import { isDraw } from "./plan";
@@ -37,6 +38,7 @@ import { Search } from "./Search";
 const MapView = lazy(() => import("./MapView").then((m) => ({ default: m.MapView })));
 const VillagePage = lazy(() => import("./VillagePage").then((m) => ({ default: m.VillagePage })));
 const Redraw = lazy(() => import("./Redraw").then((m) => ({ default: m.Redraw })));
+const About = lazy(() => import("./About").then((m) => ({ default: m.About })));
 const Lab = lazy(() => import("./Lab").then((m) => ({ default: m.Lab })));
 
 const NEUTRAL = "#5b4a8a"; // 投票率用色，避開三個主要政黨色
@@ -200,7 +202,15 @@ function paintAreas(
 }
 
 const pageOf = (hash: string) =>
-  isLab(hash) ? "lab" : isDraw(hash) ? "draw" : isVillage(hash) ? "village" : "map";
+  /^#about(&|$)/.test(hash)
+    ? "about"
+    : isLab(hash)
+      ? "lab"
+      : isDraw(hash)
+        ? "draw"
+        : isVillage(hash)
+          ? "village"
+          : "map";
 
 export function App() {
   const [page, setPage] = useState(() => pageOf(location.hash));
@@ -221,6 +231,8 @@ export function App() {
         <Lab key={visit} />
       ) : page === "draw" ? (
         <Redraw key={visit} />
+      ) : page === "about" ? (
+        <About />
       ) : (
         <VillagePage />
       )}
@@ -372,6 +384,21 @@ function Maps({
     })),
   ];
   const go = (area: string) => change({ area });
+  useTitle(`${crumbs.at(-1)?.name} ${panes.map(titleOf).join(" 與 ")}｜台灣選舉地圖`);
+
+  // 從表格點進下一層時，原本的按鈕會消失；把焦點接到新標題，鍵盤與報讀器才不會回到頁首
+  const lastArea = useRef(view.area);
+  const lost = useRef(false);
+  useEffect(() => {
+    if (lastArea.current !== view.area) {
+      lastArea.current = view.area;
+      lost.current = true;
+    }
+    if (lost.current && document.activeElement === document.body) {
+      lost.current = false;
+      focusContent();
+    }
+  });
 
   return (
     <div className="app">
@@ -379,7 +406,7 @@ function Maps({
         <Search meta={meta} onPick={go} onError={onError} />
       </Header>
 
-      <div className="controls">
+      <section className="controls" aria-label="選擇選舉與指標">
         <Picker
           id=""
           mark={other ? "圖 A " : ""}
@@ -451,7 +478,7 @@ function Maps({
           />
           並排比較
         </label>
-      </div>
+      </section>
 
       <main>
         <div className="stage">
@@ -465,6 +492,7 @@ function Maps({
                 )}
                 <Suspense fallback={<div className="map loading">載入地圖中…</div>}>
                   <MapView
+                    title={`${other ? `圖 ${i ? "B" : "A"}，` : ""}${titleOf(p)}地圖，數字見表格`}
                     base={p.counties}
                     shapes={p.shapes}
                     paint={painted[i]?.paint ?? {}}

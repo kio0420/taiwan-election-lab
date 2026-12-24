@@ -12,6 +12,7 @@ import { REASON } from "./Panel";
 import type { Pane } from "./pane";
 import { partyColor, partyShort } from "./parties";
 import { LATEST, signed, successors, type Town, toVillageHash } from "./profile";
+import { Scroll } from "./Scroll";
 
 const int = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 0 });
 
@@ -140,7 +141,7 @@ export function CompareTable({
         {b.contest.name}
         {metric !== "leader" && `；差是 B 減 A${metric === "votes" ? "" : "，單位為百分點"}`}。
       </p>
-      <div className="scroll">
+      <Scroll label={title}>
         <table className="compare">
           <thead>
             <tr>
@@ -172,7 +173,7 @@ export function CompareTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </Scroll>
       {usesProfile && (
         <p className="note">
           表格以 {LATEST}{" "}

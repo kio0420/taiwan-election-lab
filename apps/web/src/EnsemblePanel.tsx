@@ -12,6 +12,7 @@ import {
   type Source,
   townsOf,
 } from "./plan";
+import { Scroll } from "./Scroll";
 
 const int = new Intl.NumberFormat("zh-TW");
 const METRICS: { key: keyof Shape; name: string; show: (n: number) => string }[] = [
@@ -187,7 +188,7 @@ export function EnsemblePanel({
               </table>
             );
           })}
-          <div className="scroll">
+          <Scroll label="和自動產生的選區圖比較">
             <table className="districts">
               <thead>
                 <tr>
@@ -216,7 +217,7 @@ export function EnsemblePanel({
                 })}
               </tbody>
             </table>
-          </div>
+          </Scroll>
           <ul className="rules note">
             <li>
               只檢查連續、人口與（可選）鄉鎮市區，沒有考慮交通、地理環境與歷史淵源，所以少見不代表不當。

@@ -3,6 +3,7 @@ import { LineChart, type Series } from "./Chart";
 import { useData } from "./data";
 import { Header } from "./Header";
 import { type Meta, toHash, yearLabel } from "./model";
+import { useTitle } from "./page";
 import { partyColor, partyShort } from "./parties";
 import {
   CONTESTS,
@@ -24,6 +25,7 @@ import {
   type VillageView,
   yearsOf,
 } from "./profile";
+import { Scroll } from "./Scroll";
 import { Search } from "./Search";
 
 const NATIONAL_TURNOUT = "#5b4a8a";
@@ -59,6 +61,7 @@ export function VillagePage() {
   const known = meta?.areas[view.code.slice(0, 8)];
   const town = useData<Town>(known ? `profile/${view.code.slice(0, 8)}.json` : null, setError);
   const village = town?.villages[view.code];
+  useTitle(`${village?.name ?? "村里"}歷年選舉｜村里檔案`);
 
   if (error)
     return (
@@ -215,7 +218,7 @@ function Profile({
         ) : (
           <p className="reason">這項選舉沒有可顯示的資料。</p>
         )}
-        <div className="scroll">
+        <Scroll label="歷屆得票率">
           <table>
             <thead>
               <tr>
@@ -255,7 +258,7 @@ function Profile({
               })}
             </tbody>
           </table>
-        </div>
+        </Scroll>
         <p className="note">
           同黨候選人的票合計。空心點是換算值。
           {ranked.length > shown.length && `另有 ${ranked.length - shown.length} 個政黨未列出。`}
@@ -266,7 +269,7 @@ function Profile({
       <section>
         <h3>歷屆投票率</h3>
         <LineChart title="投票率" years={allYears} series={turnouts} zero={false} />
-        <div className="scroll">
+        <Scroll label="歷屆投票率">
           <table>
             <thead>
               <tr>
@@ -291,7 +294,7 @@ function Profile({
               })}
             </tbody>
           </table>
-        </div>
+        </Scroll>
       </section>
 
       <label className="pick">
@@ -379,7 +382,7 @@ function Gap({
       </h3>
       {row && areas ? (
         <>
-          <div className="scroll">
+          <Scroll label="與上層地區的差距">
             <table>
               <thead>
                 <tr>
@@ -424,7 +427,7 @@ function Gap({
                 ))}
               </tbody>
             </table>
-          </div>
+          </Scroll>
           <p className="note">
             {why && `${village.name}：${why}。`}差距單位是百分點。
             {contest !== "president" &&
@@ -457,7 +460,7 @@ function Ballots({ town, village, year }: { town: Town; village: VillageData; ye
   return (
     <section>
       <h3>{yearLabel(year)} 年同日選舉的得票率差</h3>
-      <div className="scroll">
+      <Scroll label="同日選舉的得票率差">
         <table>
           <thead>
             <tr>
@@ -498,7 +501,7 @@ function Ballots({ town, village, year }: { town: Town; village: VillageData; ye
             ))}
           </tbody>
         </table>
-      </div>
+      </Scroll>
       <p className="note">
         {why && `${village.name}：${why}。`}小字是與「{CONTESTS[base]}
         」相差的百分點。這只比較各項選舉的總結果，無法得知多少人把票投給不同政黨。
