@@ -6,42 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.publish.redraw import (
-    Groups,
-    check_official,
-    merge_neighbours,
-    neighbours,
-    project,
-    restore,
-    unproject,
-)
+from pipeline.publish.redraw import check_official
+from pipeline.publish.topo import project, restore, unproject
 
 FILES = sorted(Path("apps/web/public/data/redraw").glob("*.json"))
-
-
-def topo(shapes: dict[str, list[int]]) -> dict:
-    return {
-        "objects": {
-            "villages": {
-                "geometries": [
-                    {"properties": {"VILLCODE": c}, "arcs": [arcs]} for c, arcs in shapes.items()
-                ]
-            }
-        }
-    }
-
-
-def test_neighbours_need_a_shared_arc():
-    found = neighbours(topo({"a": [0, 1], "b": [~1, 2], "c": [3]}))
-    assert found == {"a": {"b"}, "b": {"a"}, "c": set()}
-
-
-def test_lost_village_is_restored_and_false_contact_removed():
-    # x 夾在 a、b 之間；簡化後 x 消失，a、b 變成直接相接
-    main = {"a": {"b"}, "b": {"a", "c"}, "c": {"b"}}
-    fine = {"a": {"x"}, "x": {"a", "b"}, "b": {"x", "c"}, "c": {"b"}}
-    out = merge_neighbours(main, fine, {"x"})
-    assert out == {"a": {"x"}, "x": {"a", "b"}, "b": {"x", "c"}, "c": {"b"}}
 
 
 def test_projection_round_trip():
@@ -63,13 +31,6 @@ def test_restore_uses_villages_present_in_both():
     out = restore(fine, main, {"60"})
     assert set(out) == {"60"}
     assert math.dist(out["60"][0][0][0], real["60"][0][0][0]) < 0.0001
-
-
-def test_groups_join_transitively():
-    g = Groups("abcd")
-    g.join("ab")
-    g.join("bc")
-    assert g.find("a") == g.find("c") != g.find("d")
 
 
 def test_official_check_reports_gap_and_wrong_winner():

@@ -4,7 +4,7 @@
 
 資料來自中央選舉委員會的投票所得票，每個數字都能查回原始檔。所有結果都由公開資料和固定規則算出，網站不做選舉預測，執行時也不呼叫人工智慧服務。
 
-> **狀態：1.0 準備中，還沒有公開網站。** 尚缺官方村里界圖，見[公開前的待辦](#公開前的待辦)。
+> **狀態：1.0 已備妥，還沒有公開網站。**
 
 ![全國地圖：各縣市的領先政黨與差距，右側是候選人得票與縣市表格](docs/images/map.png)
 
@@ -31,7 +31,7 @@
 ## 使用前請知道
 
 - 每次建置都把投票所加總和中選會網站核對，誤差必須是 0 才會發布。村里長選舉沒有網站資料可核對，只做檔案內部檢查。
-- 地圖用的是 2021 年版的簡化界圖，不是各次選舉當年的界線。
+- 地圖用的是內政部 2026 年版村里界圖，還原成 2024 年的村里，不是各次選舉當年的官方界線。2024 年有 25 個里因選後重組而無法分開，只列在表格；越早的年份缺得越多。
 - 換算到 2024 年範圍的數字是估計，不是當年實際開票結果。2009／2010 年有 233 個里無法換算，其中 108 個在嘉義市。
 - 選制實驗室假設選票不變。實際換制度時，政黨提名與選民投票都會改變。
 - 2026 年地方選舉要等中選會更新資料檔後才會加入。
@@ -68,6 +68,17 @@ npm run screenshots -w apps/web    # 重新產生示範圖
 
 最後兩項需要瀏覽器，第一次使用前先執行 `npx playwright install chromium`。
 
+## 更新界圖
+
+整理好的界圖放在 `data/published/boundary/`，一般使用不需要重做。要換成新版時，把官方 ZIP 放進 `data/raw/boundary/`，
+更新 `pipeline/boundary.py` 開頭的檔名與 SHA-256，再執行：
+
+```bash
+uv run --group boundary python -m pipeline.boundary
+```
+
+`merges.csv` 列出每個合併還原的里和依據，`unsure.csv` 列出邊界明顯不同但查不到紀錄的里。
+
 ## 補齊村里對應
 
 無法確定流向的村里列在 [`review.csv`](data/published/crosswalk/review.csv)，歡迎提供公告或戶政資料。2014 年以後的可以用審查頁填寫：
@@ -88,20 +99,16 @@ npm run screenshots -w apps/web    # 重新產生示範圖
 
 ## 發布網站
 
-`scripts/publish-site.sh` 會先跑完所有檢查，再把網站推到 `gh-pages` 分支。沒有 `LICENSE`、界圖仍是開發用版本，或有未提交的修改時，它會拒絕執行。
+`scripts/publish-site.sh` 會先跑完所有檢查，再把網站推到 `gh-pages` 分支。沒有 `LICENSE` 或有未提交的修改時，它會拒絕執行。
 
 免費帳號的 GitHub Pages 只支援公開的 repo，發布前要先把 repo 改為公開。第一次發布後，到 GitHub 的 Settings → Pages，把來源設成 `gh-pages` 分支的根目錄。
-
-## 公開前的待辦
-
-- [ ] 換成內政部官方村里界圖。應使用 112 年版（2023-09-28），最接近 2024 年選舉。目前是第三方簡化版，只供開發使用。
 
 ## 資料來源與授權
 
 - 得票：[中央選舉委員會選舉資料庫](https://data.gov.tw/dataset/13119)
 - 人口：[內政部戶政司村里戶數、單一年齡人口](https://data.gov.tw/dataset/77132)、[現住人口數按性別及原住民身分分](https://data.gov.tw/dataset/77145)
-- 界線：內政部國土測繪中心村里界圖，經 [taiwan-atlas](https://www.npmjs.com/package/taiwan-atlas)（MIT）簡化
+- 界線：[內政部國土測繪中心村里界圖](https://data.gov.tw/dataset/7438)，2026-11-26 版，本專案還原成 2024 年的村里並簡化
 
-前兩項依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用，本專案的整理不代表原提供機關的立場。
+以上資料依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用，本專案的整理不代表原提供機關的立場。
 
 程式碼與文件採 [MIT](LICENSE) 授權，村里對應表採 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。各檔案的授權範圍與標示方式見 [LICENSES](LICENSES/README.md)。

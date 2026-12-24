@@ -10,7 +10,7 @@ stop() { echo "停止發布：$1" >&2; exit 1; }
 
 [ -z "$(git status --porcelain)" ] || stop "還有未提交的修改"
 [ -f LICENSE ] || stop "還沒有 LICENSE"
-if grep -rq "僅供開發使用" apps/web/src; then stop "界圖仍是開發用的第三方簡化版，見 docs/DECISIONS.md D009"; fi
+if grep -rq "僅供開發使用" apps/web/src; then stop "程式裡仍標示開發用的內容"; fi
 url=$(git remote get-url "$remote" 2>/dev/null) || stop "找不到遠端 $remote"
 [ -f apps/web/public/data/download/index.json ] || stop "還沒有網站資料，先執行 python -m pipeline.publish.web"
 

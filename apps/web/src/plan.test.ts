@@ -46,13 +46,13 @@ const c: County = {
   bridges: [],
   links: [],
   map: { a: 0, b: 1, c: 2, d: 2 },
-  extra: { d: { c: [3.5, 0.5], p: [[square(3)]] } },
+  over: ["a"],
   labels: {},
   votes: { ly_party: [], ly_district: [] },
 };
 const villages: Shapes = {
   type: "FeatureCollection",
-  features: ["a", "b", "c", "old"].map((code, x) => ({
+  features: ["a", "b", "c", "d", "old"].map((code, x) => ({
     type: "Feature",
     properties: { code, c: [x + 0.5, 0.5] },
     geometry: { type: "MultiPolygon", coordinates: [[square(x)]] },
@@ -139,9 +139,9 @@ it("重新編號只改號碼，沿用重疊最多的現行選區", () => {
 
 describe("圖形", () => {
   const drawing = draw(c, villages);
-  it("村里併成單位，不屬於任何單位的舊圖形略過", () => {
-    expect(drawing.shapes.features.map((f) => f.properties.code)).toEqual(["0", "1", "2"]);
-    expect(drawing.shapes.features[2]?.geometry.coordinates).toHaveLength(2);
+  it("村里併成單位並去掉內部界線，和其他村里重疊的畫在上層，不屬於任何單位的舊圖形略過", () => {
+    expect(drawing.shapes.features.map((f) => f.properties.code)).toEqual(["1", "2", "0"]);
+    expect(drawing.shapes.features[1]?.geometry.coordinates).toHaveLength(1);
   });
   it("找出單位之間的共用界線，單位內部不算", () => {
     expect(drawing.shared.map(({ a, b }) => [a, b])).toEqual([

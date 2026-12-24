@@ -12,7 +12,7 @@ const c: County = {
     ...(i % 6 < 5 ? [[i, i + 1] as [number, number]] : []),
     ...(i < 18 ? [[i, i + 6] as [number, number]] : []),
   ]),
-  ...{ bridges: [], links: [], map: {}, extra: {}, labels: {} },
+  ...{ bridges: [], links: [], map: {}, over: [], labels: {} },
   votes: {
     ly_party: cells.map((i) => (i % 6 < 3 ? { "1": 60, "16": 40 } : { "1": 30, "16": 70 })),
     ly_district: cells.map(() => ({ "1": 50, "16": 50 })),

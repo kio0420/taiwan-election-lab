@@ -1,28 +1,23 @@
 """選區重畫用的資料：apps/web/public/data/redraw/{縣市}.json（2024 年區域立委）。
 
 最小單位是村里。兩種情況必須把幾個村里綁在一起指定：共用投票所（票拆不開），
-以及界圖還沒把新設的里分開（無法判斷相鄰）。
+以及 2024 年之後重組、界圖無法還原的里（無法判斷相鄰）。
 """
 
-import csv
 import gzip
 import hashlib
 import json
-import math
 from collections import Counter, defaultdict
-from collections.abc import Iterable
 from pathlib import Path
 
 import polars as pl
 
+from pipeline.boundary import SHAPES, Groups
 from pipeline.publish.files import dump
-from pipeline.publish.topo import decode_arcs, largest_part_centroid, polygons
 
 YEAR = 2024
 INTERIM = Path(f"data/interim/{YEAR}")
-ATLAS = Path("data/raw/atlas")
 STATUS = Path("data/raw/ris_status")
-CROSSWALK = Path("data/published/crosswalk")
 NO_PARTY = 999
 # 沒有共用界線、但人工定義為相鄰的地方：（這一側, 另一側, 說明）。
 # 8 碼是整個鄉鎮市區，11 碼是單一村里；兩側的村里兩兩相鄰。
@@ -44,130 +39,6 @@ LINKS = [
 ]
 
 
-class Groups:
-    """併查集。"""
-
-    def __init__(self, items: Iterable[str]):
-        self.parent = {i: i for i in items}
-
-    def find(self, x: str) -> str:
-        while self.parent[x] != x:
-            x = self.parent[x]
-        return x
-
-    def join(self, items: Iterable[str]) -> None:
-        first, *rest = sorted({self.find(i) for i in items})
-        for r in rest:
-            self.parent[r] = first
-
-
-def arcs_of(node: list | int) -> Iterable[int]:
-    if isinstance(node, int):
-        yield node if node >= 0 else ~node
-    else:
-        for n in node:
-            yield from arcs_of(n)
-
-
-def neighbours(topo: dict) -> dict[str, set[str]]:
-    """共用界線才算相鄰；只有一個點相接不算。"""
-    users: dict[int, set[str]] = defaultdict(set)
-    out: dict[str, set[str]] = {}
-    for g in topo["objects"]["villages"]["geometries"]:
-        code = g["properties"]["VILLCODE"]
-        out.setdefault(code, set())
-        for a in arcs_of(g["arcs"]):
-            users[a].add(code)
-    for codes in users.values():
-        for c in codes:
-            out[c] |= codes - {c}
-    return out
-
-
-def merge_neighbours(
-    main: dict[str, set[str]], fine: dict[str, set[str]], lost: set[str]
-) -> dict[str, set[str]]:
-    """把主界圖漏掉的小里補回來。
-
-    小里消失後，它周圍的里會被畫成直接相接；這些里之間是否相鄰改以較細的界圖為準。
-    """
-    out = {c: set(n) for c, n in main.items()}
-    for c in lost & set(fine):
-        around = {n for n in fine[c] if n in main or n in lost}
-        out.setdefault(c, set())
-        for n in around:
-            out[c].add(n)
-            out.setdefault(n, set()).add(c)
-        for a in around & set(main):
-            for b in around & set(main):
-                if b in out[a] and b not in fine[a]:
-                    out[a].discard(b)
-                    out[b].discard(a)
-    return out
-
-
-# 較細界圖的投影：麥卡托，投影中心在這個經緯度（見該套件 mercatorTw 的 rotate 參數）
-CENTRE = (120.97, 23.60)
-TILT = math.radians(-CENTRE[1])
-
-
-def project(lon: float, lat: float) -> tuple[float, float]:
-    a, b = math.radians(lon - CENTRE[0]), math.radians(lat)
-    x, y, z = math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b)
-    x, z = x * math.cos(TILT) - z * math.sin(TILT), z * math.cos(TILT) + x * math.sin(TILT)
-    return math.atan2(y, x), math.atanh(z)
-
-
-def unproject(u: float, v: float) -> tuple[float, float]:
-    z = math.tanh(v)
-    x, y = math.cos(u) / math.cosh(v), math.sin(u) / math.cosh(v)
-    x, z = x * math.cos(TILT) + z * math.sin(TILT), z * math.cos(TILT) - x * math.sin(TILT)
-    return math.degrees(math.atan2(y, x)) + CENTRE[0], math.degrees(math.asin(z))
-
-
-def fit(pairs: list[tuple[float, float]]) -> tuple[float, float]:
-    """最小平方直線 y = a x + b。"""
-    n = len(pairs)
-    mx, my = sum(x for x, _ in pairs) / n, sum(y for _, y in pairs) / n
-    a = sum((x - mx) * (y - my) for x, y in pairs) / sum((x - mx) ** 2 for x, _ in pairs)
-    return a, my - a * mx
-
-
-def middle(shape: list) -> tuple[float, float]:
-    xs = [p[0] for part in shape for p in part[0]]
-    ys = [p[1] for part in shape for p in part[0]]
-    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-
-
-def shapes_of(topo: dict) -> dict[str, list]:
-    arcs = decode_arcs(topo)
-    out: dict[str, list] = defaultdict(list)
-    for g in topo["objects"]["villages"]["geometries"]:
-        out[g["properties"]["VILLCODE"]] += polygons(arcs, g)
-    return out
-
-
-def restore(fine: dict[str, list], main: dict[str, list], lost: set[str]) -> dict[str, list]:
-    """較細的界圖是平面座標；用兩份都有的村里求出縮放與平移，轉回經緯度。"""
-    known = [c for c in fine if c in main and c[0] in "16" and c[:5] != "10016"]
-    centres = [(middle(fine[c]), middle(main[c])) for c in known]
-    flat = [project(*m) for _, m in centres]
-    ax, bx = fit([(f[0], p[0]) for (f, _), p in zip(centres, flat, strict=True)])
-    ay, by = fit([(f[1], p[1]) for (f, _), p in zip(centres, flat, strict=True)])
-
-    def lonlat(x: float, y: float) -> tuple[float, float]:
-        lon, lat = unproject(ax * x + bx, ay * y + by)
-        return round(lon, 5), round(lat, 5)
-
-    off = [math.dist(lonlat(*f), m) for f, m in centres]
-    if sorted(off)[len(off) // 2] > 0.0003:  # 中位誤差約 30 公尺
-        raise ValueError("較細的界圖無法換算成經緯度")
-    return {
-        c: [[[lonlat(*p) for p in ring] for ring in part] for part in fine[c]]
-        for c in lost & set(fine)
-    }
-
-
 def population() -> dict[str, int]:
     """非原住民人口。同時檢查各身分合計等於總人口。"""
     out = {}
@@ -183,29 +54,6 @@ def population() -> dict[str, int]:
         if int(data["totalDataSize"]) != 7748:
             raise ValueError("逐里人口筆數改變")
     return out
-
-
-def origins(lost: set[str]) -> tuple[dict[str, str], list[set[str]]]:
-    """（舊界圖代碼 → 現在的代碼, 界圖沒有分開的各組村里）。"""
-    renamed: dict[str, str] = {}
-    together: list[set[str]] = []
-    whole = defaultdict(set)
-    for r in csv.DictReader((CROSSWALK / "crosswalk_latest.csv").open(encoding="utf-8")):
-        if r["from_year"] == "2020":
-            whole[r["from_id"][:11]].add(r["to_id"][:11])
-    for old, new in whole.items():
-        if len(new) == 1:
-            renamed[old] = next(iter(new))
-        elif new & lost:
-            together.append(new)
-    names = pl.read_parquet(INTERIM / "villages.parquet").select("code", "name").rows()
-    by_town = {(c[:8], n): c for c, n in names}
-    for r in csv.DictReader((CROSSWALK / "review.csv").open(encoding="utf-8")):
-        town = r["from_id"][:8]
-        new = {by_town.get((town, n)) for n in r["candidates"].split("、")} - {None}
-        if r["from_year"] in ("2020", "2018") and new & lost:
-            together.append(new)
-    return renamed, together
 
 
 def votes_by_station(kind: str) -> tuple[pl.DataFrame, dict[str, list[str]], dict[str, str]]:
@@ -260,14 +108,13 @@ def main(web: Path) -> list[str]:
     names = dict(pl.read_parquet(INTERIM / "villages.parquet").select("code", "name").iter_rows())
     areas = dict(pl.read_parquet(INTERIM / "areas.parquet").select("code", "name").iter_rows())
     parties = dict(pl.read_parquet(INTERIM / "parties.parquet").iter_rows())
-    main_topo = json.loads((ATLAS / "villages-10t.json").read_text("utf-8"))
-    fine_topo = json.loads((ATLAS / "villages-fine.json").read_text("utf-8"))
-    shapes = shapes_of(main_topo)
-    lost = set(names) - set(shapes)
-    touching = merge_neighbours(neighbours(main_topo), neighbours(fine_topo), lost)
-    extra = restore(shapes_of(fine_topo), shapes, lost)
-    shapes |= extra
-    renamed, together = origins(lost - set(extra))
+    boundary = json.loads(gzip.decompress(SHAPES.read_bytes()))
+    # 界圖的每塊圖形由哪些里組成；多數只有一個
+    together = boundary["groups"]
+    touching = defaultdict(set)
+    for one, two in boundary["touch"]:
+        touching[one].add(two)
+        touching[two].add(one)
     people = population()
     if set(people) != set(names):
         raise ValueError("人口檔與選舉檔的村里不一致")
@@ -284,7 +131,7 @@ def main(web: Path) -> list[str]:
         for villages in served.values():
             groups.join(villages)
     shared = {frozenset(v) for _, s, _ in ballots.values() for v in s.values() if len(v) > 1}
-    for villages in together:
+    for villages in together.values():
         groups.join(villages)
 
     seats = Counter(c.split("-")[2] for c in set(district.values()))
@@ -308,14 +155,10 @@ def main(web: Path) -> list[str]:
                 errors.append(f"{county} 綁在一起的村里跨現行選舉區：{u['v']}")
             if len(u["v"]) > 1:
                 station = any(set(s) <= set(u["v"]) for s in shared)
-                u["why"] = "共用投票所" if station else "界圖尚未分開"
+                u["why"] = "共用投票所" if station else "界圖無法分開"
 
-        # 界圖上的每塊圖形屬於哪個單位；舊代碼的圖形歸給改名或併入後的里
-        areas_on_map = {}
-        for code in shapes:
-            now = code if code in index else renamed.get(code)
-            if code.startswith(county) and now in index:
-                areas_on_map[code] = index[now]
+        # 界圖上的每塊圖形屬於哪個單位
+        areas_on_map = {c: index[c] for c in boundary["villages"] if c in index}
         if missing := set(range(len(units))) - set(areas_on_map.values()):
             errors.append(f"{county} 有單位沒有圖形：{[units[i]['v'] for i in missing]}")
 
@@ -370,11 +213,7 @@ def main(web: Path) -> list[str]:
             "bridges": sorted(bridges - edges),
             "links": sorted(set(links)),
             "map": areas_on_map,
-            "extra": {
-                c: {"c": largest_part_centroid(extra[c]), "p": extra[c]}
-                for c in sorted(extra)
-                if c.startswith(county)
-            },
+            "over": [c for c in boundary["overlay"] if c in index],
             "labels": labels,
             "votes": votes,
         }

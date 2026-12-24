@@ -11,6 +11,7 @@ import {
   toCell,
   villageCells,
 } from "./model";
+import { compose } from "./shapes";
 
 /** 一張地圖需要的全部資料：某年、某項選舉、某個地區。 */
 export interface Pane {
@@ -72,9 +73,7 @@ export function usePane(
   const shapes = useMemo(() => {
     if (!inTown) return county ? towns : counties;
     if (!villageShapes || !allVillages) return undefined;
-    const features = villageShapes.features.filter(
-      ({ properties: { code } }) => villageNames[code] && !meta?.noShape.includes(code),
-    );
+    const features = meta ? compose(villageShapes, Object.keys(villageNames), meta) : [];
     if (features.length) return { ...villageShapes, features };
     // 整個區的里都沒有可用圖形，只畫出這個區的範圍
     return (

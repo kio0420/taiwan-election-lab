@@ -1,5 +1,8 @@
 """把 TopoJSON 解成 GeoJSON 座標。只支援 Polygon 與 MultiPolygon。"""
 
+import math
+from collections import defaultdict
+
 
 def decode_arcs(topology: dict) -> list[list[tuple[float, float]]]:
     sx, sy = topology["transform"]["scale"]
@@ -52,3 +55,65 @@ def largest_part_centroid(multipolygon: list) -> tuple[float, float]:
     """最大一塊的重心，供圓點與標籤定位；避免離島把點拉到海上。"""
     _, x, y = max(_area_centroid(part[0]) for part in multipolygon)
     return round(x, 5), round(y, 5)
+
+
+# 較細界圖的投影：麥卡托，投影中心在這個經緯度（見該套件 mercatorTw 的 rotate 參數）
+CENTRE = (120.97, 23.60)
+TILT = math.radians(-CENTRE[1])
+
+
+def project(lon: float, lat: float) -> tuple[float, float]:
+    a, b = math.radians(lon - CENTRE[0]), math.radians(lat)
+    x, y, z = math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b)
+    x, z = x * math.cos(TILT) - z * math.sin(TILT), z * math.cos(TILT) + x * math.sin(TILT)
+    return math.atan2(y, x), math.atanh(z)
+
+
+def unproject(u: float, v: float) -> tuple[float, float]:
+    z = math.tanh(v)
+    x, y = math.cos(u) / math.cosh(v), math.sin(u) / math.cosh(v)
+    x, z = x * math.cos(TILT) + z * math.sin(TILT), z * math.cos(TILT) - x * math.sin(TILT)
+    return math.degrees(math.atan2(y, x)) + CENTRE[0], math.degrees(math.asin(z))
+
+
+def fit(pairs: list[tuple[float, float]]) -> tuple[float, float]:
+    """最小平方直線 y = a x + b。"""
+    n = len(pairs)
+    mx, my = sum(x for x, _ in pairs) / n, sum(y for _, y in pairs) / n
+    a = sum((x - mx) * (y - my) for x, y in pairs) / sum((x - mx) ** 2 for x, _ in pairs)
+    return a, my - a * mx
+
+
+def middle(shape: list) -> tuple[float, float]:
+    xs = [p[0] for part in shape for p in part[0]]
+    ys = [p[1] for part in shape for p in part[0]]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+
+def shapes_of(topo: dict) -> dict[str, list]:
+    arcs = decode_arcs(topo)
+    out: dict[str, list] = defaultdict(list)
+    for g in topo["objects"]["villages"]["geometries"]:
+        out[g["properties"]["VILLCODE"]] += polygons(arcs, g)
+    return out
+
+
+def restore(fine: dict[str, list], main: dict[str, list], lost: set[str]) -> dict[str, list]:
+    """較細的界圖是平面座標；用兩份都有的村里求出縮放與平移，轉回經緯度。"""
+    known = [c for c in fine if c in main and c[0] in "16" and c[:5] != "10016"]
+    centres = [(middle(fine[c]), middle(main[c])) for c in known]
+    flat = [project(*m) for _, m in centres]
+    ax, bx = fit([(f[0], p[0]) for (f, _), p in zip(centres, flat, strict=True)])
+    ay, by = fit([(f[1], p[1]) for (f, _), p in zip(centres, flat, strict=True)])
+
+    def lonlat(x: float, y: float) -> tuple[float, float]:
+        lon, lat = unproject(ax * x + bx, ay * y + by)
+        return round(lon, 5), round(lat, 5)
+
+    off = [math.dist(lonlat(*f), m) for f, m in centres]
+    if sorted(off)[len(off) // 2] > 0.0003:  # 中位誤差約 30 公尺
+        raise ValueError("較細的界圖無法換算成經緯度")
+    return {
+        c: [[[lonlat(*p) for p in ring] for ring in part] for part in fine[c]]
+        for c in lost & set(fine)
+    }

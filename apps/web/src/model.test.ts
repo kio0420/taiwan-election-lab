@@ -125,6 +125,8 @@ describe("dateNotes", () => {
     parties: {},
     areas: { "10004": "甲縣", "10020": "乙市" },
     noShape: [],
+    shapes: {},
+    unsure: [],
   });
   const contest = (dates: Record<string, string>): Contest => ({
     id: "mayor",

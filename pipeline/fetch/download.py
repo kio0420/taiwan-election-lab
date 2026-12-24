@@ -29,13 +29,13 @@ SOURCES = {
     "cec/legislative_districts_11.csv": CEC + "第11屆立法委員選舉區範圍/立法委員選舉區範圍.csv",
 }
 
-# 開發用簡化界圖（MIT，轉製自國土測繪中心村里界圖）。取得官方 SHP 後改用官方檔。
+# 2021 年版簡化界圖（MIT，轉製自國土測繪中心村里界圖）。只用來判斷新設的里原本屬於哪裡。
 ATLAS = "https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/"
 SOURCES |= {
     f"atlas/{f}-10t.json": f"{ATLAS}{f}-10t.json" for f in ("counties", "towns", "villages")
 }
 
-# 舊版簡化程度較低，用來補上新版漏掉的小里（只用於選區重畫的鄰接與圖形）
+# 舊版簡化程度較低，用來補上新版漏掉的小里
 SOURCES["atlas/villages-fine.json"] = (
     "https://cdn.jsdelivr.net/npm/taiwan-atlas@0.0.1/villages-mercator-10t.json"
 )

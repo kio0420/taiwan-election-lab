@@ -1,6 +1,8 @@
 /** 選區重畫的純函式：網址、檔案、圖形。檢查規則在 electoral-engine。 */
+
 import { type PlanCheck, toGraph } from "@election-lab/electoral-engine";
 import type { Shapes } from "./MapView";
+import { dissolve } from "./shapes";
 
 export interface Unit {
   /** 必須一起指定的村里；多數只有一個 */
@@ -28,7 +30,8 @@ export interface County {
   bridges: [number, number][];
   links: string[];
   map: Record<string, number>;
-  extra: Record<string, { c: [number, number]; p: [number, number][][][] }>;
+  /** 和其他村里重疊、要畫在上層的村里 */
+  over: string[];
   labels: Record<string, string>;
   votes: Record<Source, Record<string, number>[]>;
 }
@@ -262,7 +265,6 @@ export function draw(c: County, villages: Shapes): Drawing {
   };
   for (const f of villages.features)
     add(f.properties.code, f.properties.c, f.geometry.coordinates as Point[][][]);
-  for (const [code, e] of Object.entries(c.extra)) add(code, e.c, e.p);
 
   const owner = new Map<string, number>();
   const shared = new Map<string, Drawing["shared"][number]>();
@@ -285,21 +287,23 @@ export function draw(c: County, villages: Shapes): Drawing {
   return {
     shapes: {
       type: "FeatureCollection",
-      // 補上的小里與周圍圖形可能略有重疊，排在後面才會畫在上層
       features: parts
         .map((coordinates, i) => ({
           type: "Feature" as const,
           properties: { code: String(i), c: centres[i] ?? [0, 0] },
-          geometry: { type: "MultiPolygon" as const, coordinates },
+          geometry: {
+            type: "MultiPolygon" as const,
+            coordinates: coordinates.length > 1 ? dissolve(coordinates) : coordinates,
+          },
         }))
-        .sort((a, b) => Number(isExtra(c, a)) - Number(isExtra(c, b))) as Shapes["features"],
+        .sort((a, b) => Number(isOver(c, a)) - Number(isOver(c, b))) as Shapes["features"],
     },
     shared: [...shared.values()],
   };
 }
 
-const isExtra = (c: County, f: { properties: { code: string } }): boolean =>
-  c.units[Number(f.properties.code)]?.v.some((v) => v in c.extra) ?? false;
+const isOver = (c: County, f: { properties: { code: string } }): boolean =>
+  c.units[Number(f.properties.code)]?.v.some((v) => c.over.includes(v)) ?? false;
 
 /** 選區編號要標在哪個單位：較大的幾塊各標一次，取最靠近人口重心的單位。 */
 export function labelUnits(c: County, drawing: Drawing, check: PlanCheck): [number, number][] {

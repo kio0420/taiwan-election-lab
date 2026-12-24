@@ -9,6 +9,10 @@ dependencies = [
 ]
 
 [dependency-groups]
+boundary = [
+    "pyshp>=2.3",
+    "shapely>=2.1",
+]
 dev = ["pytest>=8", "ruff>=0.8"]
 
 [tool.ruff]

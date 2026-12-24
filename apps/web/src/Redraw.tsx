@@ -98,8 +98,9 @@ export function Redraw() {
         得票：中央選舉委員會<a href="https://data.gov.tw/dataset/13119">選舉資料庫</a>
         ；人口：內政部戶政司
         <a href="https://data.gov.tw/dataset/77145">現住人口數按性別及原住民身分分</a>
-        ，依政府資料開放授權條款第 1 版使用。界線：內政部國土測繪中心村里界圖，經 taiwan-atlas
-        簡化，僅供開發使用，並非 2024 年界線。
+        ，依政府資料開放授權條款第 1 版使用。界線：內政部國土測繪中心
+        <a href="https://data.gov.tw/dataset/7438">村里界圖</a>
+        2026 年版，由本網站還原成 2024 年的村里並簡化。
       </footer>
     </div>
   );

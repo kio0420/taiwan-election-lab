@@ -1,6 +1,7 @@
 """把驗證過的資料整理成網站用的小檔案（apps/web/public/data/{年份}/）。"""
 
 import csv
+import gzip
 import json
 import shutil
 import sys
@@ -11,40 +12,38 @@ from pathlib import Path
 
 import polars as pl
 
+from pipeline.boundary import SHAPES
 from pipeline.crosswalk import check
 from pipeline.crosswalk.build import OUT as CROSSWALK
 from pipeline.crosswalk.early import REDRAWN
 from pipeline.elections import KINDS, YEARS, Year
-from pipeline.names import same_village
 from pipeline.publish import download, redraw, village
 from pipeline.publish.files import dump
-from pipeline.publish.topo import decode_arcs, largest_part_centroid, polygons
+from pipeline.publish.topo import largest_part_centroid
 from pipeline.validate import run
 from pipeline.validate.run import Tables, load, of_kind
 
-ATLAS = Path("data/raw/atlas")
+LATEST = max(YEARS)
 WEB = Path("apps/web/public/data")
 # 地圖顯示的選舉。代表與村里長各選舉區太小，地圖看不出意義，只解析不發布
 SHOWN = [k for k in KINDS if not k.startswith(("rep_", "village_"))]
 
 
-def features(name: str, code_key: str) -> dict[str, dict]:
-    topo = json.loads((ATLAS / f"{name}-10t.json").read_text("utf-8"))
-    arcs = decode_arcs(topo)
-    out = {}
-    for g in topo["objects"][name]["geometries"]:
-        coords = polygons(arcs, g)
-        code = g["properties"][code_key]
-        if not coords or not code:
-            continue
-        if code in out:  # 同一代碼有多筆圖形時合併
-            coords = out[code]["geometry"]["coordinates"] + coords
-        out[code] = {
+def boundary() -> dict:
+    return json.loads(gzip.decompress(SHAPES.read_bytes()))
+
+
+def features(shapes: dict[str, list], overlay: list[str] = ()) -> list[dict]:
+    """與其他圖形重疊的排在最後，才會畫在上層。"""
+    return [
+        {
             "type": "Feature",
-            "properties": {"code": code, "c": largest_part_centroid(coords)},
-            "geometry": {"type": "MultiPolygon", "coordinates": coords},
+            "properties": {"code": code, "c": largest_part_centroid(shapes[code])},
+            "geometry": {"type": "MultiPolygon", "coordinates": shapes[code]},
         }
-    return out
+        for code in sorted(shapes, key=lambda c: (c in overlay, c))
+        if shapes[code]
+    ]
 
 
 def collection(items: list[dict]) -> dict:
@@ -142,17 +141,19 @@ def build(number: int) -> tuple[str, list[str]]:
     contests = [build_contest(year, k, t, web) for k in SHOWN if k in year.folders]
     areas = dict(t["areas"].select("code", "name").iter_rows())
     villages = t["villages"].select("code", "name").sort("code").rows()
-    shapes = village_names()
+    layer = boundary()
+    built, why = village_shapes(
+        [c for c, _ in villages], None if number == LATEST else successors(number), layer["groups"]
+    )
     redrawn = redrawn_villages(number)
     missing = []
     for code, name in villages:
-        theirs = shapes.get(code)
         if code in redrawn:
             missing.append((code, name, "當年之後全區里界重編，界圖不是當年的里"))
-        elif theirs is None:
-            missing.append((code, name, "界圖沒有這個代碼"))
-        elif not same_village(name, theirs):
-            missing.append((code, name, f"界圖的同代碼村里是{theirs}"))
+        elif code in why:
+            missing.append((code, name, why[code]))
+    gone = {m[0] for m in missing}
+    unsure = set(layer["unsure"])
     dump(
         web / "meta.json",
         {
@@ -160,7 +161,10 @@ def build(number: int) -> tuple[str, list[str]]:
             "contests": contests,
             "parties": dict(t["parties"].iter_rows()),
             "areas": areas,
-            "noShape": [m[0] for m in missing],
+            "noShape": sorted(gone),
+            # 由哪些圖形組成；和自己的代碼相同時省略
+            "shapes": {c: p for c, p in built.items() if c not in gone and p != [c]},
+            "unsure": [c for c, p in built.items() if c not in gone and unsure & set(p)],
         },
     )
     by_county: dict[str, dict[str, str]] = defaultdict(dict)
@@ -187,23 +191,54 @@ def redrawn_villages(number: int) -> set[str]:
         }
 
 
-def village_names() -> dict[str, str]:
-    topo = json.loads((ATLAS / "villages-10t.json").read_text("utf-8"))
-    return {
-        g["properties"]["VILLCODE"]: g["properties"]["VILLNAME"]
-        for g in topo["objects"]["villages"]["geometries"]
-        if g["properties"]["VILLCODE"] and g["properties"]["VILLNAME"] and g.get("arcs")
-    }
+def successors(number: int) -> dict[str, set[str]]:
+    """{當年的里: 對應到 2024 年的哪些里}，無法對應的不列。"""
+    out: dict[str, set[str]] = defaultdict(set)
+    with (CROSSWALK / "crosswalk_latest.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if int(r["from_year"]) == number:
+                out[r["from_id"][:11]].add(r["to_id"][:11])
+    return out
+
+
+def village_shapes(
+    villages: list[str], after: dict[str, set[str]] | None, groups: dict[str, list[str]]
+) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """（{里: 組成它的圖形}, {里: 沒有圖形的原因}）。
+
+    當年的里剛好等於幾個 2024 年的里，才能用它們的圖形組成；只涵蓋一部分就不畫。
+    after 是空的時，表示 2024 年自己。
+    """
+    after = after or {c: {c} for c in villages}
+    before: dict[str, set[str]] = defaultdict(set)
+    for old, new in after.items():
+        for c in new:
+            before[c].add(old)
+    group_of = {c: g for g, members in groups.items() for c in members}
+    shapes, why = {}, {}
+    for code in villages:
+        new = after.get(code)
+        if not new:
+            why[code] = "無法對應到 2024 年的村里"
+        elif any(len(before[c]) > 1 for c in new):
+            why[code] = "當年之後里界調整過，界圖不是當年的範圍"
+        elif any(not set(groups[group_of[c]]) <= new for c in new if c in group_of):
+            why[code] = "2024 年之後與鄰里重組，界圖無法分開"
+        else:
+            shapes[code] = sorted({group_of.get(c, c) for c in new})
+    return shapes, why
 
 
 def build_shapes() -> None:
-    """各年份共用同一份界圖；哪些村里不能用，由各年份的 noShape 決定。"""
-    dump(WEB / "geo/counties.json", collection(list(features("counties", "COUNTYCODE").values())))
-    for level, key in (("towns", "TOWNCODE"), ("villages", "VILLCODE")):
-        by_county = defaultdict(list)
-        for code, f in features(level, key).items():
-            by_county[code[:5]].append(f)
-        for county, items in by_county.items():
+    """各年份共用同一份界圖；每個里由哪些圖形組成，寫在各年份的 meta.json。"""
+    layer = boundary()
+    dump(WEB / "geo/counties.json", collection(features(layer["counties"])))
+    for level in ("towns", "villages"):
+        by_county: dict[str, dict] = defaultdict(dict)
+        for code, shape in layer[level].items():
+            by_county[code[:5]][code] = shape
+        for county, shapes in by_county.items():
+            items = features(shapes, layer["overlay"])
             dump(WEB / f"geo/{level}/{county}.json", collection(items))
 
 

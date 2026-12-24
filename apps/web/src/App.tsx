@@ -550,6 +550,12 @@ function Maps({
               onError={onError}
             />
           )}
+          {village && panes.some((p) => p.meta.unsure.includes(village)) && (
+            <p className="note">
+              這個里的邊界和 2021
+              年的界圖明顯不同，但查不到調整紀錄，地圖上的範圍可能不是投票當時的範圍。
+            </p>
+          )}
           {other ? (
             <CompareTable
               panes={[pane, other]}
@@ -615,9 +621,9 @@ function Maps({
 
       <footer>
         得票：中央選舉委員會<a href="https://data.gov.tw/dataset/13119">選舉資料庫</a>
-        ，依政府資料開放授權條款第 1 版使用。界線：內政部國土測繪中心村里界圖，經 taiwan-atlas
-        2021.9.20 版簡化，僅供開發使用，並非 {panes.map((p) => yearLabel(p.meta.year)).join("、")}{" "}
-        年界線。
+        ，依政府資料開放授權條款第 1 版使用。界線：內政部國土測繪中心
+        <a href="https://data.gov.tw/dataset/7438">村里界圖</a>
+        2026 年版，由本網站還原成 2024 年的村里並簡化，不是各年份的官方界線。
       </footer>
     </div>
   );

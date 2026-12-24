@@ -1,5 +1,6 @@
 """村里名的異體字與缺字。各資料檔寫法不同，比對前先轉成同一種寫法。"""
 
+import re
 import unicodedata
 
 # 得票檔與界圖的異體字、缺字寫法，已逐一比對過所有名稱不同的村里
@@ -29,7 +30,7 @@ def canonical(name: str) -> str:
         name = name.replace(b, a)
     for private, char in RIS_PRIVATE.items():
         name = name.replace(private, char)
-    return name
+    return re.sub(r"\[(.)\]", r"\1", name)  # 官方界圖把罕用字寫成 [字]
 
 
 def same_village(ours: str, theirs: str) -> bool:

@@ -48,6 +48,10 @@ export interface Meta {
   areas: Record<string, string>;
   /** 界圖沒有對應圖形的村里 */
   noShape: string[];
+  /** 由哪些圖形組成；和自己的代碼相同時省略 */
+  shapes: Record<string, string[]>;
+  /** 邊界與舊界圖明顯不同，且查不到調整紀錄的村里 */
+  unsure: string[];
 }
 
 export const YEARS = [2024, 2022, 2020, 2018, 2016, 2014, 2012, 2010];
