@@ -90,7 +90,7 @@ npm run screenshots -w apps/web    # 重新產生示範圖
 
 `scripts/publish-site.sh` 會先跑完所有檢查，再把網站推到 `gh-pages` 分支。沒有 `LICENSE`、界圖仍是開發用版本，或有未提交的修改時，它會拒絕執行。
 
-第一次發布後，到 GitHub 的 Settings → Pages，把來源設成 `gh-pages` 分支的根目錄。
+免費帳號的 GitHub Pages 只支援公開的 repo，發布前要先把 repo 改為公開。第一次發布後，到 GitHub 的 Settings → Pages，把來源設成 `gh-pages` 分支的根目錄。
 
 ## 公開前的待辦
 
