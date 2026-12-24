@@ -1,6 +1,6 @@
 [project]
 name = "taiwan-election-lab"
-version = "0.0.0"
+version = "1.0.0"
 description = "台灣選舉資料平台與選制實驗室：資料管線"
 license = "MIT"
 requires-python = ">=3.12"
