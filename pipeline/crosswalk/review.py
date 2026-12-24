@@ -31,7 +31,7 @@ def items() -> list[dict]:
     steps, _ = build()
     out = []
     for (a, b), (links, reviews) in steps.items():
-        if not reviews:
+        if not reviews or b <= 2014:  # 2014 年以前沒有逐里人口，審查頁列不出依據
             continue
         current = load_villages(b)
         for r in sorted(reviews, key=lambda r: r.old.code):

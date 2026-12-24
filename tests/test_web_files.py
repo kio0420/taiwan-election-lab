@@ -48,4 +48,5 @@ def test_difference_from_source_is_reported(web):
 
 def test_shape_is_used_only_for_the_same_village():
     assert same_village("臺西村", "台西村")
+    assert same_village("大園村", "大園里")
     assert not same_village("塩田里", "公塭里")

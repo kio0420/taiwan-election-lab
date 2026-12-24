@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   breaks,
   byDistrict,
+  type Contest,
   classOf,
+  dateNotes,
   lead,
+  type Meta,
   type Option,
   parseHash,
   type Station,
@@ -113,4 +116,33 @@ it("網址可還原設定，並忽略不合法的值", () => {
 it("tint", () => {
   expect(tint("#1f5fbf", 1)).toBe("#1f5fbf");
   expect(tint("#000000", 0)).toBe("#ffffff");
+});
+
+describe("dateNotes", () => {
+  const meta = (year: number): Meta => ({
+    year,
+    contests: [],
+    parties: {},
+    areas: { "10004": "甲縣", "10020": "乙市" },
+    noShape: [],
+  });
+  const contest = (dates: Record<string, string>): Contest => ({
+    id: "mayor",
+    name: "縣市長",
+    scope: "county",
+    dates,
+    options: [],
+  });
+  const early = contest({ "10004": "2009-12-05", "10020": "2009-12-05" });
+
+  it("2009／2010 年全國合併成一則，點進縣市才列該縣市", () => {
+    expect(dateNotes(meta(2010), early, "")).toHaveLength(1);
+    expect(dateNotes(meta(2010), early, "10004")).toEqual(["甲縣的投票日是 2009-12-05。"]);
+    expect(dateNotes(meta(2010), early, "63000")).toEqual([]);
+  });
+
+  it("其他年份是重行選舉", () => {
+    const [note] = dateNotes(meta(2022), contest({ "10020": "2022-12-18" }), "");
+    expect(note).toContain("重行選舉");
+  });
 });

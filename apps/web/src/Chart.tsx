@@ -97,7 +97,7 @@ export function LineChart({
         ))}
         {years.map((year) => (
           <text key={year} x={x(year)} y={HEIGHT - 8} textAnchor="middle">
-            {year}
+            {year === 2010 ? "2009／10" : year}
           </text>
         ))}
         {hover !== undefined && (

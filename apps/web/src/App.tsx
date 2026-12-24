@@ -9,6 +9,7 @@ import {
   type Cell,
   type Contest,
   classOf,
+  dateNotes,
   lead,
   METRICS,
   type Metric,
@@ -22,6 +23,7 @@ import {
   turnout,
   type View,
   YEARS,
+  yearLabel,
   yearName,
   yearTitle,
 } from "./model";
@@ -296,7 +298,7 @@ function Picker({
   );
 }
 
-const titleOf = (p: Pane) => `${p.meta.year} ${p.contest.name}`;
+const titleOf = (p: Pane) => `${yearLabel(p.meta.year)} ${p.contest.name}`;
 
 function Explorer({
   view,
@@ -488,6 +490,13 @@ function Maps({
               不顯示或無資料
             </span>
             {legend.note && <small>{legend.note}</small>}
+            {panes
+              .filter((p) => p.outlineOnly)
+              .map((p) => (
+                <small key={p.meta.year}>
+                  {yearLabel(p.meta.year)} 年之後這一區的里界全面重編，沒有當年的里圖形，請看表格。
+                </small>
+              ))}
             {other && inTown && (
               <small>兩張圖各自顯示當年村里的實際開票；下方表格才有換算到同一範圍的比較。</small>
             )}
@@ -567,14 +576,11 @@ function Maps({
             </>
           )}
           {panes.flatMap((p) =>
-            Object.entries(p.contest.dates).map(
-              ([code, date]) =>
-                (!county || county === code) && (
-                  <p key={`${p.meta.year}${code}`} className="note">
-                    {p.meta.areas[code]}的{p.contest.name}選舉是重行選舉，投票日為 {date}。
-                  </p>
-                ),
-            ),
+            dateNotes(p.meta, p.contest, county).map((note) => (
+              <p key={`${p.meta.year}${note}`} className="note">
+                {note}
+              </p>
+            )),
           )}
         </aside>
       </main>
@@ -582,7 +588,8 @@ function Maps({
       <footer>
         得票：中央選舉委員會<a href="https://data.gov.tw/dataset/13119">選舉資料庫</a>
         ，依政府資料開放授權條款第 1 版使用。界線：內政部國土測繪中心村里界圖，經 taiwan-atlas
-        2021.9.20 版簡化，僅供開發使用，並非 {panes.map((p) => p.meta.year).join("、")} 年界線。
+        2021.9.20 版簡化，僅供開發使用，並非 {panes.map((p) => yearLabel(p.meta.year)).join("、")}{" "}
+        年界線。
       </footer>
     </div>
   );

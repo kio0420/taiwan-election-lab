@@ -12,6 +12,8 @@ from pathlib import Path
 import polars as pl
 
 from pipeline.crosswalk import check
+from pipeline.crosswalk.build import OUT as CROSSWALK
+from pipeline.crosswalk.early import REDRAWN
 from pipeline.elections import KINDS, YEARS, Year
 from pipeline.names import same_village
 from pipeline.publish import redraw, village
@@ -121,7 +123,7 @@ def build_contest(year: Year, kind: str, t: Tables, web: Path) -> dict:
     for county, rows in stations.items():
         dump(web / f"results/{kind}/{county}.json", rows)
 
-    # 日期與當年其他選舉不同的縣市（2022 年嘉義市長重行選舉）
+    # 投票日與當年其他縣市不同的縣市（2022 年嘉義市長；2009／2010 年直轄市以外的縣市）
     dates = {
         r["contest_id"].split("-")[2]: r["date"]
         for r in of_kind(t["contests"], year.year, kind)
@@ -141,10 +143,13 @@ def build(number: int) -> tuple[str, list[str]]:
     areas = dict(t["areas"].select("code", "name").iter_rows())
     villages = t["villages"].select("code", "name").sort("code").rows()
     shapes = village_names()
+    redrawn = redrawn_villages(number)
     missing = []
     for code, name in villages:
         theirs = shapes.get(code)
-        if theirs is None:
+        if code in redrawn:
+            missing.append((code, name, "當年之後全區里界重編，界圖不是當年的里"))
+        elif theirs is None:
             missing.append((code, name, "界圖沒有這個代碼"))
         elif not same_village(name, theirs):
             missing.append((code, name, f"界圖的同代碼村里是{theirs}"))
@@ -170,6 +175,16 @@ def build(number: int) -> tuple[str, list[str]]:
         writer.writerows((c, areas[c[:5]], areas[c[:8]], n, why) for c, n, why in missing)
     summary = f"{number}：{len(villages)} 個村里，{len(missing)} 個沒有可用圖形 → {path}"
     return summary, check_files(web, number, t["station_turnout"])
+
+
+def redrawn_villages(number: int) -> set[str]:
+    """當年之後全區里界重編的村里：里名雖同，圖形已不是當年的範圍。"""
+    with (CROSSWALK / "review.csv").open(encoding="utf-8") as f:
+        return {
+            r["from_id"][:11]
+            for r in csv.DictReader(f)
+            if int(r["from_year"]) >= number and REDRAWN in r["reason"]
+        }
 
 
 def village_names() -> dict[str, str]:

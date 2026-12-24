@@ -50,14 +50,17 @@ export interface Meta {
   noShape: string[];
 }
 
-export const YEARS = [2024, 2022, 2020, 2018, 2016, 2014];
+export const YEARS = [2024, 2022, 2020, 2018, 2016, 2014, 2012, 2010];
+
+/** 當時直轄市以外的縣市 2009 年 12 月投票，直轄市 2010 年 11 月投票，合成一屆 */
+export const yearLabel = (year: number): string => (year === 2010 ? "2009／2010" : `${year}`);
 
 /** 選單用的短名稱 */
 export const yearName = (year: number): string =>
-  `${year} ${year % 4 === 0 ? "總統與立委" : "地方選舉"}`;
+  `${yearLabel(year)} ${year % 4 === 0 ? "總統與立委" : "地方選舉"}`;
 
 export const yearTitle = (year: number): string =>
-  `${year} 年${year % 4 === 0 ? "總統與立法委員" : "地方公職人員"}選舉`;
+  `${yearLabel(year)} 年${year % 4 === 0 ? "總統與立法委員" : "地方公職人員"}選舉`;
 
 /** 有值；或不顯示得票率的原因 */
 export type Cell =
@@ -246,4 +249,21 @@ export function toHash(v: View): string {
     q.set("c2", v.contest2);
   }
   return `#${q}`;
+}
+
+/** 投票日與當年其他縣市不同時的說明；county 有值時只看該縣市。 */
+export function dateNotes(meta: Meta, contest: Contest, county: string): string[] {
+  const all = Object.entries(contest.dates);
+  const shown = all.filter(([code]) => !county || code === county);
+  if (meta.year === 2010 && !county && shown.length)
+    return [
+      contest.id === "township"
+        ? `${contest.name}選舉的投票日是 2009-12-05，直轄市沒有這項選舉。`
+        : `${contest.name}選舉分兩次投票：臺北、新北、臺中、臺南、高雄是 2010-11-27，其他 ${all.length} 個縣市是 2009-12-05。全國合計是兩次相加。`,
+    ];
+  return shown.map(([code, date]) =>
+    meta.year === 2010
+      ? `${meta.areas[code]}的投票日是 ${date}。`
+      : `${meta.areas[code]}的${contest.name}選舉是重行選舉，投票日為 ${date}。`,
+  );
 }

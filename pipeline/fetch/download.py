@@ -16,7 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote
 
-from pipeline.elections import YEARS
+from pipeline.elections import COARSE_2010, YEARS
 
 RAW = Path("data/raw")
 MANIFEST = RAW / "manifest.json"
@@ -71,6 +71,10 @@ def official_sources() -> tuple[dict[str, str], list[tuple[str, str, str]]]:
     有哪些縣市要看該選舉的縣市概況檔，所以第二項等第一項下載後才能展開。
     """
     single, split = {}, []
+    for kind, _, _, theme in COARSE_2010:
+        single[f"official/2010/{kind}-area-profiles.json"] = (
+            f"{CEC_DB}profiles/ELC/{theme}/C/{NATION}.json"
+        )
     for year in YEARS.values():
         for kind, themes in year.official.items():
             for i, theme in enumerate(themes, 1):

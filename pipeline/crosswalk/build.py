@@ -14,7 +14,9 @@ from pathlib import Path
 
 import polars as pl
 
+from pipeline.crosswalk import early
 from pipeline.crosswalk.flows import TOLERANCE, components, solve
+from pipeline.crosswalk.model import JUMP_PEOPLE, Link, Review, Village, same_name
 from pipeline.elections import YEARS
 from pipeline.names import canonical
 
@@ -28,36 +30,9 @@ LEVELS = ("low", "medium", "high")
 METHODS = ("exact", "code_name", "rename", "merge", "split_electors", "split_pop", "manual")
 NO_SHAPE_UNTIL = 2016  # 這年（含）以前的版本沒有同期界圖，信心不超過 medium（D005）
 DROWNED = 0.01  # 舊里人口占整組不到這個比例時，拆分結果會被自然增減淹沒
-JUMP, JUMP_PEOPLE = 0.05, 50  # 調整當月人口變動超過這兩個門檻，視為里界有動
-DRIFT = 0.20  # 同名里在兩次選舉間增減達此比例，可能有沒查到的里界調整，信心降為 low
+JUMP = 0.05  # 調整當月人口變動超過這個比例與 JUMP_PEOPLE，視為里界有動
 # 選舉當月的人口檔。2014 年沒有逐里人口檔，2014→2016 改比選舉人數
 ELECTION_MONTH = {2016: 201701, 2018: 201811, 2020: 202001, 2022: 202211, 2024: 202401}
-
-
-@dataclass(frozen=True)
-class Village:
-    id: str
-    code: str
-    name: str
-    town: str
-
-
-@dataclass(frozen=True)
-class Link:
-    old: Village
-    new: Village
-    weight: float
-    method: str
-    confidence: str
-    source: str
-
-
-@dataclass
-class Review:
-    old: Village
-    reason: str
-    evidence: str
-    options: list[Village] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -366,25 +341,6 @@ def manual_links(old: Village, rows: list[dict[str, str]], new: dict[str, Villag
     return links
 
 
-def same_name(old: Village, new: Village, unit: str, n0: int | None, n1: int | None) -> Link:
-    """同一區的同名村里，沒有查到任何調整公告。"""
-    change = n1 / n0 - 1 if n0 and n1 else None
-    if old.code == new.code:
-        method, text = "code_name", "代碼與名稱相同；沒有同期界圖，未檢查界線"
-    else:
-        method, text = "rename", f"名稱相同，代碼由 {old.code} 改為 {new.code}"
-    level = "medium"
-    if change is None:
-        text += f"；沒有可比較的{unit}"
-        level = "medium" if method == "code_name" else "low"
-    elif abs(change) >= DRIFT:
-        text += f"；{unit} {n0:,}→{n1:,}（{change:+.0%}），可能有未查到的里界調整"
-        level = "low"
-    elif method == "rename":
-        text += f"；{unit} {n0:,}→{n1:,} 相符"
-    return Link(old, new, 1.0, method, level, text)
-
-
 def step(
     a: int,
     b: int,
@@ -393,6 +349,8 @@ def step(
     manual: dict[tuple[int, str], list[dict[str, str]]],
 ) -> tuple[list[Link], list[Review]]:
     olds, news = load_villages(a), load_villages(b)
+    if b <= 2014:
+        return decide(a, *early.step(a, b, olds, news), news, manual)
     by_name: dict[tuple[str, str], Village] = {}
     for v in news.values():
         key = (v.town, canonical(v.name))
@@ -448,6 +406,23 @@ def step(
     if extra := {k for k in manual if k[0] == a} - used:
         raise ValueError(f"人工決定的村里不在待審清單：{sorted(extra)}")
     return links, reviews
+
+
+def decide(
+    a: int,
+    links: list[Link],
+    reviews: list[Review],
+    news: dict[str, Village],
+    manual: dict[tuple[int, str], list[dict[str, str]]],
+) -> tuple[list[Link], list[Review]]:
+    """套用待審村里的人工決定。"""
+    waiting = {(a, r.old.code) for r in reviews}
+    if extra := {k for k in manual if k[0] == a} - waiting:
+        raise ValueError(f"人工決定的村里不在待審清單：{sorted(extra)}")
+    for r in reviews:
+        if (a, r.old.code) in manual:
+            links = links + manual_links(r.old, manual[(a, r.old.code)], news)
+    return links, [r for r in reviews if (a, r.old.code) not in manual]
 
 
 def compose(chain: list[list[Link]]) -> tuple[list[Link], set[str]]:

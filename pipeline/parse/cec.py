@@ -1,4 +1,4 @@
-"""解析 2014 年以後的得票檔，輸出 data/interim/{年份}/*.parquet。
+"""解析 2009 年以後的得票檔，輸出 data/interim/{年份}/*.parquet。
 
 只取投票所列；檔案自帶的彙總列留給驗證使用。每列都保留原始檔名與列號。
 """
@@ -12,58 +12,32 @@ from pathlib import Path
 
 import polars as pl
 
-from pipeline.elections import CEC, KINDS, SEATS, YEARS, Year
+from pipeline.elections import CEC, COARSE_2010, KINDS, SEATS, VOTEDATA, YEARS, Year, is_county_2009
+from pipeline.parse.legacy import Recoder
+from pipeline.parse.source import (
+    PRIVATE_USE,
+    Row,
+    Rows,
+    fix_name,
+    load_pua,
+    read_rows,
+    table,
+)
 
 ADDRESSES = {
     2014: Path("data/raw/cec/stations_2014.csv"),
     2024: Path("data/raw/cec/stations_2024.csv"),
 }
-PUA_MAP = Path("data/pua_map.csv")
 SUPPLEMENT = Path("data/village_code_supplement.csv")
 SOURCE_ID = "data.gov.tw/13119"
-PRIVATE_USE = re.compile("[\ue000-\uf8ff]")
 UNKNOWN_CHAR = "〓"  # 罕用字查不到對應時的缺字符號
 NOT_COUNTIES = {"00000", "09000", "10000"}  # 全國、福建省、臺灣省
 RERUN = CEC / "2022年_嘉義市長重行選舉"
 RERUN_DATE = "2022-12-18"
 
+AREA_KEYS = ("province", "city", "area", "town", "village")
+AREA_COUNTS = ("valid", "invalid", "ballots_cast", "eligible")
 ELECTED = ("*", "!")  # 當選；因婦女保障名額當選。「?」是同票待抽籤，結果不在檔案內
-
-Row = list[str]
-Rows = list[tuple[int, Row]]
-
-
-def read_rows(path: Path) -> Rows:
-    """回傳（列號, 欄位）。列號從 1 起算。2014 年的代碼前有撇號。"""
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        reader = csv.reader(f)
-        return [
-            (reader.line_num, [c.strip().lstrip("'").strip() for c in row]) for row in reader if row
-        ]
-
-
-def table(folder: Path, name: str) -> Path:
-    """2016 年的檔名帶有 _T1 之類的後綴。"""
-    paths = [p for p in folder.glob("*.csv") if p.stem.split("_")[0] == name]
-    if len(paths) != 1:
-        raise ValueError(f"{folder} 應有一個 {name}，找到 {len(paths)} 個")
-    return paths[0]
-
-
-def load_pua(year: int, path: Path = PUA_MAP) -> dict[int, str]:
-    with path.open(encoding="utf-8", newline="") as f:
-        return {
-            int(r["codepoint"][2:], 16): r["char"]
-            for r in csv.DictReader(f)
-            if r["election"] == str(year)
-        }
-
-
-def fix_name(name: str, pua: dict[int, str]) -> str:
-    fixed = name.translate(pua)
-    if PRIVATE_USE.search(fixed):
-        raise ValueError(f"私用區字元沒有對照：{name!r}")
-    return fixed
 
 
 def is_station(row: Row) -> bool:
@@ -180,9 +154,21 @@ class Parser:
         self.areas: dict[str, dict] = {}
         self.towns: dict[str, dict[str, str]] = defaultdict(dict)
         self.unknown: list[dict] = []
+        self.recoders: dict[Path, Recoder] = {}
+
+    def rows(self, path: Path) -> Rows:
+        """讀一個檔案；舊制代碼先轉成戶政代碼。"""
+        rows = read_rows(path)
+        if not self.year.legacy:
+            return rows
+        if path.parent not in self.recoders:
+            base = read_rows(table(path.parent, "elbase"))
+            self.recoders[path.parent] = Recoder([r for _, r in base])
+        recode = self.recoders[path.parent]
+        return [(line, recode(r)) for line, r in rows]
 
     def src(self, path: Path, line: int) -> dict:
-        base = RERUN.parent if path.is_relative_to(RERUN) else self.year.source.parent
+        base = RERUN.parent if path.is_relative_to(RERUN) else VOTEDATA
         return {"src_file": path.relative_to(base).as_posix(), "src_line": line}
 
     def person(self, name: str, src: dict) -> str:
@@ -202,7 +188,7 @@ class Parser:
         known = self.villages.setdefault(
             code,
             {
-                "village_version_id": f"{code}@{self.year.date}",
+                "village_version_id": f"{code}@{self.year.date_of(code)}",
                 "code": code,
                 "name": name,
                 "town_code": code[:8],
@@ -218,13 +204,20 @@ class Parser:
         """登記行政區，回傳 {(省市, 縣市, 選區, 鄉鎮, 村里): 名稱}。"""
         path = table(folder, "elbase")
         names = {}
-        for line, r in read_rows(path):
+        for line, r in self.rows(path):
             name = fix_name(r[5], self.pua)
             names[tuple(r[:5])] = name
             county, town = r[0] + r[1], r[3]
             if r[4].strip("0"):
+                src = self.src(path, line)
                 if "、" not in name:
-                    self.add_village(village_code(r), name, self.src(path, line))
+                    self.add_village(village_code(r), name, src)
+                elif self.year.legacy:  # 有些村里只出現在合併投票所的名稱裡
+                    place = county + town
+                    for part in name.split("、"):
+                        code = self.recoders[path.parent].village(place, part)
+                        if code not in self.villages:
+                            self.add_village(code, part, src)
             elif town.strip("0"):
                 # 代表的選舉區列名稱是「竹北市第01選舉區」，不是鄉鎮名
                 if not r[2].strip("0") or "選" not in name:
@@ -239,7 +232,7 @@ class Parser:
             if contest not in self.contests:
                 self.contests[contest] = {
                     "contest_id": contest,
-                    "election_id": f"{self.year.year}-{kind}",
+                    "election_id": self.election_id(kind, contest),
                     "district_name": self.district_name(kind, r, folder_names),
                     "seats": SEATS.get(kind),
                 }
@@ -258,6 +251,12 @@ class Parser:
                     **src,
                 }
             )
+
+    def election_id(self, kind: str, contest: str) -> str:
+        """2009／2010 年直轄市與縣市分兩次投票，各算一次選舉。"""
+        main = f"{self.year.year}-{kind}"
+        apart = self.year.counties_date and is_county_2009(contest.split("-")[2])
+        return f"{main}-counties" if apart else main
 
     def district_name(self, kind: str, r: Row, names: dict[tuple[str, ...], str]) -> str:
         county, town = r[0] + r[1], r[0] + r[1] + r[3]
@@ -303,7 +302,7 @@ class Parser:
                 {
                     "station_id": station,
                     "contest_id": contest,
-                    "village_version_id": f"{code}@{self.year.date}",
+                    "village_version_id": f"{code}@{self.year.date_of(code)}",
                     "method": method,
                 }
                 for code in codes
@@ -339,15 +338,21 @@ class Parser:
 
         recode = recode_2016(source) if year.year == 2016 else {}
         for kind, folders in year.folders.items():
-            self.t["elections"].append(
+            dates = {f"{year.year}-{kind}": year.date}
+            if year.counties_date and kind != "village_chief":
+                dates[f"{year.year}-{kind}-counties"] = year.counties_date
+                if kind == "township":  # 直轄市沒有鄉鎮市長
+                    del dates[f"{year.year}-{kind}"]
+            self.t["elections"] += [
                 {
-                    "election_id": f"{year.year}-{kind}",
-                    "date": year.date,
+                    "election_id": election,
+                    "date": date,
                     "type": kind,
                     "name": KINDS[kind][0],
                     "source_id": SOURCE_ID,
                 }
-            )
+                for election, date in dates.items()
+            ]
             for f in folders:
                 folder = source / f
                 for _, r in read_rows(table(folder, "elpaty")):
@@ -355,11 +360,11 @@ class Parser:
                         raise ValueError(f"{year.year} 政黨代號重複：{r}")
                 names = {(k[0], k[1], k[3], k[4]): v for k, v in base[f].items()}
                 path = table(folder, "elcand")
-                self.add_contests(kind, base[f], path, read_rows(path))
+                self.add_contests(kind, base[f], path, self.rows(path))
                 tables = []
                 for name in ("elprof", "elctks"):
                     path = table(folder, name)
-                    rows = [(line, r) for line, r in read_rows(path) if is_station(r)]
+                    rows = [(line, r) for line, r in self.rows(path) if is_station(r)]
                     if f.startswith("old/"):
                         rows = [(n, recode[(r[0], r[1], r[5])] + r[5:]) for n, r in rows]
                     tables.append((path, rows))
@@ -373,6 +378,8 @@ class Parser:
                     self.add_list(folder)
         if year.year == 2022:
             self.add_rerun()
+        if year.year == 2010:
+            self.add_coarse()
 
         t = self.t
         t["contests"] = list(self.contests.values())
@@ -423,6 +430,42 @@ class Parser:
         names = {(c[:2], c[2:5], c[5:8], "0" + c[8:]): v["name"] for c, v in self.villages.items()}
         path = RERUN / "prof.csv"
         self.add_stations("mayor", names, (path, prof), (path, votes))
+
+    def add_coarse(self) -> None:
+        """只到村里或鄉鎮的選舉，沿用檔案自己的代碼與政黨名稱，不補造投票所。"""
+        for kind, root, date, _ in COARSE_2010:
+            folder = VOTEDATA / root
+            path = table(folder, "elpaty")
+            parties = {int(r[0]): r[1] for _, r in read_rows(path)}
+            path = table(folder, "elctks")
+            votes = {(*r[:5], int(r[6])): int(r[7]) for _, r in read_rows(path)}
+            path = table(folder, "elcand")
+            for line, r in read_rows(path):
+                self.t["area_candidates"].append(
+                    {
+                        "kind": kind,
+                        "date": date,
+                        **dict(zip(AREA_KEYS, r[:5], strict=True)),
+                        "number": int(r[5]),
+                        "name": r[6],
+                        "party": parties[int(r[7])],
+                        "votes": votes.pop((*r[:5], int(r[5]))),
+                        "elected": None if r[14] == "?" else r[14] in ELECTED,
+                        **self.src(path, line),
+                    }
+                )
+            if votes:
+                raise ValueError(f"{root} 有得票但沒有候選人：{list(votes)[:3]}")
+            path = table(folder, "elprof")
+            for line, r in read_rows(path):
+                self.t["area_turnout"].append(
+                    {
+                        "kind": kind,
+                        **dict(zip(AREA_KEYS, r[:5], strict=True)),
+                        **{k: int(n) for k, n in zip(AREA_COUNTS, r[6:10], strict=True)},
+                        **self.src(path, line),
+                    }
+                )
 
     def stations(self, frames: dict[str, pl.DataFrame]) -> pl.DataFrame:
         """投票所名稱與地址只有 2014、2024 年有；其他年份留空。"""

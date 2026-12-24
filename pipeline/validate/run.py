@@ -7,11 +7,13 @@ from pathlib import Path
 
 import polars as pl
 
-from pipeline.elections import KINDS, SEATS, YEARS, Year
+from pipeline.elections import COARSE_2010, COUNTIES_2009, KINDS, SEATS, YEARS, Year
 from pipeline.fetch.profile import profile
 from pipeline.parse.cec import (
+    AREA_COUNTS,
     ELECTED,
     PRIVATE_USE,
+    RERUN,
     UNKNOWN_CHAR,
     contest_id,
     is_station,
@@ -35,6 +37,24 @@ SUBTOTALS = (
     "rollup_valid",
     "rollup_eligible",
 )
+# 官方檔案的彙總列本身有錯（data/known_issues.yaml）；投票所列與官網一致，只容許這幾筆
+KNOWN_SUBTOTALS = {
+    (f"{COUNTIES_2009}/區域議員", "candidate_sum_ne_valid"): 2,
+    (f"{COUNTIES_2009}/區域議員", "rollup_valid"): 2,
+    (f"{COUNTIES_2009}/區域議員", "rollup_eligible"): 2,
+}
+# 村里長與代表的候選人檔，與官網差多少（候選人數, 當選人數, 得票）
+KNOWN_COARSE = {
+    ("village_chief", "01004"): (0, 0, -300),
+    ("village_chief", "01008"): (-1, 0, 378),
+    ("village_chief", "01009"): (-5, 0, 0),
+    ("village_chief", "01011"): (0, -1, 0),
+    ("village_chief", "02001"): (-1, 0, 0),
+    ("rep", "01004"): (0, 0, 180),
+    ("rep", "01007"): (0, 0, 100),
+    ("rep", "01008"): (0, 0, 732),
+    ("rep", "01009"): (-1, 0, 0),
+}
 Tables = dict[str, pl.DataFrame]
 
 
@@ -48,12 +68,26 @@ def official(year: int, kind: str, file: str, level: str) -> list[dict]:
     if not paths:
         raise FileNotFoundError(f"缺少官方核對檔：{year} {kind}-{file}-{level}")
     return [
-        row for p in paths for rows in json.loads(p.read_text("utf-8")).values() for row in rows
+        household_codes(year, row)
+        for p in paths
+        for rows in json.loads(p.read_text("utf-8")).values()
+        for row in rows
     ]
 
 
 def official_contest(year: int, kind: str, r: dict) -> str:
     return contest_id(year, kind, [r[f"{k}_code"] for k in ("prv", "city", "area", "dept", "li")])
+
+
+def household_codes(year: int, r: dict) -> dict:
+    """舊制年份改用官網附的戶政代碼；全國列沒有，維持原樣。"""
+    if YEARS[year].legacy and r.get("ris_prv_code"):
+        prv, city, dept = (r[f"ris_{k}_code"] for k in ("prv", "city", "dept"))
+        dept = dept.replace("A", "0")  # 後來改制為縣轄市的鄉鎮，官網尾碼是 A
+        if prv + city == "10003":  # 桃園縣升格前的代碼
+            prv, city = "68", "000"
+        r |= {"prv_code": prv, "city_code": city, "dept_code": dept}
+    return r
 
 
 def of_kind(frame: pl.DataFrame, year: int, kind: str) -> pl.DataFrame:
@@ -124,7 +158,11 @@ def check_file_subtotals(year: Year) -> list[str]:
     for folders in year.folders.values():
         for f in folders:
             found = profile(year.source / f)
-            problems += [f"{f} {k}={found[k]}" for k in SUBTOTALS if found[k]]
+            problems += [
+                f"{f} {k}={found[k]}"
+                for k in SUBTOTALS
+                if found[k] != KNOWN_SUBTOTALS.get((f, k), 0)
+            ]
     return problems
 
 
@@ -201,10 +239,56 @@ def check_row_counts(year: Year, t: Tables) -> list[str]:
             raw = sum(
                 is_station(r) for f in folders for _, r in read_rows(table(year.source / f, name))
             )
-            files = pl.col("src_file").str.starts_with(year.root)
+            files = ~pl.col("src_file").str.starts_with(RERUN.name)
             got = of_kind(t[output], year.year, kind).filter(files).height
             if raw != got:
                 problems.append(f"{kind}/{name}：原始 {raw} 列，輸出 {got} 列")
+    return problems
+
+
+def check_coarse(t: Tables) -> list[str]:
+    """只到村里或鄉鎮的選舉：與官網逐縣市比對票數、投票數、選舉人數、候選人數與當選人數。"""
+    problems = []
+    for kind, *_ in COARSE_2010:
+        rows = json.loads((OFFICIAL / f"2010/{kind}-area-profiles.json").read_text("utf-8"))
+        want = {
+            r["prv_code"] + r["city_code"]: (
+                *(r[TURNOUT[k]] for k in AREA_COUNTS),
+                *(r["cand_num"], r["elected_num"], r["valid_ticket"]),
+            )
+            for group in rows.values()
+            for r in group
+        }
+        county = pl.col("province") + pl.col("city")
+        turnout = t["area_turnout"].filter(
+            pl.col("kind") == kind,
+            *(pl.col(k).str.strip_chars("0") == "" for k in ("area", "town", "village")),
+            county != "00000",
+        )
+        cands = (
+            t["area_candidates"]
+            .filter(pl.col("kind") == kind)
+            .group_by(county.alias("county"))
+            .agg(pl.len(), pl.col("elected").sum(), pl.col("votes").sum())
+        )
+        found = {c: tuple(rest) for c, *rest in cands.iter_rows()}
+        got = {
+            c: (
+                *counts,
+                *(
+                    n - known
+                    for n, known in zip(
+                        found[c], KNOWN_COARSE.get((kind, c), (0, 0, 0)), strict=True
+                    )
+                ),
+            )
+            for c, *counts in turnout.select(county, *AREA_COUNTS).iter_rows()
+        }
+        problems += [
+            f"{kind} {c}：檔案 {got.get(c)}，官網 {want.get(c)}"
+            for c in sorted(got.keys() | want.keys())
+            if got.get(c) != want.get(c)
+        ]
     return problems
 
 
@@ -235,7 +319,7 @@ def validate(number: int) -> dict[str, list[str]]:
         "官網得票一致": check_official_votes(year, t),
         "官網投票數與選舉人數一致": check_official_turnout(year, t),
         "當選人與應選名額一致": check_winners(year, t),
-    }
+    } | ({"村里長與代表的縣市合計和官網一致": check_coarse(t)} if number == 2010 else {})
 
 
 def main(years: list[int] | None = None) -> int:
@@ -247,7 +331,7 @@ def main(years: list[int] | None = None) -> int:
             print(year, f"（官網沒有{'、'.join(unchecked)}，只做檔案內檢查）" if unchecked else "")
             for name, problems in results.items():
                 print("  通過" if not problems else f"  失敗 {len(problems)}", name, flush=True)
-                for p in problems[:5]:
+                for p in problems[:12]:
                     print("      ", p)
                 failed |= bool(problems)
     return int(failed)

@@ -45,10 +45,18 @@ class Year:
     """選舉種類: 資料夾。直轄市與縣市分開時有兩個。"""
     official: dict[str, tuple[str, ...]]
     """選舉種類: 中選會選舉資料庫網站的路徑，只供核對。村里長沒有。"""
+    legacy: bool = False
+    """使用中選會自訂的行政區代碼，要先轉成戶政代碼。"""
+    counties_date: str | None = None
+    """直轄市以外縣市的投票日（2009／2010 年分兩次投票）。"""
 
     @property
     def source(self) -> Path:
         return VOTEDATA / self.root
+
+    def date_of(self, code: str) -> str:
+        """某地區的投票日。code 是戶政代碼，至少 2 碼。"""
+        return self.counties_date if self.counties_date and is_county_2009(code) else self.date
 
     @property
     def interim(self) -> Path:
@@ -78,9 +86,70 @@ def _local(chief: tuple[str, ...]) -> dict[str, tuple[str, ...]]:
     }
 
 
+def is_county_2009(code: str) -> bool:
+    """2009 年 12 月投票的縣市。桃園（68）當時還是縣，不能只看代碼開頭是不是 6。"""
+    return code[0] != "6" or code[:2] == "68"
+
+
+MUNICIPAL_2010 = "20101127-五都市長議員及里長"
+COUNTIES_2009 = "20091205-縣市長縣市議員及鄉鎮長"
+# 沒有投票所資料的選舉：（種類, 資料夾, 投票日, 官網路徑）。只解析與核對，不放上地圖
+COARSE_2010 = (
+    ("village_chief", "2010村里長", "2010-06-12", "V0/00/3d7827876572fa694989a9c5a223ac8e"),
+    ("rep", "2010鄉鎮市民代表", "2010-06-12", "R2/00/5e3ee29b4cd8a411caa08eb3d030b49b"),
+)
+
 YEARS = {
     y.year: y
     for y in (
+        Year(
+            2010,
+            "2010-11-27",
+            "",  # 兩次投票分放兩個資料夾，路徑寫在下面
+            {
+                "mayor": (f"{MUNICIPAL_2010}/市長", f"{COUNTIES_2009}/縣市長"),
+                "council_district": (f"{MUNICIPAL_2010}/區域議員", f"{COUNTIES_2009}/區域議員"),
+                "council_lowland": (f"{MUNICIPAL_2010}/平地議員", f"{COUNTIES_2009}/平地議員"),
+                "council_highland": (f"{MUNICIPAL_2010}/山地議員", f"{COUNTIES_2009}/山地議員"),
+                "township": (f"{COUNTIES_2009}/鄉鎮市長",),
+                "village_chief": (f"{MUNICIPAL_2010}/里長",),
+            },
+            {
+                "mayor": (
+                    "C1/00/e613c42ee1eddb1fc8c7a75a420ef033",
+                    "C2/00/ca9356e2d1cdde43ef4f7115f4898bf5",
+                ),
+                "council_district": (
+                    "T1/T1/ff2fdc7573bd29b676f87b654d4fb474",
+                    "T2/T1/6ca2d0e461edce590d76d0270575165c",
+                ),
+                "council_lowland": (
+                    "T1/T2/666313f37989bfaa3275a8a6f5f051dc",
+                    "T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d",
+                ),
+                "council_highland": (
+                    "T1/T3/4a448c87ba7ac7757e9f266682935c99",
+                    "T2/T3/98cb3b9425094191c481e6c467b3a26f",
+                ),
+                "township": ("D2/00/7c61e665a3315cc23d1c4b7896e6b0fb",),
+            },
+            legacy=True,
+            counties_date="2009-12-05",
+        ),
+        Year(
+            2012,
+            "2012-01-14",
+            "20120114-總統及立委",
+            _national(),
+            {
+                "president": ("P0/00/fddf766f2a250a2e3688d644fda346d2",),
+                "ly_district": ("L0/L1/081e3c257ceca0979fd3f92797ce4b8a",),
+                "ly_lowland": ("L0/L2/316878eaf087d5393fa34250806f4f45",),
+                "ly_highland": ("L0/L3/307d44476f8a7ef5d5d4b3c33ecf5c43",),
+                "ly_party": ("L0/L4/49aafb9a733932d689dc0373a81b3966",),
+            },
+            legacy=True,
+        ),
         Year(
             2014,
             "2014-11-29",

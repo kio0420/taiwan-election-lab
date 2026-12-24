@@ -5242,5 +5242,1103 @@
     "downloaded_at": "2026-12-23T22:30:06+00:00",
     "bytes": 57169,
     "sha256": "945981360fa58d0af1e1c41b0423d9fddd72e0847b3b784059b27f5e8caa759d"
+  },
+  "official/2010/village_chief-area-profiles.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/V0/00/3d7827876572fa694989a9c5a223ac8e/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 9719,
+    "sha256": "3eca2048625888d9c4b9d6a3ff0b8458c472a0d76fc6986c155b796bfe9b9cf1"
+  },
+  "official/2010/rep-area-profiles.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/R2/00/5e3ee29b4cd8a411caa08eb3d030b49b/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 8001,
+    "sha256": "3bb5db032254bd92785be7064215f52f814ce85f7b26cfe50039c0d05c84cc7a"
+  },
+  "official/2010/mayor-tickets-C-1.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/e613c42ee1eddb1fc8c7a75a420ef033/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7184,
+    "sha256": "9e07dbd8ee303f2cf0c9fcfffb8e413c7aa720fcc02d1052902a60bba2f7bf13"
+  },
+  "official/2010/mayor-profiles-C-1.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/e613c42ee1eddb1fc8c7a75a420ef033/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2855,
+    "sha256": "6db8ff02b290bcc070a64c475060c686aad1f1c480ba5dfa94851f515941b856"
+  },
+  "official/2010/mayor-tickets-C-2.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/ca9356e2d1cdde43ef4f7115f4898bf5/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 27885,
+    "sha256": "d20698c4fbc325ecac5d401bca0e2e35b68c78a9082db3a63fa47d7b0b242993"
+  },
+  "official/2010/mayor-profiles-C-2.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/ca9356e2d1cdde43ef4f7115f4898bf5/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 9554,
+    "sha256": "a2aa6dcba76f93d9d42333118c06aa25e03983bc136a21340df0c063ac2bf72c"
+  },
+  "official/2010/council_district-profiles-C-1.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2892,
+    "sha256": "a30dbc5eafa960dd8e0d3fd0df732fd04aebaf61b90fd48385701b54e708db93"
+  },
+  "official/2010/council_district-profiles-C-2.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 9635,
+    "sha256": "9cda99db2759271b00ba91aafa35bc767289033379a0b9012f3e6f2f7b9883bf"
+  },
+  "official/2010/council_lowland-profiles-C-1.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2790,
+    "sha256": "7375d3e566e9a5e3a19fc1b78845d84f4ac52888689a60b584cbf78ab4ad3179"
+  },
+  "official/2010/council_lowland-profiles-C-2.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4996,
+    "sha256": "08df54d9b1b411df0a0b251e05e5fec9a1c908412bd0de68d033d942dcd73923"
+  },
+  "official/2010/council_highland-profiles-C-1.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2788,
+    "sha256": "d138eb0c2b1668a014bc892a98e8ce22c6c7de936e61c38c6b27be668b60e15b"
+  },
+  "official/2010/council_highland-profiles-C-2.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 5015,
+    "sha256": "f60c648a6ca729bfff94cfcfc597b87885cd5a628b3409e965cddd38a1a874a1"
+  },
+  "official/2010/township-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7927,
+    "sha256": "f209a2d46067918d348539549ce15ae23333afb54a2d16fd8732fc6d16cc5fd9"
+  },
+  "official/2012/president-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/P0/00/fddf766f2a250a2e3688d644fda346d2/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3093,
+    "sha256": "e93fda0c3b5292fd91a2f249fb6d7d4cbfa15ec4f2660250694ca9603b76f776"
+  },
+  "official/2012/president-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/P0/00/fddf766f2a250a2e3688d644fda346d2/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 67768,
+    "sha256": "662cddb702a14b288e853c63483309e0958e768ad6e00365c8c180e9c30d9fa7"
+  },
+  "official/2012/president-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/P0/00/fddf766f2a250a2e3688d644fda346d2/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 592,
+    "sha256": "0f7fa1557829a21581acf2431a20b4ed6f197cec61ec66e3fbe627420a4cd579"
+  },
+  "official/2012/president-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/P0/00/fddf766f2a250a2e3688d644fda346d2/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 12394,
+    "sha256": "6b0345ac5c5aca6fd221127e4275c714d9349926d613156e97096bac7db12c36"
+  },
+  "official/2012/ly_district-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 146629,
+    "sha256": "9f7bef20597d6cbe06043d82e0a1e9449f9f607b60b9e76c236aea6857440d29"
+  },
+  "official/2012/ly_district-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 142624,
+    "sha256": "759e7848514f15fd73a766aae07201d192526fb13ee675344940816ec213a3a5"
+  },
+  "official/2012/ly_district-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 601,
+    "sha256": "88667a508159e5cb53454023e0e380a9a5ebf1ad83cb540f903d03c93e0d6926"
+  },
+  "official/2012/ly_district-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 12405,
+    "sha256": "bc1ef9fa7f299288e1a77a4274bb58bff6ea7eb969bbc369d2484c00c967bf73"
+  },
+  "official/2012/ly_lowland-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L2/316878eaf087d5393fa34250806f4f45/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 5214,
+    "sha256": "5b7e10a6e7bd74cddb4ec93011382c90af15ddc17ab96e513070364056e88953"
+  },
+  "official/2012/ly_lowland-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L2/316878eaf087d5393fa34250806f4f45/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 114451,
+    "sha256": "af340ef54f22c0bb2dc159a7811d4c9567da0a7253dcc71bde1d71a39f0f9869"
+  },
+  "official/2012/ly_lowland-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L2/316878eaf087d5393fa34250806f4f45/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 582,
+    "sha256": "27324831c41c21e7161c7a9dd97ff7313ce59fc8770b261e93e6dc0b932f5b70"
+  },
+  "official/2012/ly_lowland-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L2/316878eaf087d5393fa34250806f4f45/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 12138,
+    "sha256": "55ea732dd4e022e619982271d1a11a5610acdf294d491315e721f5530d52b869"
+  },
+  "official/2012/ly_highland-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L3/307d44476f8a7ef5d5d4b3c33ecf5c43/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3110,
+    "sha256": "72799d71cbf27619084ebe88ab22bb69dd6ef2fdeb29a83d8d61c27af7a03ba2"
+  },
+  "official/2012/ly_highland-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L3/307d44476f8a7ef5d5d4b3c33ecf5c43/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 68094,
+    "sha256": "3a5977bad04478ac4cf8217e217881217bc83b40fe13978c65b168b117cac01e"
+  },
+  "official/2012/ly_highland-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L3/307d44476f8a7ef5d5d4b3c33ecf5c43/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 582,
+    "sha256": "93527e463e242c4d90febdc5fc78641752206b3b7c956543117cf19d5b635264"
+  },
+  "official/2012/ly_highland-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L3/307d44476f8a7ef5d5d4b3c33ecf5c43/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 12132,
+    "sha256": "cc16c31438d91e879a044e96030723bd3f17ce1f04098560d0b199ad4f7e5423"
+  },
+  "official/2012/ly_party-tickets-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L4/49aafb9a733932d689dc0373a81b3966/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4502,
+    "sha256": "60392cb1fa7e6d32dbb9024c88c39f483cadc04b41b9e4659ae75f38e6ca2e52"
+  },
+  "official/2012/ly_party-tickets-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L4/49aafb9a733932d689dc0373a81b3966/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 98990,
+    "sha256": "ee11b3c5d8f7842a86987928063e1d140fbcc9e10d1dbfcbff501ed1ee25e01d"
+  },
+  "official/2012/ly_party-profiles-N.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L4/49aafb9a733932d689dc0373a81b3966/N/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 597,
+    "sha256": "f5a526a6ce1beace4fde22d63071d30e07267dd4f721b9d1bab401e99208915d"
+  },
+  "official/2012/ly_party-profiles-C.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/L0/L4/49aafb9a733932d689dc0373a81b3966/C/00_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 12494,
+    "sha256": "8b45dfa0ca4612950f585895be4af0bd7b72cfddcc26ed1f0b780a1173408ab1"
+  },
+  "official/2010/council_district-tickets-A-01_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/01_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 48363,
+    "sha256": "0e4b9e7adcc8abe04a1b89ea90e54fed765c88483d408032854eee06dde1e943"
+  },
+  "official/2010/council_district-tickets-A-02_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/02_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 67071,
+    "sha256": "fd84b0eaff68ce58f8103915ed325ef77d3b973d09465435cebdd5723406bf0e"
+  },
+  "official/2010/council_district-tickets-A-03_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/03_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 68266,
+    "sha256": "20c907f83e55caf827c535a96c41f953aef1efc5ddddd11dcba230be460ec608"
+  },
+  "official/2010/council_district-tickets-A-04_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/04_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 62037,
+    "sha256": "41bfcb2a27a76ae818463798e7c668517b832546bdbbeb4cda51202151f1067e"
+  },
+  "official/2010/council_district-tickets-A-05_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/05_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 63428,
+    "sha256": "a4397e62e7f52b9f80ad72041c71bc4304868bf10c32ec4525c7b4be95991241"
+  },
+  "official/2010/council_district-profiles-A-01_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/01_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3434,
+    "sha256": "07e18516e4db1d4e627dbcc0ac73724c7a1cd186e58e873635d26337c8b5648a"
+  },
+  "official/2010/council_district-profiles-A-02_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/02_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 5693,
+    "sha256": "4e4cbb8711850521c4513a335e3c848bac0af70fd4a825337c6e9bf208505c36"
+  },
+  "official/2010/council_district-profiles-A-03_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/03_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7944,
+    "sha256": "1669c2b564df63592bdc73b7f6b69c60c36767dcf5b7b021c23a70d025a7650f"
+  },
+  "official/2010/council_district-profiles-A-04_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/04_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 9042,
+    "sha256": "3a433216ee730ece8ca1e411c8b6d60e079fba0d07eb215df7f6afa27eb2bacf"
+  },
+  "official/2010/council_district-profiles-A-05_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T1/ff2fdc7573bd29b676f87b654d4fb474/A/05_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 6262,
+    "sha256": "84ce5644c84b509c4ea11937af5858cf2180eb97d457d010fe284b7916fee1da"
+  },
+  "official/2010/council_district-tickets-A-09_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/09_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 6293,
+    "sha256": "2dcb2921e36be5659cb0a9a5befa675b9751ded5f5bb968a27be069b3dc696e9"
+  },
+  "official/2010/council_district-tickets-A-09_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/09_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 15713,
+    "sha256": "1ded03733d2fcde0dba1b11bec81f68a1a4ee42f6101cf1c67bfa92fd740f49b"
+  },
+  "official/2010/council_district-tickets-A-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 24869,
+    "sha256": "a0ea517137c27a62b3e87ee3201a321b2afa92f93b681020d2cab94ebe5185db"
+  },
+  "official/2010/council_district-tickets-A-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 47444,
+    "sha256": "e5502ac6fb44978888500a2c1f14684dfa104e806022c0649e939dd30c3eea53"
+  },
+  "official/2010/council_district-tickets-A-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 26053,
+    "sha256": "348d5f3f82bc159b2ccf931031905d55fab9623e7735e158738c8e569e9c6961"
+  },
+  "official/2010/council_district-tickets-A-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 31341,
+    "sha256": "a7c063c3063c3df57709727cf3d57c6a76ecb0ad7920d7b75b46d6183e72f055"
+  },
+  "official/2010/council_district-tickets-A-10_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 41674,
+    "sha256": "26a895e71996c82f383e095f83add06b28e2e23ccb6ae08b18fff25ae1e53c47"
+  },
+  "official/2010/council_district-tickets-A-10_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 27243,
+    "sha256": "4cbb0605cc47736f9764a722f449c87ba4eafe40f847eb0ee2ff5c8380f85161"
+  },
+  "official/2010/council_district-tickets-A-10_009.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_009_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 34560,
+    "sha256": "8a8f51b7afabe21dacd5b127d5ef56edfc433db7ec623b29999f07ab2c4e83a2"
+  },
+  "official/2010/council_district-tickets-A-10_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 26021,
+    "sha256": "c1e6702fea8a105b17ae95eaf22669c12573831fd58994864f3c2fad3713c1f6"
+  },
+  "official/2010/council_district-tickets-A-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 37085,
+    "sha256": "cb2d3429aeb8390acd29a6df780a242984974f73668bcd5bb64c5e94805ea019"
+  },
+  "official/2010/council_district-tickets-A-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 14068,
+    "sha256": "1adb470c4a87f5a7828d588e02d6ccf0aa5d2226715ad733ee2fdb4f8600be3e"
+  },
+  "official/2010/council_district-tickets-A-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 19166,
+    "sha256": "7d2bb426f597b41dc309279a7b4a862654413abdef96f97f58ee9b8343b2f181"
+  },
+  "official/2010/council_district-tickets-A-10_016.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_016_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 14096,
+    "sha256": "78c7b712a84af1182718bed621998950001839dcd38d5017de9c32855e0427c0"
+  },
+  "official/2010/council_district-tickets-A-10_017.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_017_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 25812,
+    "sha256": "929c354cf6c2171893455f7badef7e88c661058f36d3dc35c0c2a7749a60c6ca"
+  },
+  "official/2010/council_district-tickets-A-10_018.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_018_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 29831,
+    "sha256": "d2d7b0cd3be2c6a945cd7b5f96e77cdd15c49b77ed0ec7e97872996fa8cfd208"
+  },
+  "official/2010/council_district-tickets-A-10_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 15647,
+    "sha256": "c5c29e63c1ef9f746951b95b8f8e59a51d975636cf6a437d002640bb00321346"
+  },
+  "official/2010/council_district-profiles-A-09_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/09_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2244,
+    "sha256": "e86a5fc9860ff38421903103ba039844105121285f350e2460d8adf1b7318655"
+  },
+  "official/2010/council_district-profiles-A-09_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/09_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1152,
+    "sha256": "ca502b96492d6ff64d225a7665091961ca940ad26cc57e2abaf5bf1cd06788eb"
+  },
+  "official/2010/council_district-profiles-A-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 5640,
+    "sha256": "465950b1b70914a66026ce1af92ddcada3bccbf05c34bdfdf3b04c7d1b18268f"
+  },
+  "official/2010/council_district-profiles-A-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 6793,
+    "sha256": "9183e9c83c710018bddad41b56ce5dcd3599c2c85617eaccc6ede2c907d56fe6"
+  },
+  "official/2010/council_district-profiles-A-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 5640,
+    "sha256": "366efeffce71cf5b40ebaea9069d17f597df878d67f6eb43cf98681acc633637"
+  },
+  "official/2010/council_district-profiles-A-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3404,
+    "sha256": "f8bd1fc5b339b9604f07217ba9aad74b4cd750271f6ae812c50ad966a8b18f6d"
+  },
+  "official/2010/council_district-profiles-A-10_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4543,
+    "sha256": "e4a1bc82fe33b388099c902c59d124aa1061e1624996d0c83b7b8537090eba9a"
+  },
+  "official/2010/council_district-profiles-A-10_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2840,
+    "sha256": "26e7108c6ba0071bd12cf17fb6608018b4473290b044d7dea0baee3d518a7b93"
+  },
+  "official/2010/council_district-profiles-A-10_009.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_009_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3411,
+    "sha256": "59985221a5c3206ce4fad1c700b20bdecb64879f19f959489c240a0a7e6654cc"
+  },
+  "official/2010/council_district-profiles-A-10_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3402,
+    "sha256": "8b32622d5508be5af5b7bdfc9d30565e83e694d2e73f67bd77aee9e3e39d60ac"
+  },
+  "official/2010/council_district-profiles-A-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3973,
+    "sha256": "9bead213dd6b20655ee4fb6807feb531a58b4f16e307ab7bd79e60136bb04aa3"
+  },
+  "official/2010/council_district-profiles-A-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2828,
+    "sha256": "c1841274e3793b2851a20fc756dc7f8ee92f9eb54e15dfb411ab99ab775761ad"
+  },
+  "official/2010/council_district-profiles-A-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2271,
+    "sha256": "0fcbf2051b7340d4481a2c16e3c27285fa1255832045b4295fc076f33189f401"
+  },
+  "official/2010/council_district-profiles-A-10_016.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_016_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3377,
+    "sha256": "8c196ea431df19296ce4783194fe4016a14e59cd19b9e1e9638471d2fd9ec735"
+  },
+  "official/2010/council_district-profiles-A-10_017.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_017_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3957,
+    "sha256": "a7867ee25ae71384094be97e0e89e8ec6a13e30c5b22ceb0deafcda08330ca36"
+  },
+  "official/2010/council_district-profiles-A-10_018.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_018_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2839,
+    "sha256": "9fb994536b64a657ca9120246299b7de400bee6782acf4658856bfa076fc3bdd"
+  },
+  "official/2010/council_district-profiles-A-10_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T1/6ca2d0e461edce590d76d0270575165c/A/10_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1157,
+    "sha256": "bc7a88704fb734a72bd9f405a675d37d0aa4d70a797d5192aee7f9eeb2331b77"
+  },
+  "official/2010/council_lowland-tickets-A-01_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/01_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2125,
+    "sha256": "bcb951c31de0f3b32e39b3e26cf06681d203c83bea9573aa521010e09f1bea59"
+  },
+  "official/2010/council_lowland-tickets-A-02_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/02_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 5302,
+    "sha256": "c178c2f2631b3e746e05e04104297a2291e038d6f64ff208e7b8b2bfc38ed09c"
+  },
+  "official/2010/council_lowland-tickets-A-03_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/03_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1562,
+    "sha256": "0fbb76f43f77fbb16e7671593d6215a6c6548d981bc6891166164646b2894aa3"
+  },
+  "official/2010/council_lowland-tickets-A-04_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/04_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3134,
+    "sha256": "72c086610d9ecbc56a18135ec9802ecccb297d311b11fb2cda72ff6a59d7e9ab"
+  },
+  "official/2010/council_lowland-tickets-A-05_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/05_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1596,
+    "sha256": "83dbf12c6f6251f3a4c18733b546ce7b0c1b86a6324e75e7703612dfd6781ca5"
+  },
+  "official/2010/council_lowland-profiles-A-01_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/01_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 580,
+    "sha256": "89689343fcc2c05fc766b7618334ed000c56c070bf2866c5ea681a9927a310ab"
+  },
+  "official/2010/council_lowland-profiles-A-02_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/02_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 586,
+    "sha256": "a5656b984b03e522bbde470ac01f77718248fc611d88274a497fc9416786b105"
+  },
+  "official/2010/council_lowland-profiles-A-03_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/03_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 583,
+    "sha256": "8ec23b78b7fea218591d940e2c3d34f0f27c26891843ca4cd2fcfb95e7684061"
+  },
+  "official/2010/council_lowland-profiles-A-04_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/04_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 580,
+    "sha256": "fb059fcf8774ac73db04814e7435ca53b10cff4ec148585a4aa4413a08816e3e"
+  },
+  "official/2010/council_lowland-profiles-A-05_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T2/666313f37989bfaa3275a8a6f5f051dc/A/05_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 582,
+    "sha256": "db8cb85e99c8ef99ac16f9e092c2f7c9e68b9ae27319a8a670adf645a391ee7e"
+  },
+  "official/2010/council_lowland-tickets-A-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1581,
+    "sha256": "ef00e593213cda7883cd24abc2bb0fd07b828b81262a4683a36f8277316d20fe"
+  },
+  "official/2010/council_lowland-tickets-A-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2623,
+    "sha256": "6d4e8d8224aa5f12cb77d7753387f880c814db9b5f2238608f363bea13a57acb"
+  },
+  "official/2010/council_lowland-tickets-A-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 536,
+    "sha256": "7007640aabb420a696a8858dc0abf63d7104db5ddff5d56da599d694ea28aa9f"
+  },
+  "official/2010/council_lowland-tickets-A-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2098,
+    "sha256": "69e87c08308401ecbf404868755c9b87261ec44e55d6f8a1252f0dc2af43bde3"
+  },
+  "official/2010/council_lowland-tickets-A-10_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1065,
+    "sha256": "8799ec981457ae08f54f49af72456bf6dbae3735612f5387f76acd8f558fc375"
+  },
+  "official/2010/council_lowland-tickets-A-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 537,
+    "sha256": "139f3fa37582720587adbdf0692bc9920b3d0f62ea05eb5b31fdcde88d0700cd"
+  },
+  "official/2010/council_lowland-tickets-A-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 6770,
+    "sha256": "df2494c7ced4d748df655a5dde5798fd84542a727ecee815c6977568e4064ad1"
+  },
+  "official/2010/council_lowland-tickets-A-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 6240,
+    "sha256": "43c4daa86e3d0541b43f1f1faa7abe7511b22dc0e7c70d8957656f4054a87921"
+  },
+  "official/2010/council_lowland-tickets-A-10_017.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_017_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1067,
+    "sha256": "112db0003f86b84823843139ab034a9fcbe63c8ec5aac74d85352a31d586614b"
+  },
+  "official/2010/council_lowland-profiles-A-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 579,
+    "sha256": "55c069f866e5366a8acd83b80d9474f55acd956ed0c0b4ef268c40e13807a6c8"
+  },
+  "official/2010/council_lowland-profiles-A-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 582,
+    "sha256": "3a70493b1da25f3ec5407f9ceb3591d901b6da7b114393ed12ac2f314ad06438"
+  },
+  "official/2010/council_lowland-profiles-A-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 579,
+    "sha256": "884046312babfe3ba236f3aab7cfa1a72a85ac54326428d8c999264eab678fc7"
+  },
+  "official/2010/council_lowland-profiles-A-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 579,
+    "sha256": "5a229536b7c579dec04912dd21bb6680f084d7440e678d0de2bd3b2481caa42b"
+  },
+  "official/2010/council_lowland-profiles-A-10_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 577,
+    "sha256": "f2e372333c52e37ad746c777b00f61d10784520a4b42fdfa6a52413c112ecc44"
+  },
+  "official/2010/council_lowland-profiles-A-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 582,
+    "sha256": "7e786a895fe3de2b86bd9458ed74fe8bcf843fb4033e81f6d708a233a5db79c7"
+  },
+  "official/2010/council_lowland-profiles-A-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2257,
+    "sha256": "f13b7a783189077fdf2106b57bc3b5f58ad37383354065f24eb8a0b7aff75d3a"
+  },
+  "official/2010/council_lowland-profiles-A-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1702,
+    "sha256": "930f29f8f4749a3f32e8c4bf47cfe2961bf4fdb60b009c68414ad3185b0c6cc2"
+  },
+  "official/2010/council_lowland-profiles-A-10_017.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T2/aeee6c746ad3d5c9a58aa6f6289dec5d/A/10_017_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 580,
+    "sha256": "c9f7988ccabec1996fcfaa88c685433896497aa562b7507e3223aad0822a88b5"
+  },
+  "official/2010/council_highland-tickets-A-01_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/01_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2637,
+    "sha256": "224f68fb6270b175474f96e394df86a8731b2e001944651aa9e9f255b12f3c49"
+  },
+  "official/2010/council_highland-tickets-A-02_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/02_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1594,
+    "sha256": "94d5f6df3755d639e5e8204e5ebdc6d754ede2797bf72689be2b4980cf11eed4"
+  },
+  "official/2010/council_highland-tickets-A-03_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/03_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1565,
+    "sha256": "9238abe7bdcd44d10ae80ad2380e19f4d76dbdcf43b6de56472c2e355052fefb"
+  },
+  "official/2010/council_highland-tickets-A-04_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/04_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2613,
+    "sha256": "5d83253aca8b57fc752f5d514815d5d06cd5d9cecdc2f04172351ee8e7dec1ff"
+  },
+  "official/2010/council_highland-tickets-A-05_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/05_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4782,
+    "sha256": "0638c6cf52c20c3c1e566ae4d2056672aceb6c81e1436e1abd2ee550de72b7b2"
+  },
+  "official/2010/council_highland-profiles-A-01_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/01_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 580,
+    "sha256": "b939447b668855f2976394980cc9bcc7994e50a4be005ab3097f2ad02e1af01f"
+  },
+  "official/2010/council_highland-profiles-A-02_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/02_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 582,
+    "sha256": "81ad104ba46fc5828da9ce92db5a2cec323e4f52c7acf1929baf0fbda7cd10be"
+  },
+  "official/2010/council_highland-profiles-A-03_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/03_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 583,
+    "sha256": "74d9d9948dcb91ff10bd8360321430f7cf7b452920417289a27d198b2b033497"
+  },
+  "official/2010/council_highland-profiles-A-04_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/04_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 580,
+    "sha256": "d37e2e5ffa06a7b8d60ab7d4115fc6e11c8f9f90b1393a2725c7ef89237fd3f1"
+  },
+  "official/2010/council_highland-profiles-A-05_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T1/T3/4a448c87ba7ac7757e9f266682935c99/A/05_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1693,
+    "sha256": "abb344eed2f160aff71ec05883e5ea5809fadc51e19b2311e375458dec493f27"
+  },
+  "official/2010/council_highland-tickets-A-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2582,
+    "sha256": "cab083d352a7de0c26afeaff5e1a64f4e2c9fe2a7c8347a4e44a9e353f6dbf65"
+  },
+  "official/2010/council_highland-tickets-A-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1581,
+    "sha256": "29c03cb85c31407170ce2f5d17c035fdea33003fc9a7813a34797125258164a3"
+  },
+  "official/2010/council_highland-tickets-A-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3140,
+    "sha256": "0c86579330cec81e62759ad095b8bd9c24d4c7bc127f14d9c56341f9c2161ad2"
+  },
+  "official/2010/council_highland-tickets-A-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1055,
+    "sha256": "d03c86a0c88bb2f977ab4b589b4559b59a6138b42310219ed162f5dd52e766e3"
+  },
+  "official/2010/council_highland-tickets-A-10_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3155,
+    "sha256": "eb7ddaee1efde8b6dd02ec42747cb9e2322b3760ce300529582affb90717dd09"
+  },
+  "official/2010/council_highland-tickets-A-10_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1594,
+    "sha256": "a32a2fdd7fb5d0d43613b323803285d0e3dd43f104c49f08a97be8a5f03d4a68"
+  },
+  "official/2010/council_highland-tickets-A-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 6782,
+    "sha256": "cad980f7b6ab0c028e5b2d1a6cb5ffe40fc785a225b95723252819e779ea02a5"
+  },
+  "official/2010/council_highland-tickets-A-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4686,
+    "sha256": "0f3c3a1c18c9fc64f54b83e721d6346170ea78249062e4ba0c60f09be006ec3f"
+  },
+  "official/2010/council_highland-tickets-A-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3693,
+    "sha256": "e401f1cd1be93e4767d7506851ef7622641aec7560e9c9da277f76dfcc6b1faf"
+  },
+  "official/2010/council_highland-profiles-A-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1137,
+    "sha256": "512da1d8e7554f4a7b9099f3d84b42f28279ae55d5d8f02fd774315e4b4a360f"
+  },
+  "official/2010/council_highland-profiles-A-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 583,
+    "sha256": "d6fea326ac9c231a18a1b8b53dff4c4d56aa9c20cfc353d5a1786d5a1962c6b4"
+  },
+  "official/2010/council_highland-profiles-A-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1140,
+    "sha256": "17cc973e91370a77d5b159eeaedd045204265373c744d597ac8444c57f79d8de"
+  },
+  "official/2010/council_highland-profiles-A-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 580,
+    "sha256": "7537bc865e1adb97a9629d2ff2ebf83c5d23080459c6a7971df7169d36c2de99"
+  },
+  "official/2010/council_highland-profiles-A-10_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1142,
+    "sha256": "ad6b2b88343c0f3727ea2975cd17447e58fc9745663ba757dec40d4bb9eb7282"
+  },
+  "official/2010/council_highland-profiles-A-10_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 581,
+    "sha256": "cc44e418c29407e6a6fe58e280872b4f828d0015dc41b081f70b2e8709f93de8"
+  },
+  "official/2010/council_highland-profiles-A-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4477,
+    "sha256": "412003ad31651363ce2e500a21622ddecf54c9a1be511efd38fe90bf8b2f191e"
+  },
+  "official/2010/council_highland-profiles-A-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2805,
+    "sha256": "962723968e22f94d89534a1b3b1389fb2335c4768f31b23903a9eef054337d7c"
+  },
+  "official/2010/council_highland-profiles-A-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/T2/T3/98cb3b9425094191c481e6c467b3a26f/A/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1696,
+    "sha256": "78fce33c8b2c2553f7a61d3f30f26062943dbabd5aaf3de79afbd57ff66a917a"
+  },
+  "official/2010/township-tickets-D-09_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/09_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3604,
+    "sha256": "5c37ab87f41ab91df06e5f67fa961befd49590d218784227f98092e4f8f36627"
+  },
+  "official/2010/township-tickets-D-09_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/09_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 8803,
+    "sha256": "31a5b0d27fe7a58106d6ce2904484384088ade8d8f25c37eb79df46d0d0f9fdd"
+  },
+  "official/2010/township-tickets-D-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 13942,
+    "sha256": "1509c3bbaa7f16b86facce1df65503b70bb61e419ac4eb318feff770b88073f4"
+  },
+  "official/2010/township-tickets-D-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 13978,
+    "sha256": "bdb7582db82e69f5cf765301e6a381002c7f6b1fb5746a6bcb3e85db5ceb6c9c"
+  },
+  "official/2010/township-tickets-D-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 14434,
+    "sha256": "a44b156d2316942eacd834307f85e5ddba33d295bba3f3f1c1fe1557d3d6854e"
+  },
+  "official/2010/township-tickets-D-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 26367,
+    "sha256": "a04df01b17d7386fadcb3f908edf1451e901000d1edea6b7d47253acaca3fd2e"
+  },
+  "official/2010/township-tickets-D-10_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 31682,
+    "sha256": "aa4f6142b5a89121aa0bfacac1c4de582240931a7c7da2ed8bf32f8007e1a33b"
+  },
+  "official/2010/township-tickets-D-10_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 14031,
+    "sha256": "c254bf5d84b365d2c8a68819e3cdcc0ca231c4fc49461bbc9aae5454de3ce419"
+  },
+  "official/2010/township-tickets-D-10_009.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_009_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 21943,
+    "sha256": "2264e7feae3ad94b6db240c28315bffcc50c0cf380615fbecdb5465394823736"
+  },
+  "official/2010/township-tickets-D-10_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 20246,
+    "sha256": "e2d34f6f29bf1d1593bf7b31a72b4c9e7356e0e9710816d80646e4f574b178e8"
+  },
+  "official/2010/township-tickets-D-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 36825,
+    "sha256": "622fe821be2a9b1fe053f4cdbd7d2bb3d97b6f424408d809b8d21f4a2c9677be"
+  },
+  "official/2010/township-tickets-D-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 17563,
+    "sha256": "efbd9b1daba47f3514f861da72ccff6a3970adb503764ca00936457c02460da1"
+  },
+  "official/2010/township-tickets-D-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 15434,
+    "sha256": "cb05b1b43e008760daf03055aca97576e98902adf1527ff63211f2bb5777b3a7"
+  },
+  "official/2010/township-tickets-D-10_016.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_016_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4645,
+    "sha256": "7b38fe997ae77a7c42c681ce5dca09c905bd76a2a130a1651e5d9e85eb0b2bc6"
+  },
+  "official/2010/township-profiles-D-09_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/09_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2222,
+    "sha256": "26901bcbf64d8fcd0dd59c806e780ec377b721e256a153ec5f49f51f2baf7a88"
+  },
+  "official/2010/township-profiles-D-09_020.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/09_020_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3340,
+    "sha256": "499829783b3af1ebeb4e7ee31c6d0762524929d9a5bfdb0a4444303c4c3deec5"
+  },
+  "official/2010/township-profiles-D-10_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 6686,
+    "sha256": "4099aa466a05d8e55567c801797ab74487b115e52820e0e7aa80e6ee404370c2"
+  },
+  "official/2010/township-profiles-D-10_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7280,
+    "sha256": "60d61d516428d9da13799f7f9fa46d22b192f152cd74e25cfd448c0b7f9141f6"
+  },
+  "official/2010/township-profiles-D-10_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7235,
+    "sha256": "4eb3b8fc06f3543e7c9b38ec048a5bb4b8dae21bd555d3762dab8df7c57e1111"
+  },
+  "official/2010/township-profiles-D-10_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 10005,
+    "sha256": "4d17942041a61af5d5da43d24de9fb4292be7149c7c0f1d3952bbb6ae3eadc19"
+  },
+  "official/2010/township-profiles-D-10_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 14489,
+    "sha256": "baf9b3c39066689a3dd5b986033c00f8df0edda744175523a3c40005f63ed49a"
+  },
+  "official/2010/township-profiles-D-10_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7250,
+    "sha256": "ea38d99ecd90446c18dfb88e9adeb76489258cf37cec74441bd92a21dda8fbae"
+  },
+  "official/2010/township-profiles-D-10_009.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_009_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 11149,
+    "sha256": "6531b7df549f4764cbad91cb140a4d955eac36b17a017d78556502504f863308"
+  },
+  "official/2010/township-profiles-D-10_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 10028,
+    "sha256": "12c6b56265627a5ecc78eadf64963e83e34133032e28573d4463772bdeae4f78"
+  },
+  "official/2010/township-profiles-D-10_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 18318,
+    "sha256": "e26cfa271bb40e1886d46435dabd363c94c0a108542824c22ed4811f79f9c8bd"
+  },
+  "official/2010/township-profiles-D-10_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 8865,
+    "sha256": "f2fa8041b63c959efa7f727e833cc457f6fef16cdf35ab80ef6a975e4b79165e"
+  },
+  "official/2010/township-profiles-D-10_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7224,
+    "sha256": "961da0cd970ebea951c7f2e17b70636fa946260e62a6504eaefc140c07f94615"
+  },
+  "official/2010/township-profiles-D-10_016.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/D2/00/7c61e665a3315cc23d1c4b7896e6b0fb/D/10_016_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3344,
+    "sha256": "816373a241a3f70305ecb9426b63ae02cb8460d6916b477c595555eae028084c"
+  },
+  "official/2012/ly_district-tickets-A-01_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/01_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 22184,
+    "sha256": "46b54806d054ef05b0b7bc366520f0fa5d158a133c5b0043eb1c16d35923f8a9"
+  },
+  "official/2012/ly_district-tickets-A-02_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/02_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 23758,
+    "sha256": "9d0b363a1a01d86c284dbd4dc595b76707489a2901663a3580585c954a48bb95"
+  },
+  "official/2012/ly_district-tickets-A-03_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/03_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 16043,
+    "sha256": "9399eb4b1b7b4345012d8b57bf646a75dc665cdeac1b8b658146c4d0535da60e"
+  },
+  "official/2012/ly_district-tickets-A-04_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/04_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 7735,
+    "sha256": "fe4d2f92ce6a6bf435de4f7001dfe5b9254d64c76a375b70efc2289aee7808eb"
+  },
+  "official/2012/ly_district-tickets-A-05_000.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/05_000_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 16562,
+    "sha256": "938070d8e0cfd34b47d4a68da87f7ecbe94f07ed8531c3d9b1eec9193f55ec26"
+  },
+  "official/2012/ly_district-tickets-A-06_001.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_001_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1058,
+    "sha256": "d213cd0ecbec04b9bd8d6bbc1fb4f9f2bdb225688ca513e43b9d742b8fba1e39"
+  },
+  "official/2012/ly_district-tickets-A-06_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 11398,
+    "sha256": "135bf3761466e4c06d2a1980ca360916893214961f1dc9f1494ee5e67c2228c7"
+  },
+  "official/2012/ly_district-tickets-A-06_003.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_003_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2113,
+    "sha256": "611f3f575b68623b10e1539be72e7d04eb34bbd5d1a3aca0aed0b90d4baae53e"
+  },
+  "official/2012/ly_district-tickets-A-06_004.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_004_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3125,
+    "sha256": "47a89b1e79f645f43bdd3e064c111e83486e3bf40bf99b7289af1d0335eb10f6"
+  },
+  "official/2012/ly_district-tickets-A-06_005.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_005_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 5165,
+    "sha256": "7ac1c9b5535ea57bfed7b0c7476fa210ef489fc794519792d8a17492095faebd"
+  },
+  "official/2012/ly_district-tickets-A-06_006.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_006_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2593,
+    "sha256": "324ae504bda10450e928ea60b911fcf03793be5906cd801c99e701df22a129e2"
+  },
+  "official/2012/ly_district-tickets-A-06_007.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_007_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2587,
+    "sha256": "e3b853349121366010b5ca8bd4a1fe4a01e6820896cf0788831c4df93b1700f3"
+  },
+  "official/2012/ly_district-tickets-A-06_008.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_008_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2072,
+    "sha256": "3a79d8a3ba6a9572211cb876ab076ad2a5772ad06337e51d5fb2516021cd3889"
+  },
+  "official/2012/ly_district-tickets-A-06_009.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_009_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 4665,
+    "sha256": "1f021f3113d1043dfd5f7c85d7f6e463b6a5fbcb9becd3c54051b98f6ae295f3"
+  },
+  "official/2012/ly_district-tickets-A-06_010.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_010_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2624,
+    "sha256": "08972b0ff91473ccde1829681cea2a085db40d2b6a0987d608ed59aa17f586a1"
+  },
+  "official/2012/ly_district-tickets-A-06_011.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_011_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2124,
+    "sha256": "cec51b6a9e1df70d257532fb91a205e7f0a133797d2896b2ca4cfe6e1347b95f"
+  },
+  "official/2012/ly_district-tickets-A-06_012.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_012_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1059,
+    "sha256": "b1ba84fbc4bd3e0079bd48a972b8d218bafe49d106ee083658887fa2fb481ec6"
+  },
+  "official/2012/ly_district-tickets-A-06_013.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_013_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2633,
+    "sha256": "12a3f679e366c5eef030c23458ad491fa2162412d960d1bbadeebf86a324d894"
+  },
+  "official/2012/ly_district-tickets-A-06_014.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_014_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 3188,
+    "sha256": "4b8cbbf7c0a0fc53f163a6d02679899f8e6434c2d982224775f0a271ed480d57"
+  },
+  "official/2012/ly_district-tickets-A-06_015.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/06_015_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1578,
+    "sha256": "ce240d184818b9bc8db91c1a48760bc49b529ded1b4d939d6a49809c5e6b3a4e"
+  },
+  "official/2012/ly_district-tickets-A-07_001.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/07_001_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 2608,
+    "sha256": "0db0edf918169499cf7701648581d5c2977a374bbd618a5aee69dee910ae9c9e"
+  },
+  "official/2012/ly_district-tickets-A-07_002.json": {
+    "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/L0/L1/081e3c257ceca0979fd3f92797ce4b8a/A/07_002_00_000_0000.json",
+    "downloaded_at": "2026-12-23T23:51:50+00:00",
+    "bytes": 1606,
+    "sha256": "d0c96fac221f747c3b89525405cc76cb2804d737c342694002d16722cefd89e4"
   }
 }

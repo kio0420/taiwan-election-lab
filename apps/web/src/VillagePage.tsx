@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { LineChart, type Series } from "./Chart";
 import { useData } from "./data";
 import { Header } from "./Header";
-import { type Meta, toHash } from "./model";
+import { type Meta, toHash, yearLabel } from "./model";
 import { partyColor, partyShort } from "./parties";
 import {
   CONTESTS,
@@ -78,7 +78,7 @@ export function VillagePage() {
   };
   return (
     <div className="app">
-      <Header page="village" subtitle="2014 至 2024 年，依 2024 年的村里範圍">
+      <Header page="village" subtitle="2009 至 2024 年，依 2024 年的村里範圍">
         <Search meta={meta} onPick={pick} onError={setError} />
       </Header>
       {town && village ? (
@@ -174,22 +174,22 @@ function Profile({
       <h2>{village.name}</h2>
       {converted.length > 0 && (
         <p className="callout">
-          <strong>{converted.join("、")} 年的資料是換算值。</strong>
+          <strong>{converted.map(yearLabel).join("、")} 年的資料是換算值。</strong>
           {summed
             ? "現在的範圍是由當時幾個里整併而成，數字是各里開票結果的加總。"
-            : "里界後來有調整，數字是把當時各里的票依人口比例換算到現在的範圍，不是該里實際開出的票。"}
+            : "里界後來有調整，數字是把當時各里的票依人口或選舉人數比例換算到現在的範圍，不是該里實際開出的票。"}
         </p>
       )}
       {unresolved.length > 0 && (
         <p className="callout">
-          <strong>{unresolved.join("、")} 年的資料無法換算，不顯示。</strong>
+          <strong>{unresolved.map(yearLabel).join("、")} 年的資料無法換算，不顯示。</strong>
           里界有調整，但現有資料無法確定選票該怎麼分。
         </p>
       )}
       {doubtful.length > 0 && (
         <p className="callout">
-          <strong>{doubtful.join("、")} 年的範圍可能與現在不同。</strong>
-          里的代碼與名稱相同，但公告提到里界調整，或人口變動達兩成。
+          <strong>{doubtful.map(yearLabel).join("、")} 年的範圍可能與現在不同。</strong>
+          里的代碼與名稱相同，但公告提到里界調整，或人口、選舉人數變動較大。
         </p>
       )}
 
@@ -236,7 +236,7 @@ function Profile({
                 const about = village.years[y]?.s === "converted";
                 return (
                   <tr key={y}>
-                    <th scope="row">{y}</th>
+                    <th scope="row">{yearLabel(y)}</th>
                     {shown.map((p) => (
                       <td key={p} className="n">
                         {!row
@@ -282,7 +282,7 @@ function Profile({
                 const row = rowOf(village, y, kind);
                 return (
                   <tr key={y}>
-                    <th scope="row">{y}</th>
+                    <th scope="row">{yearLabel(y)}</th>
                     <td>{CONTESTS[kind]}</td>
                     <td className="n">{row ? `${turnoutOf(row).toFixed(1)}%` : "—"}</td>
                     <td className="kind">{nature(village.years[y], kind) || "實際開票"}</td>
@@ -299,7 +299,7 @@ function Profile({
         <select id="year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
           {years.map((y) => (
             <option key={y} value={y}>
-              {y}
+              {yearLabel(y)}
             </option>
           ))}
         </select>
@@ -314,11 +314,11 @@ function Profile({
             {village.log.map((l) => (
               <li key={`${l.y[0]}-${l.from}-${l.to}`}>
                 <strong>
-                  {l.y[0]} → {l.y[1]} 年：{l.from} → {l.to}
+                  {yearLabel(l.y[0])} → {yearLabel(l.y[1])} 年：{l.from} → {l.to}
                 </strong>
                 <span>
                   {METHOD[l.m]}
-                  {l.w !== null && l.w < 1 && `，${(l.w * 100).toFixed(1)}% 的人口`}
+                  {l.w !== null && l.w < 1 && `，${(l.w * 100).toFixed(1)}%`}
                   {l.q && `，信心${QUALITY[l.q]}`}
                 </span>
                 {l.s.split("；").map((s) =>
@@ -334,7 +334,7 @@ function Profile({
             ))}
           </ul>
         ) : (
-          <p>2014 至 2024 年間沒有查到里界、名稱或代碼變動。</p>
+          <p>2009 至 2024 年間沒有查到里界、名稱或代碼變動。</p>
         )}
         <p className="note">目前沒有逐年里界圖可核對，同名同代碼的里仍可能有未公告的小幅調整。</p>
       </section>
@@ -375,7 +375,7 @@ function Gap({
   return (
     <section>
       <h3>
-        {year} 年{CONTESTS[contest]}：與上層地區的差距
+        {yearLabel(year)} 年{CONTESTS[contest]}：與上層地區的差距
       </h3>
       {row && areas ? (
         <>
@@ -456,7 +456,7 @@ function Ballots({ town, village, year }: { town: Town; village: VillageData; ye
   const why = nature(village.years[year], base);
   return (
     <section>
-      <h3>{year} 年同日選舉的得票率差</h3>
+      <h3>{yearLabel(year)} 年同日選舉的得票率差</h3>
       <div className="scroll">
         <table>
           <thead>

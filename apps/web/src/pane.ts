@@ -23,6 +23,8 @@ export interface Pane {
   totals: Record<string, Tally> | undefined;
   counties: Shapes | undefined;
   shapes: Shapes | undefined;
+  /** 該區當年的里都沒有可用圖形，地圖只畫區的範圍 */
+  outlineOnly: boolean;
   names: Record<string, string>;
   villageNames: Record<string, string>;
   stations: Station[];
@@ -69,15 +71,17 @@ export function usePane(
   );
   const shapes = useMemo(() => {
     if (!inTown) return county ? towns : counties;
-    return (
-      villageShapes && {
-        ...villageShapes,
-        features: villageShapes.features.filter(
-          ({ properties: { code } }) => villageNames[code] && !meta?.noShape.includes(code),
-        ),
-      }
+    if (!villageShapes || !allVillages) return undefined;
+    const features = villageShapes.features.filter(
+      ({ properties: { code } }) => villageNames[code] && !meta?.noShape.includes(code),
     );
-  }, [inTown, county, counties, towns, villageShapes, villageNames, meta]);
+    if (features.length) return { ...villageShapes, features };
+    // 整個區的里都沒有可用圖形，只畫出這個區的範圍
+    return (
+      towns && { ...towns, features: towns.features.filter((f) => f.properties.code === town) }
+    );
+  }, [inTown, county, town, counties, towns, villageShapes, allVillages, villageNames, meta]);
+  const outlineOnly = inTown && shapes?.features[0]?.properties.code === town;
 
   const cells = useMemo(() => {
     const out: Record<string, Cell> = {};
@@ -107,7 +111,12 @@ export function usePane(
   return {
     ...{ meta, contest, county, town, inTown, totals, counties, shapes, stations, cells, ranked },
     village: villageNames[area] ? area : "",
-    names: inTown ? villageNames : meta.areas,
+    outlineOnly,
+    names: outlineOnly
+      ? { ...villageNames, [town]: meta.areas[town] ?? "" }
+      : inTown
+        ? villageNames
+        : meta.areas,
     villageNames,
   };
 }

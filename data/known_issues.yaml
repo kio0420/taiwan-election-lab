@@ -33,16 +33,22 @@
   files: [voteData/20091205-縣市長縣市議員及鄉鎮長/區域議員/elprof.csv]
   problem: 新竹縣竹北市新崙里（0009）與竹仁里（0011）的村里彙總列，與投票所加總不符。
   evidence: 新崙里有效票，彙總列 6120、投票所加總 3014；竹仁里為 972 與 4078。候選人得票加總與投票所列一致。
-  status: 待處理。建議以投票所列為準，不使用這兩個彙總列。
+  status: 已處理。只用投票所列，加總與官網一致；驗證時只容許這幾筆彙總列不符。
 
 - id: cec-2009-zhubei-mayor-ballots-cast
   files: [voteData/20091205-縣市長縣市議員及鄉鎮長/鄉鎮市長/elprof.csv]
   problem: 新竹縣竹北市竹北里（0010）彙總列的投票數為 4103，但有效票 3799 加無效票 172 為 3971。
   evidence: 投票所列加總的投票數為 3971。
-  status: 待處理。建議以投票所列為準。
+  status: 已處理。只用投票所列，加總與官網一致。
 
 - id: cec-2010-village-chief-hsinchu-city-ballots-cast
   files: [voteData/2010村里長/elprof.csv]
   problem: 新竹市東區、北區、香山區（001、002、003）三個彙總列的投票數大於選舉人數。
   evidence: 例如東區的投票數為 332798，選舉人數為 136682，有效票加無效票為 39309。
   status: 待處理。這份檔案沒有投票所列，無法從檔案內部判斷正確值。
+
+- id: cec-2010-village-chief-and-rep-candidates
+  files: [voteData/2010村里長, voteData/2010鄉鎮市民代表]
+  problem: 7 個鄉鎮的候選人得票合計，與同一資料夾的概況檔不符；另有 5 個縣市的候選人數或當選人數比官網少 1 至 5 人。
+  evidence: 概況檔的各縣市有效票、投票數、選舉人數都與官網一致。差額逐筆列在 pipeline/validate/run.py 的 KNOWN_COARSE。
+  status: 已登記，不修改數字。還不知道是哪一位候選人的列有誤。這兩項選舉沒有放上網站。

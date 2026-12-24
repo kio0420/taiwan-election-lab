@@ -7,7 +7,7 @@ import {
   sideOfCell,
 } from "./comparison";
 import { useData } from "./data";
-import type { Metric } from "./model";
+import { type Metric, yearLabel } from "./model";
 import { REASON } from "./Panel";
 import type { Pane } from "./pane";
 import { partyColor, partyShort } from "./parties";
@@ -136,7 +136,8 @@ export function CompareTable({
     <section>
       <h3>{title}</h3>
       <p className="note">
-        {what}。A 是 {a.meta.year} {a.contest.name}，B 是 {b.meta.year} {b.contest.name}
+        {what}。A 是 {yearLabel(a.meta.year)} {a.contest.name}，B 是 {yearLabel(b.meta.year)}{" "}
+        {b.contest.name}
         {metric !== "leader" && `；差是 B 減 A${metric === "votes" ? "" : "，單位為百分點"}`}。
       </p>
       <div className="scroll">
