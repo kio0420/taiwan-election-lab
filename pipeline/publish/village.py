@@ -1,4 +1,4 @@
-"""村里檔案頁的資料：各年結果換算到最新一次選舉的村里（apps/web/public/data/profile/）。
+"""村里檔案頁的資料：各年結果換算到基準年（2024）的村里（apps/web/public/data/profile/）。
 
 讀已核對過的網站結果檔與對應表。輸出：
   profile/{鄉鎮代碼}.json 每個村里的歷年結果、上層地區合計、界線變動紀錄
@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pipeline.crosswalk.build import OUT as CROSSWALK
-from pipeline.elections import KINDS, YEARS
+from pipeline.elections import BASE, KINDS, YEARS
 from pipeline.publish.files import dump
 
 LEVELS = ("low", "medium", "high")
@@ -166,9 +166,53 @@ def history(pairs: list[dict], review: list[dict], names: dict[int, dict]) -> di
     return out
 
 
+def back(pairs: list[dict], review: list[dict], year: int, names: dict[int, dict]) -> dict:
+    """基準年之後的村里，可能來自哪些基準年的村里。"""
+    out: dict[str, set[str]] = {c: set() for c in names[year]}
+    for r in pairs:
+        if r["from_year"] == str(year):
+            out[r["from_id"][:11]].add(r["to_id"][:11])
+    for r in review:
+        if r["from_year"] == str(year):
+            code, wanted = r["from_id"][:11], set(r["candidates"].split("、"))
+            out[code] |= {c for c, n in names[BASE].items() if n in wanted and c[:8] == code[:8]}
+    return out
+
+
+def after_base(
+    pairs: list[dict], review: list[dict], year: int, names: dict[int, dict]
+) -> dict[str, list]:
+    """基準年之後的變動紀錄。對應表是往回對，紀錄仍由舊寫到新。"""
+    out: dict[str, list] = defaultdict(list)
+    for r in pairs:
+        old, new = r["to_id"][:11], r["from_id"][:11]
+        if r["from_year"] == str(year) and r["method"] != "code_name":
+            method = "keep" if old == new else "separate"
+            out[old].append((names[year][new], method, r["confidence"], r["source"]))
+    for r in review:
+        if r["from_year"] == str(year):
+            wanted = set(r["candidates"].split("、"))
+            for code, name in names[BASE].items():
+                if name in wanted and code[:8] == r["from_id"][:8]:
+                    why = f"{r['reason']}；{r['source']}"
+                    out[code].append((names[year][r["from_id"][:11]], "review", None, why))
+    return {
+        code: [
+            {
+                "y": [BASE, year],
+                "from": names[BASE][code],
+                **{"to": to, "w": None, "m": method, "q": level, "s": source},
+            }
+            for to, method, level, source in found
+        ]
+        for code, found in out.items()
+    }
+
+
 def main(web: Path) -> list[str]:
     years = sorted(YEARS)
-    last = years[-1]
+    last = BASE
+    past = [y for y in years if y <= BASE]
     names = {
         y: {
             c: n
@@ -180,8 +224,15 @@ def main(web: Path) -> list[str]:
     pairs, latest, review = (
         rows_of(f"{n}.csv") for n in ("crosswalk", "crosswalk_latest", "review")
     )
-    reach = potential(pairs, review, names)
-    log = history(pairs, review, names)
+    then = {y: names[y] for y in past}
+    reach = potential(pairs, review, then)
+    log = history(
+        *([r for r in t if int(r["to_year"]) > int(r["from_year"])] for t in (pairs, review)), then
+    )
+    for year in years[len(past) :]:
+        reach[year] = back(pairs, review, year, names)
+        for code, found in after_base(pairs, review, year, names).items():
+            log[code] += found
 
     weights: dict[int, dict[str, list[tuple[str, float]]]] = defaultdict(lambda: defaultdict(list))
     how: dict[int, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
@@ -282,7 +333,8 @@ def main(web: Path) -> list[str]:
         dump(web / f"profile/{code}.json", town)
     links = {
         year: {old: sorted(news) for old, news in reach[year].items() if sorted(news) != [old]}
-        for year in years[:-1]
+        for year in years
+        if year != last
     }
     dump(web / "profile/links.json", links)
     return errors

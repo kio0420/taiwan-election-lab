@@ -52,3 +52,15 @@
   problem: 7 個鄉鎮的候選人得票合計，與同一資料夾的概況檔不符；另有 5 個縣市的候選人數或當選人數比官網少 1 至 5 人。
   evidence: 概況檔的各縣市有效票、投票數、選舉人數都與官網一致。差額逐筆列在 pipeline/validate/run.py 的 KNOWN_COARSE。
   status: 已登記，不修改數字。還不知道是哪一位候選人的列有誤。這兩項選舉沒有放上網站。
+
+- id: kioo-2026-mayor-taipei-0929
+  files: [kioo/臺北市/_county.json]
+  problem: 2026 年臺北市長第 929 投開票所，整理檔記 4 號 353 票、5 號 0 票；中選會網站是 4 號 0 票、5 號 353 票。
+  evidence: 中選會網站的投票所、鄉鎮與全市合計互相一致。同市其他投票所的 4 號最多只有個位數。
+  status: 已處理。這個投票所改用中選會網站的數字，其餘 71,541 筆投票所紀錄兩邊完全相同。
+
+- id: kioo-2026-council-merged-names
+  files: [kioo/*/第*選舉區.json]
+  problem: 2026 年原住民議員有 27 個合併投票所，整理檔少寫了一個或幾個村里名。
+  evidence: 中選會網站同一投票所列出全部村里，票數相同。清單在 pipeline/parse/y2026.py 的 SHORT_NAMES。
+  status: 已處理。服務哪些村里以中選會網站為準。

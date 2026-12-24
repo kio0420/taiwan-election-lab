@@ -12,7 +12,8 @@ from pathlib import Path
 
 import polars as pl
 
-from pipeline.elections import YEARS
+from pipeline.elections import BASE, YEARS
+from pipeline.fetch.download import OWNER_COMMIT
 from pipeline.publish.files import dump
 
 INTERIM = Path("data/interim")
@@ -29,6 +30,7 @@ EVIDENCE = [
         "village_changes_before_2014.csv",
         "village_changes_tainan_2018.csv",
         "village_code_supplement.csv",
+        "published/boundary/merges.csv",
     )
 ]
 CROSS = "crosswalk"
@@ -108,6 +110,10 @@ def version() -> str:
     return f"{day}-{digest.hexdigest()[:8]}"
 
 
+OWNER = "選舉地圖專案（kio0420/kioo）"
+SITE = "選舉資料庫網站"
+
+
 def sources() -> list[dict]:
     manifest = json.loads(MANIFEST.read_text("utf-8"))
     votes = manifest["cec/votedata.zip"]
@@ -126,7 +132,27 @@ def sources() -> list[dict]:
             "url": "https://data.gov.tw/dataset/77132",
             "date": max(v["downloaded_at"] for v in people)[:10],
         },
+        {
+            "org": OWNER,
+            "title": "2026 年縣市長與議員逐投票所得票，整理自中央選舉委員會公布的檔案",
+            "url": f"https://github.com/kio0420/kioo/tree/{OWNER_COMMIT}/council",
+            "date": manifest["kioo/index.json"]["downloaded_at"][:10],
+        },
+        {
+            "org": "中央選舉委員會",
+            "title": f"{SITE}，2026 年行政區代碼、當選註記與其他選舉得票",
+            "url": "https://db.cec.gov.tw/",
+            "date": max(v["downloaded_at"] for k, v in manifest.items() if "/2026/" in k)[:10],
+        },
     ]
+
+
+def belongs(source: dict, pack: str) -> bool:
+    """2026 年的資料包用另外兩個來源；跨年份資料用到人口與歷屆得票。"""
+    later = source["org"] == OWNER or SITE in source["title"]
+    if pack == CROSS:
+        return True
+    return later if pack == "2026" else not later and "選舉" in source["org"]
 
 
 def readme(pack: str, tables: Frames, release: str) -> str:
@@ -134,9 +160,9 @@ def readme(pack: str, tables: Frames, release: str) -> str:
     if pack == "2010":
         what = "2009 與 2010 年選舉"
     origin = [
-        f"{s['org']} {s['date'][:4]} {s['title']}（{s['url']}，{s['date']} 下載）\n{NOTICE}"
+        f"{s['org']} {s['date'][:4]} {s['title']}（{s['url']}，{s['date']} 下載）"
         for s in sources()
-        if pack == CROSS or "選舉" in s["org"]
+        if belongs(s, pack)
     ]
     rows = [f"  {name}：{d.height:,} 列" for name, d in tables.items()]
     return "\n".join(
@@ -147,6 +173,7 @@ def readme(pack: str, tables: Frames, release: str) -> str:
             "",
             "資料來源與授權",
             *origin,
+            NOTICE,
             *([CROSS_LICENSE] if pack == CROSS else []),
             "本資料經重新整理，不代表原提供機關的立場。",
             "",
@@ -229,11 +256,13 @@ def build(pack: str, release: str, out: Path) -> tuple[dict, list[str]]:
 
 
 def coverage() -> list[dict]:
-    """各年村里能否換算到最新一次選舉的範圍。"""
+    """各年村里能否換算到基準年（2024）的範圍。"""
     done = pl.read_csv(CROSSWALK / "crosswalk_latest.csv", columns=["from_id", "from_year"])
     found = dict(done.group_by("from_year").agg(pl.col("from_id").n_unique()).iter_rows())
     out = []
-    for year in sorted(YEARS)[:-1]:
+    for year in sorted(YEARS):
+        if year == BASE:
+            continue
         total = pl.read_parquet(INTERIM / f"{year}/villages.parquet").height
         out.append({"year": year, "villages": total, "converted": found[year]})
     return out

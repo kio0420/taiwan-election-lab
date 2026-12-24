@@ -7,7 +7,7 @@ from pathlib import Path
 
 import polars as pl
 
-from pipeline.elections import KINDS, YEARS
+from pipeline.elections import BASE, KINDS, LATER, PAST, YEARS
 
 OUT = Path("data/published/crosswalk")
 METHODS = {
@@ -107,7 +107,7 @@ def main() -> int:
     }
     errors = []
     pairs, latest, review = read("crosswalk.csv"), read("crosswalk_latest.csv"), read("review.csv")
-    years = sorted(YEARS)
+    years = list(PAST)
     for a, b in zip(years, years[1:], strict=False):
         rows = [r for r in pairs if r["from_year"] == str(a)]
         waiting = {r["from_id"] for r in review if r["from_year"] == str(a)}
@@ -131,6 +131,13 @@ def main() -> int:
             }
         if lost != {s for s, at in reach.items() if at & waiting_all}:
             errors.append(f"{a}→{years[-1]}：無法換算的村里與待審清單不一致")
+    for a in LATER:
+        rows = [r for r in pairs if r["from_year"] == str(a)]
+        waiting = {r["from_id"] for r in review if r["from_year"] == str(a)}
+        errors += structure(f"{a}→{BASE}", rows, ids[a], ids[BASE], waiting)
+        errors += conservation(f"{a}→{BASE}", a, weights_of(rows))
+        if rows != [r for r in latest if r["from_year"] == str(a)]:
+            errors.append(f"{a}→{BASE}：兩個對應表不同")
     for e in errors:
         print("✗", e)
     if not errors:

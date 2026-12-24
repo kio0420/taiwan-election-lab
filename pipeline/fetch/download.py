@@ -62,6 +62,16 @@ LEVELS = {
         ),
         {"tickets": "A", "profiles": "CA"},
     ),
+    "village_chief": {"tickets": "L", "profiles": "CL"},
+}
+
+# 專案擁有者整理的 2026 年縣市長與議員逐投票所得票，固定在一個版本。
+# 原始檔是中選會的「全國投開票所一覽表」
+OWNER_COMMIT = "db29db42d8c67064efdd52807568be39bb952e5e"
+OWNER = f"https://raw.githubusercontent.com/kio0420/kioo/{OWNER_COMMIT}/council/data/"
+SOURCES |= {
+    f"kioo/{name}": f"{OWNER}{name}"
+    for name in json.loads(Path("pipeline/fetch/kioo_files.json").read_text("utf-8"))
 }
 
 
@@ -81,6 +91,9 @@ def official_sources() -> tuple[dict[str, str], list[tuple[str, str, str]]]:
                 suffix = f"-{i}" if len(themes) > 1 else ""
                 index = f"official/{year.year}/{kind}-profiles-C{suffix}.json"
                 for table, levels in LEVELS[kind].items():
+                    if year.by_station:  # T 投票所；L 村里與 D 鄉鎮用來取得名稱
+                        towns = "D" if kind == "mayor" else ""
+                        levels = "".join(dict.fromkeys(levels + towns + "LT"))
                     for level in levels:
                         name = f"official/{year.year}/{kind}-{table}-{level}"
                         url = f"{CEC_DB}{table}/ELC/{theme}/{level}/"

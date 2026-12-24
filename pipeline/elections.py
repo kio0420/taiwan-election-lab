@@ -47,6 +47,8 @@ class Year:
     """選舉種類: 中選會選舉資料庫網站的路徑，只供核對。村里長沒有。"""
     legacy: bool = False
     """使用中選會自訂的行政區代碼，要先轉成戶政代碼。"""
+    by_station: bool = False
+    """官方得票檔（votedata.zip）還沒有這一年。票數來自專案擁有者的整理檔與官網逐投票所檔。"""
     counties_date: str | None = None
     """直轄市以外縣市的投票日（2009／2010 年分兩次投票）。"""
 
@@ -299,5 +301,47 @@ YEARS = {
                 "ly_party": ("L0/L4/e753a8e7a7bcc09fa51d1aea0024a843",),
             },
         ),
+        Year(
+            2026,
+            "2026-11-28",
+            "",
+            # 沒有 votedata 資料夾，見 pipeline/parse/y2026.py
+            dict.fromkeys(_local(()), ()),
+            {
+                "mayor": (
+                    "C1/00/30c6d409ffd4adbb8c006ce93b1527a1",
+                    "C2/00/a6c6cd25c412b6f615fd67cf86a33ca1",
+                ),
+                "council_district": (
+                    "T1/T1/7b2f866651534cb46df965eb46833293",
+                    "T2/T1/af8aa609f3922c09826ebcb168ed305f",
+                ),
+                "council_lowland": (
+                    "T1/T2/3709c6d73552f68548a6630a55e6171e",
+                    "T2/T2/2f43badcf08a92fee858a8d637b268a4",
+                ),
+                "council_highland": (
+                    "T1/T3/bdfe8872c2e3e64185a1ce0f2c6c3e19",
+                    "T2/T3/a6b41318d92cf5f8157207739b01910b",
+                ),
+                "township": (
+                    "D1/00/42a30ef9836076765d94370770b437e7",
+                    "D2/00/963d06082ea06183fbd462d78381dd0a",
+                ),
+                "rep_district": (
+                    "R1/R3/eddda7e948f78780e1c0f7067ca904b7",
+                    "R2/R1/b551bbe594ad36f8711619f71c26be74",
+                ),
+                "rep_lowland": ("R2/R2/b3f57bf6b94a5069d533e85b8951bff6",),
+                "village_chief": ("V0/00/ffcfd135381c913e22ef212718621958",),
+            },
+            by_station=True,
+        ),
     )
 }
+
+# 村里對應表、界圖、村里檔案與選區重畫都以這一年的村里為準（D036）。
+# 之後的選舉換算回這一年，不必每次選舉都重做一次還原。
+BASE = 2024
+PAST = tuple(sorted(y for y in YEARS if y <= BASE))
+LATER = tuple(sorted(y for y in YEARS if y > BASE))

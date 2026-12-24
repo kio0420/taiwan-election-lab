@@ -81,7 +81,7 @@ export function VillagePage() {
   };
   return (
     <div className="app">
-      <Header page="village" subtitle="2009 至 2024 年，依 2024 年的村里範圍">
+      <Header page="village" subtitle="2009 至 2026 年，依 2024 年的村里範圍">
         <Search meta={meta} onPick={pick} onError={setError} />
       </Header>
       {town && village ? (
@@ -179,8 +179,8 @@ function Profile({
         <p className="callout">
           <strong>{converted.map(yearLabel).join("、")} 年的資料是換算值。</strong>
           {summed
-            ? "現在的範圍是由當時幾個里整併而成，數字是各里開票結果的加總。"
-            : "里界後來有調整，數字是把當時各里的票依人口或選舉人數比例換算到現在的範圍，不是該里實際開出的票。"}
+            ? "2024 年的這個里，在那幾年分屬幾個里；數字是各里開票結果的加總。"
+            : "里界有調整，數字是把當時各里的票依人口或選舉人數比例換算到 2024 年的範圍，不是該里實際開出的票。"}
         </p>
       )}
       {unresolved.length > 0 && (
@@ -191,7 +191,7 @@ function Profile({
       )}
       {doubtful.length > 0 && (
         <p className="callout">
-          <strong>{doubtful.map(yearLabel).join("、")} 年的範圍可能與現在不同。</strong>
+          <strong>{doubtful.map(yearLabel).join("、")} 年的範圍可能與 2024 年不同。</strong>
           里的代碼與名稱相同，但公告提到里界調整，或人口、選舉人數變動較大。
         </p>
       )}
@@ -337,7 +337,7 @@ function Profile({
             ))}
           </ul>
         ) : (
-          <p>2009 至 2024 年間沒有查到里界、名稱或代碼變動。</p>
+          <p>2009 至 2026 年間沒有查到里界、名稱或代碼變動。</p>
         )}
         <p className="note">目前沒有逐年里界圖可核對，同名同代碼的里仍可能有未公告的小幅調整。</p>
       </section>

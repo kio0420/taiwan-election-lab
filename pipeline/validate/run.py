@@ -21,6 +21,7 @@ from pipeline.parse.cec import (
     read_rows,
     table,
 )
+from pipeline.parse.y2026 import FROM_OWNER, KINDS_2026, files, flat, owner_files
 from pipeline.validate import checks
 
 OFFICIAL = Path("data/raw/official")
@@ -59,8 +60,8 @@ Tables = dict[str, pl.DataFrame]
 
 
 def detail_level(kind: str) -> str:
-    """官網能逐選舉區核對的層級：C 縣市、A 選舉區、D 鄉鎮市區。"""
-    return {"nation": "C", "county": "C", "town": "D"}.get(KINDS[kind][1], "A")
+    """官網能逐選舉區核對的層級：C 縣市、A 選舉區、D 鄉鎮市區、L 村里。"""
+    return {"nation": "C", "county": "C", "town": "D", "village": "L"}.get(KINDS[kind][1], "A")
 
 
 def official(year: int, kind: str, file: str, level: str) -> list[dict]:
@@ -246,6 +247,73 @@ def check_row_counts(year: Year, t: Tables) -> list[str]:
     return problems
 
 
+def check_owner_files(t: Tables) -> dict[str, list[str]]:
+    """2026 年：列數、整理檔自帶的合計，以及整理檔和官網逐投票所、逐候選人的比對。"""
+    turnout, results = t["station_turnout"], t["station_results"]
+    lost, totals = [], []
+    raw = {}
+    for kind, group in owner_files().items():
+        raw[kind] = (
+            sum(len(f.stations["st"]) for f in group),
+            sum(len(f.stations["st"]) * len(f.cands) for f in group),
+        )
+        for f in group:
+            by_town: dict[str, list[int]] = {}
+            for _, town, _, _, counts, votes in f.rows():
+                row = [*votes, *counts]
+                have = by_town.setdefault(town, [0] * len(row))
+                by_town[town] = [a + b for a, b in zip(have, row, strict=True)]
+            by_town["合計"] = [sum(c) for c in zip(*by_town.values(), strict=True)]
+            for name, want in ({x["town"]: x for x in f.towns} | {"合計": f.total}).items():
+                row = [*want["votes"], *(want[k] for k in ("valid", "invalid", "cast", "electors"))]
+                if by_town.pop(name, None) != row:
+                    totals.append(f"{f.path} {name} 的合計與投票所加總不同")
+            totals += [f"{f.path} 沒有 {name} 的合計" for name in by_town]
+    different = []
+    for kind in KINDS_2026:
+        profiles = [r for p in files(kind, "profiles", "T") for r in flat(p)]
+        tickets = [r for p in files(kind, "tickets", "T") for r in flat(p)]
+        mine = of_kind(turnout, 2026, kind), of_kind(results, 2026, kind)
+        want = raw.get(kind, (len(profiles), len(tickets)))
+        if (got := tuple(m.height for m in mine)) != want:
+            lost.append(f"{kind}：原始 {want} 列，輸出 {got} 列")
+
+        def station(r: dict) -> str:
+            return f"2026-{r['prv_code']}{r['city_code']}-{r['tbox_no']}"
+
+        if kind not in FROM_OWNER:
+            continue  # 票數本來就取自官網，另由各層合計核對
+        want = pl.DataFrame(
+            [
+                {
+                    "station_id": station(r),
+                    "contest_id": official_contest(2026, kind, r),
+                    **{k: r[v] for k, v in TURNOUT.items()},
+                }
+                for r in profiles
+            ]
+        )
+        keys = ["station_id", "contest_id"]
+        different += checks.matches_official(mine[0].select(*want.columns), want, keys)
+        want = pl.DataFrame(
+            [
+                {
+                    "station_id": station(r),
+                    "candidate_id": f"{official_contest(2026, kind, r)}-{r['cand_no']:02d}",
+                    "votes": r["ticket_num"],
+                }
+                for r in tickets
+            ]
+        )
+        keys = ["station_id", "candidate_id"]
+        different += checks.matches_official(mine[1].select(*want.columns), want, keys)
+    return {
+        "原始列無遺漏": lost,
+        "整理檔的鄉鎮與選舉區合計一致": totals,
+        "整理檔與官網每個投票所一致": different,
+    }
+
+
 def check_coarse(t: Tables) -> list[str]:
     """只到村里或鄉鎮的選舉：與官網逐縣市比對票數、投票數、選舉人數、候選人數與當選人數。"""
     problems = []
@@ -314,8 +382,14 @@ def validate(number: int) -> dict[str, list[str]]:
         + checks.references(turnout, t["station_villages"], "station_id")
         + checks.references(t["station_villages"], t["villages"], "village_version_id")
         + checks.references(t["candidates"], t["parties"], "party_id"),
-        "原始列無遺漏": check_row_counts(year, t),
-        "檔案內彙總列一致": check_file_subtotals(year),
+        **(
+            check_owner_files(t)
+            if year.by_station
+            else {
+                "原始列無遺漏": check_row_counts(year, t),
+                "檔案內彙總列一致": check_file_subtotals(year),
+            }
+        ),
         "官網得票一致": check_official_votes(year, t),
         "官網投票數與選舉人數一致": check_official_turnout(year, t),
         "當選人與應選名額一致": check_winners(year, t),

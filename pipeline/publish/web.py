@@ -16,14 +16,15 @@ from pipeline.boundary import SHAPES
 from pipeline.crosswalk import check
 from pipeline.crosswalk.build import OUT as CROSSWALK
 from pipeline.crosswalk.early import REDRAWN
-from pipeline.elections import KINDS, YEARS, Year
+from pipeline.elections import BASE, KINDS, YEARS, Year
 from pipeline.publish import download, redraw, village
 from pipeline.publish.files import dump
 from pipeline.publish.topo import largest_part_centroid
 from pipeline.validate import run
 from pipeline.validate.run import Tables, load, of_kind
 
-LATEST = max(YEARS)
+# 2024 年之後調整過的里，另有現在的圖形；代碼可能和 2024 年的里相同，所以加上字尾
+NOW = "@2026"
 WEB = Path("apps/web/public/data")
 # 地圖顯示的選舉。代表與村里長各選舉區太小，地圖看不出意義，只解析不發布
 SHOWN = [k for k in KINDS if not k.startswith(("rep_", "village_"))]
@@ -143,8 +144,11 @@ def build(number: int) -> tuple[str, list[str]]:
     villages = t["villages"].select("code", "name").sort("code").rows()
     layer = boundary()
     built, why = village_shapes(
-        [c for c, _ in villages], None if number == LATEST else successors(number), layer["groups"]
+        [c for c, _ in villages], None if number == BASE else successors(number), layer["groups"]
     )
+    if number > BASE:  # 界圖就是這次選舉前兩天的版本，不必還原
+        later = {code: f"{code}{NOW}" for code in layer["now"]}
+        built, why = {c: [later.get(c, c)] for c, _ in villages}, {}
     redrawn = redrawn_villages(number)
     missing = []
     for code, name in villages:
@@ -153,7 +157,7 @@ def build(number: int) -> tuple[str, list[str]]:
         elif code in why:
             missing.append((code, name, why[code]))
     gone = {m[0] for m in missing}
-    unsure = set(layer["unsure"])
+    unsure = set() if number > BASE else set(layer["unsure"])
     dump(
         web / "meta.json",
         {
@@ -233,6 +237,7 @@ def build_shapes() -> None:
     """各年份共用同一份界圖；每個里由哪些圖形組成，寫在各年份的 meta.json。"""
     layer = boundary()
     dump(WEB / "geo/counties.json", collection(features(layer["counties"])))
+    layer["villages"] |= {f"{c}{NOW}": shape for c, shape in layer["now"].items()}
     for level in ("towns", "villages"):
         by_county: dict[str, dict] = defaultdict(dict)
         for code, shape in layer[level].items():

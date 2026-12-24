@@ -41,7 +41,7 @@ const TABLES: Record<string, string> = {
   area_candidates: "2010 年村里長（五都以外）與鄉鎮市民代表候選人",
   area_turnout: "同上，各地區的投票數",
   crosswalk: "相鄰兩次選舉的村里對應",
-  crosswalk_latest: "各年村里對應到 2024 年",
+  crosswalk_latest: "各年村里對應到 2024 年（2026 年是往回對應）",
   review: "無法換算的村里",
   seats: "2008 至 2024 年立委席次",
   population: "對應表使用的村里人口",

@@ -322,6 +322,10 @@ class Parser:
                 )
 
     def parse(self) -> dict[str, pl.DataFrame]:
+        self.read()
+        return self.frames()
+
+    def read(self) -> None:
         year, source = self.year, self.year.source
         self.contests: dict[str, dict] = {}
 
@@ -381,6 +385,7 @@ class Parser:
         if year.year == 2010:
             self.add_coarse()
 
+    def frames(self) -> dict[str, pl.DataFrame]:
         t = self.t
         t["contests"] = list(self.contests.values())
         used = {c["party_id"] for c in t["candidates"]}
@@ -507,7 +512,12 @@ class Parser:
 
 def run(year: int) -> str:
     out = YEARS[year].interim
-    frames = Parser(YEARS[year]).parse()
+    if YEARS[year].by_station:
+        from pipeline.parse.y2026 import Parser2026  # 它繼承本檔的 Parser，不能在開頭匯入
+
+        frames = Parser2026().parse()
+    else:
+        frames = Parser(YEARS[year]).parse()
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.parquet"):
         old.unlink()

@@ -54,7 +54,7 @@ export interface Meta {
   unsure: string[];
 }
 
-export const YEARS = [2024, 2022, 2020, 2018, 2016, 2014, 2012, 2010];
+export const YEARS = [2026, 2024, 2022, 2020, 2018, 2016, 2014, 2012, 2010];
 
 /** 當時直轄市以外的縣市 2009 年 12 月投票，直轄市 2010 年 11 月投票，合成一屆 */
 export const yearLabel = (year: number): string => (year === 2010 ? "2009／2010" : `${year}`);

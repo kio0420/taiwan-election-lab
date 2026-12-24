@@ -2,6 +2,7 @@
 
 官方檔是 2026-11-26 版。2024 年之後才分出來的里併回原來的里；互相重組、無法還原的里合成一塊，
 不單獨顯示。合併關係以舊界圖（2021 年版）與官方檔的重疊面積判斷，逐筆寫入 merges.csv。
+2026 年的選舉直接用官方檔的里，和 2024 年不同的另存在 now。
 
 只有更換官方檔時才需要重跑：uv run --group boundary python -m pipeline.boundary
 """
@@ -245,6 +246,8 @@ def main() -> int:
     villages[island] = coordinates(shapely.simplify(overlay, SIMPLIFY["villages"]))
 
     OUT.mkdir(parents=True, exist_ok=True)
+    # 2024 年之後調整過的里，現在的圖形
+    later = {c: now[c] for m, p in merged.items() if len(m) > 1 or p != list(m) for c in p}
     data = {
         "source": {"file": RAW.name, "sha256": SHA256, "date": "2026-11-26"},
         "groups": {c: m for c, m in sorted(members.items()) if len(m) > 1},
@@ -252,6 +255,7 @@ def main() -> int:
         "unsure": sorted(c for c, _ in unsure),
         "touch": sorted(touch),
         "villages": villages,
+        "now": simplified(later, "villages"),
         "towns": simplified(dissolve(8), "towns"),
         "counties": simplified(dissolve(5), "counties"),
     }

@@ -1,8 +1,8 @@
-"""建立相鄰兩次選舉之間的村里對應表，以及各年對到最新一次選舉的對應表。
+"""建立相鄰兩次選舉之間的村里對應表，以及各年對到基準年（2024）的對應表。
 
 輸出 data/published/crosswalk/：
   crosswalk.csv        相鄰兩次選舉（SPEC §4.2 的欄位，另加年份與名稱）
-  crosswalk_latest.csv 各年直接對到最新一次選舉
+  crosswalk_latest.csv 各年直接對到基準年；基準年之後的選舉（2026）是往回對
   review.csv           對不出來、等人工決定的舊村里
 """
 
@@ -14,10 +14,10 @@ from pathlib import Path
 
 import polars as pl
 
-from pipeline.crosswalk import early
+from pipeline.crosswalk import early, later
 from pipeline.crosswalk.flows import TOLERANCE, components, solve
 from pipeline.crosswalk.model import JUMP_PEOPLE, Link, Review, Village, same_name
-from pipeline.elections import YEARS
+from pipeline.elections import BASE, LATER, PAST, YEARS
 from pipeline.names import canonical
 
 CHANGES = Path("data/village_changes.csv")
@@ -483,7 +483,7 @@ def link_rows(a: int, b: int, links: list[Link]) -> list[list]:
 
 def build() -> tuple[dict[tuple[int, int], tuple[list[Link], list[Review]]], dict[int, tuple]]:
     changes, pop, manual = load_changes(), Population(), load_manual()
-    years = sorted(YEARS)
+    years = list(PAST)
     steps = {
         (a, b): step(a, b, changes, pop, manual) for a, b in zip(years, years[1:], strict=False)
     }
@@ -493,12 +493,17 @@ def build() -> tuple[dict[tuple[int, int], tuple[list[Link], list[Review]]], dic
         links, lost = compose(chain)
         lost |= {r.old.id for r in steps[(a, years[i + 1])][1]}
         latest[a] = (links, lost)
+    for a in LATER:
+        size = electors(a, "mayor"), electors(BASE, "president")
+        found = later.step(load_villages(a), load_villages(BASE), later.rows(), size)
+        steps[(a, BASE)] = found
+        latest[a] = (found[0], {r.old.id for r in found[1]})
     return steps, latest
 
 
 def main() -> None:
     steps, latest = build()
-    last = max(YEARS)
+    last = BASE
     write(
         OUT / "crosswalk.csv",
         HEADER,

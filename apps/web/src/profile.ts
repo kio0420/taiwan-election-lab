@@ -37,6 +37,7 @@ export interface Town {
   parties: Record<string, string>;
 }
 
+/** 村里對應與界圖的基準年（docs/DECISIONS.md D036），不是最近一次選舉。 */
 export const LATEST = 2024;
 
 export const CONTESTS: Record<string, string> = {
@@ -58,6 +59,8 @@ export const METHOD: Record<string, string> = {
   split_electors: "依選舉人數拆分",
   split_area: "依面積拆分",
   manual: "人工審定",
+  keep: "分出新里後的原里",
+  separate: "分出新里",
   review: "無法換算",
 };
 
