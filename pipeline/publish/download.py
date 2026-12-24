@@ -36,6 +36,9 @@ FORMATS = ("csv", "parquet")
 NOTICE = """此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，\
 使用者於遵守本條款各項規定之前提下，得利用之。
 政府資料開放授權條款：https://data.gov.tw/license"""
+CROSS_LICENSE = """\
+crosswalk、crosswalk_latest、review 與 evidence 資料夾：台灣選舉資料平台（taiwan-election-lab）
+村里對應表，以創用 CC 姓名標示 4.0 國際授權釋出：https://creativecommons.org/licenses/by/4.0/"""
 Frames = dict[str, pl.DataFrame]
 
 
@@ -144,6 +147,7 @@ def readme(pack: str, tables: Frames, release: str) -> str:
             "",
             "資料來源與授權",
             *origin,
+            *([CROSS_LICENSE] if pack == CROSS else []),
             "本資料經重新整理，不代表原提供機關的立場。",
             "",
             "資料表（欄位說明見 fields.csv，已知問題見 known_issues.yaml）",

@@ -129,7 +129,11 @@ export function About() {
               </ul>
               <p>
                 原始資料依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>
-                釋出，再利用時須標示原提供機關。本網站的整理不代表原提供機關的立場。
+                釋出，再利用時須標示原提供機關。村里對應表是本網站查證整理的成果，依
+                <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">
+                  創用 CC 姓名標示 4.0
+                </a>
+                釋出，使用時請標示「台灣選舉資料平台村里對應表」。本網站的整理不代表原提供機關的立場。
               </p>
               <details>
                 <summary>檔案的 SHA-256，用來確認下載完整</summary>
