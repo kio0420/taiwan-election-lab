@@ -13,7 +13,7 @@
     "screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
-    "@election-lab/electoral-engine": "0.0.0",
+    "@election-lab/electoral-engine": "1.0.0",
     "maplibre-gl": "^6.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
