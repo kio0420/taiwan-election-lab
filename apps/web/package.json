@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
-    "audit": "node e2e/audit.mjs"
+    "audit": "node e2e/audit.mjs",
+    "screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
     "@election-lab/electoral-engine": "0.0.0",
